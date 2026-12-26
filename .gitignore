@@ -42,3 +42,8 @@ non_article.txt
 PLAN.md
 /PROGRESS.md
 /plan_*.md
+
+# Private files that live only in the working folder (the full design log keeps the real values)
+/crawler_architecture_full.md
+/docs/hardening_console_steps.md
+/LOCAL_NOTES.md
