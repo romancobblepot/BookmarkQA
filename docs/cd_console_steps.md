@@ -1,6 +1,6 @@
 # Deploy from GitHub: the steps you do (crawler_architecture.md 11.259, 11.260)
 
-The workflow `.github/workflows/deploy.yml` needs an AWS role it can take for a few minutes at a time. You make it once in the console (about 10 minutes). No key or password is stored in GitHub.
+The workflow `.github/workflows/deploy.yml` starts by itself on a push to `main` that changes `src/`, `crawler/`, `docker/`, `deploy/`, `pyproject.toml` or `uv.lock` (all three images), and from the Run workflow button (one image, or a rollback). It needs an AWS role it can take for a few minutes at a time. You make it once in the console (about 10 minutes). No key or password is stored in GitHub.
 
 ## C1. Let AWS trust GitHub's logins
 IAM → Identity providers → **Add provider** → OpenID Connect.

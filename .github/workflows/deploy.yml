@@ -1,9 +1,18 @@
-# CI/CD phase 2 (crawler_architecture.md 11.259, 11.260): a button on the Actions tab. Runs only on main. Tests first, then build the ARM64 images, push them to
+# CI/CD phase 2: starts from a button on the Actions tab, and by itself on a push to main that changes code (paths below; 11.265). Runs only on main. Tests first, then build the ARM64 images, push them to
 # ECR, register the task definitions with the new image tag, update the services, wait until they are stable, check /health. No key is stored in GitHub:
 # the job asks AWS for a short-lived login (OIDC) for the role bookmark-github-deployer, which only this repo's main branch may take (deploy/iam/).
 name: deploy
 
 on:
+  push:
+    branches: [main]
+    paths:  # only changes to what goes into the images or the task definitions; notes, docs, tests, web app and extension do not deploy
+      - "src/**"
+      - "crawler/**"
+      - "docker/**"
+      - "deploy/**"
+      - "pyproject.toml"
+      - "uv.lock"
   workflow_dispatch:
     inputs:
       images:
@@ -32,7 +41,7 @@ env:
 
 jobs:
   tests:
-    if: ${{ inputs.existing_tag == '' && github.ref == 'refs/heads/main' }}
+    if: ${{ (inputs.existing_tag || '') == '' && github.ref == 'refs/heads/main' }}
     uses: ./.github/workflows/tests.yml
 
   plan:
@@ -47,8 +56,8 @@ jobs:
     steps:
       - id: plan
         env:
-          IMAGES: ${{ inputs.images }}
-          EXISTING_TAG: ${{ inputs.existing_tag }}
+          IMAGES: ${{ inputs.images || 'all' }}  # a push has no inputs: build all three images
+          EXISTING_TAG: ${{ inputs.existing_tag || '' }}
         run: |
           set -euo pipefail
           if [ -n "$EXISTING_TAG" ]; then
