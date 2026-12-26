@@ -1,0 +1,86 @@
+{
+  "family": "ingest-api",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "networkMode": "awsvpc",
+  "cpu": "512",
+  "memory": "1024",
+  "runtimePlatform": {
+    "cpuArchitecture": "ARM64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "executionRoleArn": "arn:aws:iam::579432667635:role/bookmark-ecs-execution-role",
+  "taskRoleArn": "arn:aws:iam::579432667635:role/bookmark-ingest-api-role",
+  "containerDefinitions": [
+    {
+      "name": "ingest-api",
+      "image": "579432667635.dkr.ecr.us-east-1.amazonaws.com/webpage-ingest-api:2026-12-27-9",
+      "essential": true,
+      "environment": [
+        {
+          "name": "INDEXER_JOBS_QUEUE_URL",
+          "value": "https://sqs.us-east-1.amazonaws.com/579432667635/bookmark-url-jobs"
+        },
+        {
+          "name": "INDEXER_STAGING_BUCKET",
+          "value": "bookmark-qa-staging-579432667635"
+        },
+        {
+          "name": "INDEXER_COGNITO_POOL_ID",
+          "value": "us-east-1_qQ6E2ugNS"
+        },
+        {
+          "name": "INDEXER_COGNITO_CLIENT_ID",
+          "value": "560q8sd1sg7kjbv37ko8tufpju"
+        },
+        {
+          "name": "INDEXER_FILES_TABLE",
+          "value": "bookmark-files"
+        },
+        {
+          "name": "INDEXER_FILES_QUEUE_URL",
+          "value": "https://sqs.us-east-1.amazonaws.com/579432667635/bookmark-file-jobs"
+        },
+        {
+          "name": "INDEXER_CORS_ORIGINS",
+          "value": "http://localhost:3000"
+        },
+        {
+          "name": "INDEXER_STATUS_TABLE",
+          "value": "bookmark-page-status"
+        },
+        {
+          "name": "INDEXER_LIMITS_TABLE",
+          "value": "bookmark-limits"
+        }
+      ],
+      "secrets": [],
+      "stopTimeout": 120,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/ingest-api",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ingest-api"
+        }
+      },
+      "portMappings": [
+        {
+          "containerPort": 8767,
+          "protocol": "tcp"
+        }
+      ],
+      "healthCheck": {
+        "command": [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8767/health', timeout=3)\""
+        ],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 60
+      }
+    }
+  ]
+}

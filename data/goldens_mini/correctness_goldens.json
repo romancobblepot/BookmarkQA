@@ -1,0 +1,885 @@
+[
+ {
+  "id": "nC001",
+  "question": "Some of the machines in my pool are much stronger than others. Is there a way to hand them a bigger share of the visitors?",
+  "ideal_answer": "Yes. With weighted round-robin load balancing you assign a weight to each server based on its priority or capacity, and servers with higher weights receive more of the incoming application traffic from the name server.",
+  "source_url": "https://aws.amazon.com/what-is/load-balancing/",
+  "category": "Articles",
+  "evidence": [
+   "In weighted round-robin load balancing, you can assign different weights to each server based on their priority or capacity. Servers with higher weights will receive more incoming application traffic from the name server."
+  ]
+ },
+ {
+  "id": "nC002",
+  "question": "We only see a massive rush of visitors a couple of days a year. Is buying a physical box to cope with that a sensible idea?",
+  "ideal_answer": "Usually not. A hardware load balancer needs an initial investment, configuration and ongoing maintenance, and if you buy one only to handle peak-time traffic spikes you may not use it to full capacity. If traffic grows suddenly beyond its capacity, users are affected until you can buy and set up another one.",
+  "source_url": "https://aws.amazon.com/what-is/load-balancing/",
+  "category": "Articles",
+  "evidence": [
+   "Hardware load balancers require an initial investment, configuration, and ongoing maintenance. You might also not use them to full capacity, especially if you purchase one only to handle peak-time traffic spikes.",
+   "If traffic volume increases suddenly beyond its current capacity, this will affect users until you can purchase and set up another load balancer."
+  ]
+ },
+ {
+  "id": "nC003",
+  "question": "If a screening layer catches nearly everything hostile sent to a chatbot-based app, why does the author still say that isn't enough?",
+  "ideal_answer": "Because in security terms even a small window of attacks that still work will be found by an adversarial attacker, who will probably share them online. Filtering the input and output of the models gives solutions that are about 95% effective, and the remaining 5% is the problem.",
+  "source_url": "https://simonwillison.net/2023/Apr/14/worst-that-can-happen/",
+  "category": "Articles",
+  "evidence": [
+   "There are plenty of 95% effective solutions, usually based around filtering the input and output from the models.",
+   "That 5% is the problem though: in security terms, if you only have a tiny window for attacks that work an adversarial attacker will find them. And probably share them on Reddit."
+  ]
+ },
+ {
+  "id": "nC004",
+  "question": "What easy-to-build precaution does the writer suggest when an AI assistant is about to do something that could go wrong on my behalf, like contacting someone?",
+  "ideal_answer": "Keep the user in the loop when the assistant is about to take an action that might be dangerous. For example, don't just send an email: show the user the email you want to send and let them review it first. The author notes this is not a perfect solution.",
+  "source_url": "https://simonwillison.net/2023/Apr/14/worst-that-can-happen/",
+  "category": "Articles",
+  "evidence": [
+   "One level of protection that’s pretty simple to implement is to keep the user in the loop when an assistant is about to take an action that might be dangerous.",
+   "Don’t just send an email: show them the email you want to send and let them review it first."
+  ]
+ },
+ {
+  "id": "nC005",
+  "question": "Why did growing the number of parallel processes make web requests to customers' servers start slower rather than faster for Cloudflare?",
+  "ideal_answer": "Because the old proxy's connection pool was per worker process, so a request could only reuse connections inside its own worker. Adding more workers scattered the connections across more isolated pools, so the connection reuse ratio got worse. That meant slower time to first byte and more connections to maintain, which costs resources and money for Cloudflare and its customers.",
+  "source_url": "https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/",
+  "category": "Articles",
+  "evidence": [
+   "However, the NGINX connection pool is per worker.",
+   "When we add more NGINX workers to scale up, our connection reuse ratio gets worse because the connections are scattered across more isolated pools of all the processes. This results in slower TTFB and more connections to maintain"
+  ]
+ },
+ {
+  "id": "nC006",
+  "question": "Our team's dashboards all look healthy even though AI writes most of our code. Why can't those numbers show that people no longer understand the system?",
+  "ideal_answer": "Because nothing in the current measurement system captures comprehension debt. Velocity metrics look immaculate, DORA metrics hold steady, PR counts are up and code coverage is green, so performance committees see velocity gains but cannot see comprehension deficits.",
+  "source_url": "https://medium.com/@addyosmani/comprehension-debt-the-hidden-cost-of-ai-generated-code-285a25dac57e",
+  "category": "Articles",
+  "evidence": [
+   "The reason comprehension debt is so dangerous is that nothing in your current measurement system captures it.",
+   "Velocity metrics look immaculate. DORA metrics hold steady. PR counts are up. Code coverage is green."
+  ]
+ },
+ {
+  "id": "nC007",
+  "question": "Why does Joel Spolsky say the procedure for creating a shippable version of the software should be a single action rather than a long routine?",
+  "ideal_answer": "Because if making a build takes more than one step it is prone to errors. Close to shipping you want a very fast cycle of fixing the last bug and making the final executables, and if it takes 20 steps to compile the code and run the installation builder you will go crazy and make silly mistakes.",
+  "source_url": "https://www.joelonsoftware.com/2000/08/09/the-joel-test-12-steps-to-better-code/",
+  "category": "Articles",
+  "evidence": [
+   "If the process takes any more than one step, it is prone to errors.",
+   "If it takes 20 steps to compile the code, run the installation builder, etc., you’re going to go crazy and you’re going to make silly mistakes."
+  ]
+ },
+ {
+  "id": "nC008",
+  "question": "What chore did the Excel team give to whoever wrecked the nightly compile, and what upside did Joel see in that?",
+  "ideal_answer": "Whoever broke the build had to babysit the builds until someone else broke it. It was a good incentive not to break the build, and a good way to rotate everyone through the build process so that everyone learned how it worked.",
+  "source_url": "https://www.joelonsoftware.com/2000/08/09/the-joel-test-12-steps-to-better-code/",
+  "category": "Articles",
+  "evidence": [
+   "On the Excel team we had a rule that whoever broke the build, as their “punishment”, was responsible for babysitting the builds until someone else broke it. This was a good incentive not to break the build, and a good way to rotate everyone through the build process so that everyone learned how it worked."
+  ]
+ },
+ {
+  "id": "nC009",
+  "question": "What everyday habit does the Joel Test article liken writing design documents to, and why do programmers skip it?",
+  "ideal_answer": "Writing specs is like flossing: everybody agrees it is a good thing, but nobody does it. It is probably because most programmers hate writing documents and would rather dive in and write code.",
+  "source_url": "https://www.joelonsoftware.com/2000/08/09/the-joel-test-12-steps-to-better-code/",
+  "category": "Articles",
+  "evidence": [
+   "Writing specs is like flossing: everybody agrees that it’s a good thing, but nobody does it.",
+   "I’m not sure why this is, but it’s probably because most programmers hate writing documents."
+  ]
+ },
+ {
+  "id": "nC010",
+  "question": "In the input lag article, how do everyday new computers stack up against decades-old ones for responsiveness?",
+  "ideal_answer": "The fastest machines in the results are ancient. Newer machines are all over the place: gaming rigs with unusually high refresh-rate displays are almost competitive with machines from the late 70s and early 80s, but normal modern computers can't compete with thirty to forty year old machines.",
+  "source_url": "https://danluu.com/input-lag/",
+  "category": "Articles",
+  "evidence": [
+   "If we look at overall results, the fastest machines are ancient. Newer machines are all over the place. Fancy gaming rigs with unusually high refresh-rate displays are almost competitive with machines from the late 70s and early 80s, but “normal” modern computers can’t compete with thirty to forty year old machines."
+  ]
+ },
+ {
+  "id": "nC011",
+  "question": "How often does the Apple 2e check its keys compared with a typical modern keyboard, per Dan Luu's input lag article?",
+  "ideal_answer": "Modern keyboards commonly scan their inputs at 100 Hz to 200 Hz (the ergodox claims 167 Hz), while the Apple 2e effectively scans at 556 Hz.",
+  "source_url": "https://danluu.com/input-lag/",
+  "category": "Articles",
+  "evidence": [
+   "On the input, if we look at modern keyboards, it’s common to see them scan their inputs at 100 Hz to 200 Hz (e.g., the ergodox claims to scan at 167 Hz). By comparison, the apple 2e effectively scans at 556 Hz."
+  ]
+ },
+ {
+  "id": "nC012",
+  "question": "What extra delay does a fast-refresh gaming monitor add in the input lag article, including the time the panel takes to actually change color?",
+  "ideal_answer": "At 144 Hz each frame takes 7 ms, so waiting for the next frame adds 3.5 ms on average, and the display takes about 10 ms to fully change color even though it advertises 1 ms, giving an expected 7/2 + 10 = 13.5 ms.",
+  "source_url": "https://danluu.com/input-lag/",
+  "category": "Articles",
+  "evidence": [
+   "At 144 Hz, each frame takes 7 ms.",
+   "When we add up the latency from waiting for the next frame to the latency of an actual color change, we get an expected latency of 7/2 + 10 = 13.5ms"
+  ]
+ },
+ {
+  "id": "nC013",
+  "question": "In Fowler's microservices article, why is shipping a change easier when parts run as independent services than when they are libraries inside one program?",
+  "ideal_answer": "Services are independently deployable. With libraries in a single process, a change to any component means redeploying the entire application, whereas with multiple services many single-service changes only require redeploying that service.",
+  "source_url": "https://martinfowler.com/articles/microservices.html",
+  "category": "Articles",
+  "evidence": [
+   "One main reason for using services as components (rather than libraries) is that services are independently deployable. If you have an application 4 that consists of a multiple libraries in a single process, a change to any single component results in having to redeploy the entire application."
+  ]
+ },
+ {
+  "id": "nC014",
+  "question": "What drawbacks does the microservices article name for splitting an application into separately running parts that talk over a network?",
+  "ideal_answer": "Remote calls are more expensive than in-process calls, so remote APIs need to be coarser-grained, which is often more awkward to use. Moving responsibilities between components is also harder when you are crossing process boundaries.",
+  "source_url": "https://martinfowler.com/articles/microservices.html",
+  "category": "Articles",
+  "evidence": [
+   "Remote calls are more expensive than in-process calls, and thus remote APIs need to be coarser-grained, which is often more awkward to use.",
+   "If you need to change the allocation of responsibilities between components, such movements of behavior are harder to do when you're crossing process boundaries."
+  ]
+ },
+ {
+  "id": "nC015",
+  "question": "Which Amazon-inspired idea makes the team that writes a service also answerable for it once it is live, per Fowler's microservices article?",
+  "ideal_answer": "Amazon's notion of “you build, you run it”, where a development team takes full responsibility for the software in production.",
+  "source_url": "https://martinfowler.com/articles/microservices.html",
+  "category": "Articles",
+  "evidence": [
+   "A common inspiration for this is Amazon's notion of “you build, you run it” where a development team takes full responsibility for the software in production."
+  ]
+ },
+ {
+  "id": "nC016",
+  "question": "In PostgreSQL, what kind of lookup can't be served by the index type that stores a short fingerprint of each column value?",
+  "ideal_answer": "A hash index stores a 32-bit hash code derived from the indexed column's value, so it can only handle simple equality comparisons.",
+  "source_url": "https://www.postgresql.org/docs/current/indexes-types.html",
+  "category": "Docs",
+  "evidence": [
+   "Hash indexes store a 32-bit hash code derived from the value of the indexed column. Hence, such indexes can only handle simple equality comparisons."
+  ]
+ },
+ {
+  "id": "nC017",
+  "question": "I keep a list of tags in one database column and want to quickly find the rows containing a given tag. Which PostgreSQL index style is meant for that?",
+  "ideal_answer": "A GIN index. GIN indexes are inverted indexes, appropriate for data values that contain multiple component values such as arrays; an inverted index has a separate entry for each component value and can efficiently handle queries that test for the presence of specific component values.",
+  "source_url": "https://www.postgresql.org/docs/current/indexes-types.html",
+  "category": "Docs",
+  "evidence": [
+   "GIN indexes are “inverted indexes” which are appropriate for data values that contain multiple component values, such as arrays. An inverted index contains a separate entry for each component value, and can efficiently handle queries that test for the presence of specific component values."
+  ]
+ },
+ {
+  "id": "nC018",
+  "question": "Why is spinning up an isolated app environment with Docker so much quicker than launching a full guest computer?",
+  "ideal_answer": "A virtual machine boots its own complete operating system with its own kernel, while a container is still just a process that shares the machine's kernel, so there is no operating system to boot. That is why a container starts in about a second and why one machine can run many of them.",
+  "source_url": "https://docs.docker.com/get-started/docker-overview/",
+  "category": "Docs",
+  "evidence": [
+   "Every VM boots its own complete operating system, including its own kernel",
+   "A container doesn’t. It’s still a process, so every container on a machine shares that machine’s kernel. There is no operating system to boot, which is why a container starts in about a second and why one machine can run many of them."
+  ]
+ },
+ {
+  "id": "nC019",
+  "question": "I added some entries inside a running Docker-based app, then removed it and started a fresh one, and my entries were gone. Why, and how do I avoid that?",
+  "ideal_answer": "Removing a container removes what it wrote, because the writable layer belongs to the container. To keep data, store it outside the container, using volumes and bind mounts.",
+  "source_url": "https://docs.docker.com/get-started/docker-overview/",
+  "category": "Docs",
+  "evidence": [
+   "Removing a container removes what it wrote. The writable layer belongs to the container. Delete the container and the to-dos you added go with it. To keep data, you store it outside the container"
+  ]
+ },
+ {
+  "id": "nC020",
+  "question": "In Kubernetes, under what circumstances does a placed workload stop running on its host machine?",
+  "ideal_answer": "A Pod stays on its node until it finishes execution, the Pod object is deleted, the Pod is evicted for lack of resources, or the node fails.",
+  "source_url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+  "category": "Docs",
+  "evidence": [
+   "The Pod remains on that node until the Pod finishes execution, the Pod object is deleted, the Pod is evicted for lack of resources, or the node fails."
+  ]
+ },
+ {
+  "id": "nC021",
+  "question": "Can I rename a Pod that's already running by editing it in place?",
+  "ideal_answer": "No. Most of a Pod's metadata is immutable; for example, you cannot change the namespace, name, uid or creationTimestamp fields.",
+  "source_url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+  "category": "Docs",
+  "evidence": [
+   "Most of the metadata about a Pod is immutable. For example, you cannot change the namespace, name, uid, or creationTimestamp fields."
+  ]
+ },
+ {
+  "id": "nC022",
+  "question": "When using the browser's built-in way of making web requests, does it throw an error if the server answers with a page-not-found reply?",
+  "ideal_answer": "No. The fetch() promise is rejected on some errors, but not when the server responds with an error status like 404, so you should check the response status yourself and throw if it is not OK.",
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+  "category": "Docs",
+  "evidence": [
+   "The fetch() function will reject the promise on some errors, but not if the server responds with an error status like 404: so we also check the response status and throw if it is not OK."
+  ]
+ },
+ {
+  "id": "nC023",
+  "question": "In the MDN guide to using fetch, which cross-site security mechanism applies when I call another website and leave the mode setting alone?",
+  "ideal_answer": "CORS. The default value of mode for fetch requests is cors, so a cross-origin request uses the Cross-Origin Resource Sharing mechanism.",
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+  "category": "Docs",
+  "evidence": [
+   "For fetch requests the default value of mode is cors, meaning that if the request is cross-origin then it will use the Cross-Origin Resource Sharing (CORS) mechanism."
+  ]
+ },
+ {
+  "id": "nC024",
+  "question": "In MDN's guide to using fetch, which HTTP verb goes out when no options are passed, and how do I choose another?",
+  "ideal_answer": "A GET request by default; use the method option to choose a different request method.",
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+  "category": "Docs",
+  "evidence": [
+   "By default, fetch() makes a GET request, but you can use the method option to use a different request method"
+  ]
+ },
+ {
+  "id": "nC025",
+  "question": "Why does the Rust book say putting values in the last-in-first-out region of memory is quicker than reserving space in the other region?",
+  "ideal_answer": "Pushing to the stack is faster because the allocator never has to search for a place to store new data; that location is always at the top of the stack. Allocating on the heap requires finding a big enough space and doing bookkeeping for the next allocation.",
+  "source_url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+  "category": "Docs",
+  "evidence": [
+   "Pushing to the stack is faster than allocating on the heap because the allocator never has to search for a place to store new data; that location is always at the top of the stack."
+  ]
+ },
+ {
+  "id": "nC026",
+  "question": "Does Rust ever silently duplicate big chunks of my data on assignment, and what can I assume about the cost of automatic copying?",
+  "ideal_answer": "No. Rust will never automatically create deep copies of your data, so any automatic copying can be assumed to be inexpensive in terms of runtime performance.",
+  "source_url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+  "category": "Docs",
+  "evidence": [
+   "Rust will never automatically create “deep” copies of your data. Therefore, any automatic copying can be assumed to be inexpensive in terms of runtime performance."
+  ]
+ },
+ {
+  "id": "nC027",
+  "question": "In the Rust book's chapter on ownership, what is offered so a function can use a value without taking charge of it?",
+  "ideal_answer": "References: a feature for using a value without transferring ownership.",
+  "source_url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+  "category": "Docs",
+  "evidence": [
+   "Luckily for us, Rust has a feature for using a value without transferring ownership: references."
+  ]
+ },
+ {
+  "id": "nC028",
+  "question": "How do I get git to print a summary of what came in from upstream since my previous rebase, and which setting also controls it?",
+  "ideal_answer": "Use the option that shows a diffstat of what changed upstream since the last rebase; the diffstat is also controlled by the configuration option rebase.stat.",
+  "source_url": "https://git-scm.com/docs/git-rebase",
+  "category": "Docs",
+  "evidence": [
+   "Show a diffstat of what changed upstream since the last rebase. The diffstat is also controlled by the configuration option rebase.stat."
+  ]
+ },
+ {
+  "id": "nC029",
+  "question": "After undoing the merge of a feature branch, how can git rebase recreate the branch's commits so it can be merged again?",
+  "ideal_answer": "Use the option that individually replays all rebased commits instead of fast-forwarding over the unchanged ones, so the whole history of the rebased branch is made of new commits. It recreates the topic branch with fresh commits so it can be remerged without needing to revert the reversion.",
+  "source_url": "https://git-scm.com/docs/git-rebase",
+  "category": "Docs",
+  "evidence": [
+   "Individually replay all rebased commits instead of fast-forwarding over the unchanged ones. This ensures that the entire history of the rebased branch is composed of new commits.",
+   "You may find this helpful after reverting a topic branch merge, as this option recreates the topic branch with fresh commits so it can be remerged successfully without needing to \"revert the reversion\""
+  ]
+ },
+ {
+  "id": "nC030",
+  "question": "During a git rebase conflict, why do the 'ours' and 'theirs' labels seem to be the wrong way round?",
+  "ideal_answer": "Because a rebase merge replays each commit from the working branch on top of the upstream branch, the side reported as ours is the so-far rebased series, starting with the upstream, and theirs is the working branch: the sides are swapped.",
+  "source_url": "https://git-scm.com/docs/git-rebase",
+  "category": "Docs",
+  "evidence": [
+   "when a merge conflict happens, the side reported as ours is the so-far rebased series, starting with <upstream>, and theirs is the working branch. In other words, the sides are swapped."
+  ]
+ },
+ {
+  "id": "nC031",
+  "question": "Is the old advice about manually encoding my form data before posting still needed with this Python web-calling package?",
+  "ideal_answer": "No. Requests lets you send HTTP/1.1 requests extremely easily: there is no need to manually add query strings to URLs or to form-encode PUT and POST data, and nowadays you can just use the json method.",
+  "source_url": "https://github.com/psf/requests",
+  "category": "GitHub README",
+  "evidence": [
+   "There’s no need to manually add query strings to your URLs, or to form-encode your PUT & POST data — but nowadays, just use the json method!"
+  ]
+ },
+ {
+  "id": "nC032",
+  "question": "When downloading the source of this Python HTTP package with git, I get a complaint about a strange commit date. What do I do?",
+  "ideal_answer": "Add the -c fetch.fsck.badTimezone=ignore flag when cloning, to avoid an error about a bad commit timestamp: git clone -c fetch.fsck.badTimezone=ignore https://github.com/psf/requests.git. You can also apply the setting to your global Git config with git config --global fetch.fsck.badTimezone ignore.",
+  "source_url": "https://github.com/psf/requests",
+  "category": "GitHub README",
+  "evidence": [
+   "When cloning the Requests repository, you may need to add the -c fetch.fsck.badTimezone=ignore flag to avoid an error about a bad commit timestamp"
+  ]
+ },
+ {
+  "id": "nC033",
+  "question": "How does vLLM avoid wasting graphics-card RAM on the stored per-token state of running generations?",
+  "ideal_answer": "The README lists efficient management of attention key and value memory with PagedAttention as one of the ways vLLM is fast.",
+  "source_url": "https://github.com/vllm-project/vllm",
+  "category": "GitHub README",
+  "evidence": [
+   "Efficient management of attention key and value memory with PagedAttention"
+  ]
+ },
+ {
+  "id": "nC034",
+  "question": "Does vLLM expose an interface that apps written for a commercial chatbot vendor's cloud API can connect to?",
+  "ideal_answer": "Yes. vLLM provides an OpenAI-compatible API server, plus Anthropic Messages API and gRPC support.",
+  "source_url": "https://github.com/vllm-project/vllm",
+  "category": "GitHub README",
+  "evidence": [
+   "OpenAI-compatible API server, plus Anthropic Messages API and gRPC support"
+  ]
+ },
+ {
+  "id": "nC035",
+  "question": "How do I quickly pull a tiny checkpoint from the Hub and chat with it using llama.cpp, and also expose it over HTTP?",
+  "ideal_answer": "Once installed, run llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF to download and run a model directly from Hugging Face, and llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF to launch an OpenAI-compatible API server.",
+  "source_url": "https://github.com/ggml-org/llama.cpp",
+  "category": "GitHub README",
+  "evidence": [
+   "Download and run a model directly from Hugging Face llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF",
+   "Launch OpenAI-compatible API server llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF"
+  ]
+ },
+ {
+  "id": "nC036",
+  "question": "Does the Python requests package reuse sockets for repeated calls to the same host and keep login state between them?",
+  "ideal_answer": "The README lists Keep-Alive & Connection Pooling and Sessions with Cookie Persistence among its supported features.",
+  "source_url": "https://github.com/psf/requests",
+  "category": "GitHub README",
+  "evidence": [
+   "Keep-Alive & Connection Pooling",
+   "Sessions with Cookie Persistence"
+  ]
+ },
+ {
+  "id": "nC037",
+  "question": "How can I install a smaller TensorFlow build without GPU support, and how do I update it later?",
+  "ideal_answer": "Install the CPU-only package with pip install tensorflow-cpu, and update by adding the --upgrade flag to the install commands.",
+  "source_url": "https://github.com/tensorflow/tensorflow",
+  "category": "GitHub README",
+  "evidence": [
+   "A smaller CPU-only TensorFlow package is also available: pip install tensorflow-cpu To update TensorFlow to the latest version, add the --upgrade flag to the commands above."
+  ]
+ },
+ {
+  "id": "nC038",
+  "question": "Which group inside Google first built TensorFlow, and for what purpose?",
+  "ideal_answer": "Researchers and engineers in the Machine Intelligence team at Google Brain, to conduct research in machine learning and neural networks.",
+  "source_url": "https://github.com/tensorflow/tensorflow",
+  "category": "GitHub README",
+  "evidence": [
+   "TensorFlow was originally developed by researchers and engineers working within the Machine Intelligence team at Google Brain to conduct research in machine learning and neural networks."
+  ]
+ },
+ {
+  "id": "nC039",
+  "question": "Where do I get the latest unreleased TensorFlow builds for testing, and what are the packages called?",
+  "ideal_answer": "Nightly binaries are available for testing as the tf-nightly and tf-nightly-cpu packages on PyPI.",
+  "source_url": "https://github.com/tensorflow/tensorflow",
+  "category": "GitHub README",
+  "evidence": [
+   "Nightly binaries are available for testing using the tf-nightly and tf-nightly-cpu packages on PyPI."
+  ]
+ },
+ {
+  "id": "nC040",
+  "question": "Can I adopt React in a project that already exists without rewriting it, and where else besides the browser can it run?",
+  "ideal_answer": "Yes. React makes no assumptions about the rest of your technology stack, so you can develop new features in React without rewriting existing code. It can also render on the server using Node and power mobile apps using React Native.",
+  "source_url": "https://github.com/facebook/react",
+  "category": "GitHub README",
+  "evidence": [
+   "We don't make assumptions about the rest of your technology stack, so you can develop new features in React without rewriting existing code. React can also render on the server using Node and power mobile apps using React Native"
+  ]
+ },
+ {
+  "id": "nC041",
+  "question": "What benefit does the React README claim for describing views for each state rather than updating the screen step by step?",
+  "ideal_answer": "Declarative views make your code more predictable, simpler to understand, and easier to debug.",
+  "source_url": "https://github.com/facebook/react",
+  "category": "GitHub README",
+  "evidence": [
+   "Declarative views make your code more predictable, simpler to understand, and easier to debug."
+  ]
+ },
+ {
+  "id": "nC042",
+  "question": "If I pick the lightweight Python framework from Pallets, am I told which folders and add-on packages to use?",
+  "ideal_answer": "No. Flask offers suggestions but doesn't enforce any dependencies or project layout; it is up to the developer to choose the tools and libraries they want to use.",
+  "source_url": "https://github.com/pallets/flask",
+  "category": "GitHub README",
+  "evidence": [
+   "Flask offers suggestions, but doesn't enforce any dependencies or project layout. It is up to the developer to choose the tools and libraries they want to use."
+  ]
+ },
+ {
+  "id": "nC043",
+  "question": "Which two existing libraries did Flask start out as a thin layer over?",
+  "ideal_answer": "Werkzeug and Jinja.",
+  "source_url": "https://github.com/pallets/flask",
+  "category": "GitHub README",
+  "evidence": [
+   "It began as a simple wrapper around Werkzeug and Jinja"
+  ]
+ },
+ {
+  "id": "nC044",
+  "question": "Why does the main Rust repository say people should choose the language, apart from its tooling?",
+  "ideal_answer": "Performance (fast and memory-efficient, suitable for critical services and embedded devices, easily integrated with other languages) and reliability (a rich type system and ownership model ensure memory and thread safety, reducing bugs at compile-time); the README also lists productivity.",
+  "source_url": "https://github.com/rust-lang/rust",
+  "category": "GitHub README",
+  "evidence": [
+   "Performance: Fast and memory-efficient, suitable for critical services, embedded devices, and easily integrated with other languages. Reliability: Our rich type system and ownership model ensure memory and thread safety, reducing bugs at compile-time."
+  ]
+ },
+ {
+  "id": "nC045",
+  "question": "In micrograd's engine, how does the program decide the order in which to push derivatives back through the computation when I call the final step?",
+  "ideal_answer": "backward builds a topological ordering of the graph with a recursive build_topo that visits each node's children (the _prev set) before appending the node itself. It then sets the output's gradient to 1 and calls each node's _backward in reversed topological order, applying the chain rule one variable at a time.",
+  "source_url": "https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "# topological order all of the children in the graph topo = [] visited = set() def build_topo(v): if v not in visited: visited.add(v) for child in v._prev: build_topo(child) topo.append(v) build_topo(self)",
+   "go one variable at a time and apply the chain rule to get its gradient self.grad = 1 for v in reversed(topo): v._backward()"
+  ]
+ },
+ {
+  "id": "nC046",
+  "question": "In micrograd, why do units whose activation was negative receive no gradient flowing back through the rectifier?",
+  "ideal_answer": "In relu, the backward step adds (out.data > 0) * out.grad to the input's gradient. When the output was clipped to 0 (the input was negative) the comparison is false, so nothing flows back.",
+  "source_url": "https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "def relu(self): out = Value(0 if self.data < 0 else self.data, (self,), 'ReLU') def _backward(): self.grad += (out.data > 0) * out.grad"
+  ]
+ },
+ {
+  "id": "nC047",
+  "question": "In Go, what happens if I accidentally duplicate a string-building helper after it already holds content and keep using the copy?",
+  "ideal_answer": "Builder has a dynamic copy check: copyCheck panics with \"strings: illegal use of non-zero Builder copied by value\" when a non-zero Builder that was copied by value is used. The documentation says not to copy a non-zero Builder.",
+  "source_url": "https://github.com/golang/go/blob/master/src/strings/builder.go",
+  "category": "Code and notebooks",
+  "evidence": [
+   "// Do not copy a non-zero Builder.",
+   "panic(\"strings: illegal use of non-zero Builder copied by value\")"
+  ]
+ },
+ {
+  "id": "nC048",
+  "question": "How can I reserve room ahead of time so that appending a known amount of text doesn't cause repeated reallocations, and what if I pass a negative size?",
+  "ideal_answer": "Call Grow(n): it grows the capacity if necessary to guarantee space for another n bytes, so at least n bytes can be written without another allocation. If n is negative, Grow panics.",
+  "source_url": "https://github.com/golang/go/blob/master/src/strings/builder.go",
+  "category": "Code and notebooks",
+  "evidence": [
+   "// Grow grows b's capacity, if necessary, to guarantee space for // another n bytes. After Grow(n), at least n bytes can be written to b // without another allocation. If n is negative, Grow panics."
+  ]
+ },
+ {
+  "id": "nC049",
+  "question": "In the Kubernetes guestbook demo, how many instances of the read-only copies of the data store run compared with the writable primary?",
+  "ideal_answer": "The primary (leader) Deployment runs 1 replica and the follower Deployment runs 2 replicas.",
+  "source_url": "https://github.com/kubernetes/examples/blob/master/web/guestbook/all-in-one/guestbook-all-in-one.yaml",
+  "category": "Code and notebooks",
+  "evidence": [
+   "name: redis-leader spec: selector: matchLabels: app: redis role: leader tier: backend replicas: 1",
+   "name: redis-follower spec: selector: matchLabels: app: redis role: follower tier: backend replicas: 2"
+  ]
+ },
+ {
+  "id": "nC050",
+  "question": "Why does Python's priority-queue module avoid exiting early from the sift loop, as many textbooks do, when moving the displaced element into place?",
+  "ideal_answer": "The comment says the loop could break out as soon as the new item is less than or equal to both children, but that is not a good idea. During a heap pop the last array element that is sifted in tends to be large, so comparing it against values from the root usually doesn't pay and usually doesn't get out of the loop early. It cites Knuth, Volume 3.",
+  "source_url": "https://github.com/python/cpython/blob/main/Lib/heapq.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "# We *could* break out of the loop as soon as we find a pos where newitem <= # both its children, but turns out that's not a good idea, and despite that # many books write the algorithm that way. During a heap pop, the last array # element is sifted in, and that tends to be large, so that comparing it # against values starting from the root usually doesn't pay (= usually doesn't # get us out of the loop early). See Knuth, Volume 3, where this is # explained and quantified in an exercise."
+  ]
+ },
+ {
+  "id": "nC051",
+  "question": "In nanoGPT's optimizer setup, which parameters get weight decay and which don't?",
+  "ideal_answer": "Any parameter that is 2D (all weight tensors in matmuls plus embeddings) is weight decayed; all biases and layernorms (1D) are not.",
+  "source_url": "https://github.com/karpathy/nanoGPT/blob/master/model.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "# create optim groups. Any parameters that is 2D will be weight decayed, otherwise no. # i.e. all weight tensors in matmuls + embeddings decay, all biases and layernorms don't."
+  ]
+ },
+ {
+  "id": "nC052",
+  "question": "During generation in nanoGPT, what shortcut avoids running the output layer on every position?",
+  "ideal_answer": "An inference-time mini-optimization: only the lm_head is forwarded on the very last position.",
+  "source_url": "https://github.com/karpathy/nanoGPT/blob/master/model.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "# inference-time mini-optimization: only forward the lm_head on the very last position"
+  ]
+ },
+ {
+  "id": "nC053",
+  "question": "How does nanoGPT shrink the context window of a pretrained GPT-2 checkpoint so a smaller model can use it?",
+  "ideal_answer": "Through model surgery to decrease the block size, for example loading the GPT-2 pretrained checkpoint (block size 1024) but wanting a smaller block size for a smaller, simpler model.",
+  "source_url": "https://github.com/karpathy/nanoGPT/blob/master/model.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "# model surgery to decrease the block size if necessary # e.g. we may load the GPT2 pretrained model checkpoint (block size 1024) # but want to use a smaller block size for some smaller, simpler model"
+  ]
+ },
+ {
+  "id": "nC054",
+  "question": "Which Guava string utility hands back an empty text when it is given a missing one?",
+  "ideal_answer": "Strings.nullToEmpty: it returns the given string if it is non-null, and the empty string otherwise.",
+  "source_url": "https://github.com/google/guava/blob/master/guava/src/com/google/common/base/Strings.java",
+  "category": "Code and notebooks",
+  "evidence": [
+   "Returns the given string if it is non-null; the empty string otherwise."
+  ]
+ },
+ {
+  "id": "nC055",
+  "question": "In Guava, how do I left-pad text so that it reaches a minimum width?",
+  "ideal_answer": "Strings.padStart returns a string of at least minLength consisting of the given string prepended with padding characters.",
+  "source_url": "https://github.com/google/guava/blob/master/guava/src/com/google/common/base/Strings.java",
+  "category": "Code and notebooks",
+  "evidence": [
+   "Returns a string, of length at least {@code minLength}, consisting of {@code string} prepended"
+  ]
+ },
+ {
+  "id": "nC056",
+  "question": "Which Guava utility builds a text by chaining a given number of copies of another text?",
+  "ideal_answer": "Strings.repeat returns a string consisting of a specific number of concatenated copies of an input string.",
+  "source_url": "https://github.com/google/guava/blob/master/guava/src/com/google/common/base/Strings.java",
+  "category": "Code and notebooks",
+  "evidence": [
+   "Returns a string consisting of a specific number of concatenated copies of an input string."
+  ]
+ },
+ {
+  "id": "nC057",
+  "question": "In Redis's linked-list code, what does the function that turns the last element into the first do when the list holds a single item?",
+  "ideal_answer": "listRotateTailToHead removes the tail node and inserts it at the head, but returns immediately without changing anything when the list length is 1 or less.",
+  "source_url": "https://github.com/redis/redis/blob/unstable/src/adlist.c",
+  "category": "Code and notebooks",
+  "evidence": [
+   "/* Rotate the list removing the tail node and inserting it to the head. */ void listRotateTailToHead(list *list) { if (listLength(list) <= 1) return;"
+  ]
+ },
+ {
+  "id": "nC058",
+  "question": "In Redis's generic list code, how does emptying a list differ from releasing it?",
+  "ideal_answer": "listEmpty removes all the elements without destroying the list itself, while listRelease frees the whole list (and cannot fail).",
+  "source_url": "https://github.com/redis/redis/blob/unstable/src/adlist.c",
+  "category": "Code and notebooks",
+  "evidence": [
+   "/* Remove all the elements from the list without destroying the list itself. */",
+   "/* Free the whole list. * * This function can't fail. */"
+  ]
+ },
+ {
+  "id": "nC059",
+  "question": "Which numeric reply tells a client that its submission was taken on board but the work is still pending?",
+  "ideal_answer": "202 Accepted: the request has been accepted for processing, but the processing has not been completed.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes",
+  "category": "Table-heavy",
+  "evidence": [
+   "202 Accepted The request has been accepted for processing, but the processing has not been completed."
+  ]
+ },
+ {
+  "id": "nC060",
+  "question": "Which reply code is meant for when a client hammers an API faster than it is allowed to?",
+  "ideal_answer": "429 Too Many Requests (RFC 6585): the user has sent too many requests in a given amount of time. It is intended for use with rate-limiting schemes.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes",
+  "category": "Table-heavy",
+  "evidence": [
+   "429 Too Many Requests (RFC 6585) The user has sent too many requests in a given amount of time. Intended for use with rate-limiting schemes."
+  ]
+ },
+ {
+  "id": "nC061",
+  "question": "According to the list of elements, how heavy is carbon and which block of the periodic table does it sit in?",
+  "ideal_answer": "Carbon (atomic number 6, symbol C) is in group 14 and period 2, in the p-block, with an atomic weight of 12.011.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_chemical_elements",
+  "category": "Table-heavy",
+  "evidence": [
+   "6 | C | Carbon | [q] | 14 | 2 | p-block | 12.011"
+  ]
+ },
+ {
+  "id": "nC062",
+  "question": "At what temperature in kelvin does the main metal in steel melt and then boil, per the table of elements?",
+  "ideal_answer": "Iron (Fe, atomic number 26) has a melting point of 1811 K and a boiling point of 3134 K.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_chemical_elements",
+  "category": "Table-heavy",
+  "evidence": [
+   "26 | Fe | Iron | [ak] | 8 | 4 | d-block | 55.845 | 7.874 | 1811 | 3134"
+  ]
+ },
+ {
+  "id": "nC063",
+  "question": "What five-character code does the database send back when I try to insert a duplicate into a column that must stay distinct?",
+  "ideal_answer": "23505, condition name unique_violation.",
+  "source_url": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+  "category": "Table-heavy",
+  "evidence": [
+   "23505 | unique_violation"
+  ]
+ },
+ {
+  "id": "nC064",
+  "question": "Which skyscraper is the loftiest on the list, how many floors does it have, and where does it stand?",
+  "ideal_answer": "Burj Khalifa in Dubai, United Arab Emirates: 828 m (2,717 ft), 163 floors plus 2 below ground, completed in 2010.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+  "category": "Table-heavy",
+  "evidence": [
+   "1 | Burj Khalifa | 828 | 2,717 | 163 (+ 2 below ground) | | Dubai | United Arab Emirates | 2010"
+  ]
+ },
+ {
+  "id": "nC065",
+  "question": "On the ISO country code list, what two-letter, three-letter and numeric codes does Germany have?",
+  "ideal_answer": "Germany: alpha-2 DE, alpha-3 DEU, numeric 276.",
+  "source_url": "https://www.iban.com/country-codes",
+  "category": "Table-heavy",
+  "evidence": [
+   "Germany | DE | DEU | 276"
+  ]
+ },
+ {
+  "id": "nC066",
+  "question": "What codes does the ISO 3166 table give for Japan, in the two-letter, three-letter and number forms?",
+  "ideal_answer": "Japan: alpha-2 JP, alpha-3 JPN, numeric 392.",
+  "source_url": "https://www.iban.com/country-codes",
+  "category": "Table-heavy",
+  "evidence": [
+   "Japan | JP | JPN | 392"
+  ]
+ },
+ {
+  "id": "nC067",
+  "question": "In the Windows system error code list, which constant and number does the system report when a file can't be located?",
+  "ideal_answer": "ERROR_FILE_NOT_FOUND, code 2 (0x2): the system cannot find the file specified.",
+  "source_url": "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-",
+  "category": "Table-heavy",
+  "evidence": [
+   "ERROR_FILE_NOT_FOUND 2 (0x2) The system cannot find the file specified."
+  ]
+ },
+ {
+  "id": "nC068",
+  "question": "Which Windows error constant and number corresponds to being refused permission to open something?",
+  "ideal_answer": "ERROR_ACCESS_DENIED, code 5 (0x5): access is denied.",
+  "source_url": "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-",
+  "category": "Table-heavy",
+  "evidence": [
+   "ERROR_ACCESS_DENIED 5 (0x5) Access is denied."
+  ]
+ },
+ {
+  "id": "nC069",
+  "question": "On the list of countries by nominal GDP, what are the American economy's figures from the IMF, World Bank and UN, in millions of US dollars?",
+  "ideal_answer": "United States: IMF (2026) 32,642,373; World Bank (2025) 30,769,700; United Nations (2024) 29,298,000 million US$.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)",
+  "category": "Table-heavy",
+  "evidence": [
+   "United States | 32,642,373 | 30,769,700 | 29,298,000"
+  ]
+ },
+ {
+  "id": "nC070",
+  "question": "Which HTTP message tells a visitor that the server won't answer because they haven't logged in successfully yet?",
+  "ideal_answer": "401 Unauthorized: the request was a legal request, but the server is refusing to respond to it; for use when authentication is possible but has failed or not yet been provided.",
+  "source_url": "https://www.w3schools.com/tags/ref_httpmessages.asp",
+  "category": "Table-heavy",
+  "evidence": [
+   "401 Unauthorized | The request was a legal request, but the server is refusing to respond to it. For use when authentication is possible but has failed or not yet been provided"
+  ]
+ },
+ {
+  "id": "nC071",
+  "question": "On the list of tallest buildings, how high is Shanghai's twisted tower and how many floors does it have?",
+  "ideal_answer": "Shanghai Tower: 632 m (2,073 ft), 128 floors plus 5 below ground, completed in 2015.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+  "category": "Table-heavy",
+  "evidence": [
+   "3 | Shanghai Tower | 632 | 2,073 | 128 (+ 5 below ground) | | Shanghai | China | 2015 | Tallest building in East Asia, tallest twisted building in the world; second tallest by floor count"
+  ]
+ },
+ {
+  "id": "nC072",
+  "question": "Which tower in Kuala Lumpur is the tallest in Southeast Asia, how high is it and when was it completed?",
+  "ideal_answer": "Merdeka Maybank Tower: 678.9 m (2,227 ft), 118 floors plus 5 below ground, completed in 2024.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+  "category": "Table-heavy",
+  "evidence": [
+   "2 | Merdeka Maybank Tower | 678.9 | 2,227 | 118 (+ 5 below ground) | | Kuala Lumpur | Malaysia | 2024 | Tallest building in Southeast Asia"
+  ]
+ },
+ {
+  "id": "nC073",
+  "question": "If every payment is published for the world to see, how can the system still keep users' identities hidden?",
+  "ideal_answer": "Privacy is kept by breaking the flow of information at another place: the public keys are kept anonymous. The public can see that someone is sending an amount to someone else, but without information linking the transaction to anyone, like a stock exchange tape that shows the time and size of trades without the parties. As an additional firewall, a new key pair should be used for each transaction.",
+  "source_url": "https://bitcoin.org/bitcoin.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "privacy can still be maintained by breaking the flow of information in another place: by keeping public keys anonymous. The public can see that someone is sending an amount to someone else, but without information linking the transaction to anyone."
+  ]
+ },
+ {
+  "id": "nC074",
+  "question": "Why does the conglomerate keep a huge pile of liquid reserves rather than investing everything, according to the owners' letter?",
+  "ideal_answer": "Berkshire holds a cash and U.S. Treasury bill position far in excess of what conventional wisdom deems necessary, as extreme fiscal conservatism: a corporate pledge to those who own it. During the 2008 panic it generated cash from operations and did not rely on commercial paper, bank lines or debt markets; it did not predict the economic paralysis but was always prepared for one.",
+  "source_url": "https://www.berkshirehathaway.com/letters/2023ltr.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "Your company also holds a cash and U.S. Treasury bill position far in excess of what conventional wisdom deems necessary. During the 2008 panic, Berkshire generated cash from operations and did not rely in any manner on commercial paper, bank lines or debt markets.",
+   "Extreme fiscal conservatism is a corporate pledge we make to those who have joined us in ownership of Berkshire."
+  ]
+ },
+ {
+  "id": "nC075",
+  "question": "When scoring a long sentence with a counting-based word predictor, why do implementations work with logs of the numbers, combining them by addition?",
+  "ideal_answer": "Probabilities are at most 1, so multiplying many of them makes the product smaller and smaller, and multiplying enough n-grams together would result in numerical underflow. Adding in log space is equivalent to multiplying in linear space, so log probabilities are combined by adding them, which gives results that are not as small.",
+  "source_url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "Multiplying enough n-grams together would result in numerical underflow. Adding in log space is equivalent to multiplying in linear space, so we combine log probabilities by adding them."
+  ]
+ },
+ {
+  "id": "nC076",
+  "question": "What does the key-value store do with a copy of data meant for a machine that is briefly offline, and what happens once that machine is back?",
+  "ideal_answer": "With hinted handoff, if node A is temporarily down or unreachable during a write, the replica that would normally live on A is sent to another node, D, with a hint in its metadata naming the intended recipient. D keeps hinted replicas in a separate local database that is scanned periodically, and when it detects that A has recovered it tries to deliver the replica to A, then may delete it locally.",
+  "source_url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "if node A is temporarily down or unreachable during a write operation then a replica that would normally have lived on A will now be sent to node D.",
+   "Upon detecting that A has recovered, D will attempt to deliver the replica to A."
+  ]
+ },
+ {
+  "id": "nC077",
+  "question": "What should someone with a second job do on their withholding paperwork, and when is the shortcut checkbox accurate?",
+  "ideal_answer": "Step 2 applies if you have more than one job at the same time, or are married filing jointly and you and your spouse both work; submit a separate Form W-4 for each job. If you and your spouse have a total of only two jobs, you may check the box in option (c), which must also be checked on the other job's form, and withholding then halves the standard deduction and tax brackets for each job. That option is accurate for jobs with similar pay; otherwise more tax than necessary may be withheld, and the bigger the pay difference the larger the extra amount.",
+  "source_url": "https://www.irs.gov/pub/irs-pdf/fw4.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "Step 2. Use this step if you (1) have more than one job at the same time, or (2) are married filing jointly and you and your spouse both work. Submit a separate Form W-4 for each job.",
+   "This option is accurate for jobs with similar pay; otherwise, more tax than necessary may be withheld"
+  ]
+ },
+ {
+  "id": "nC078",
+  "question": "Why does requiring more than half of the participants to accept guarantee that only one outcome can ever be settled on?",
+  "ideal_answer": "Because any two majorities have at least one acceptor in common. Letting a large enough set be any majority ensures that only a single value is chosen, provided an acceptor can accept at most one value.",
+  "source_url": "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "To ensure that only a single value is chosen, we can let a large enough set consist of any majority of the agents. Because any two majorities have at least one acceptor in common, this works if an acceptor can accept at most one value."
+  ]
+ },
+ {
+  "id": "nC079",
+  "question": "How does BERT get around the limitation that ordinary language models only read in one direction?",
+  "ideal_answer": "BERT uses a masked language model pre-training objective: it randomly masks some input tokens and predicts the original vocabulary id of each masked word from its context only. Unlike left-to-right pre-training, this lets the representation fuse the left and the right context, allowing a deep bidirectional Transformer.",
+  "source_url": "https://arxiv.org/pdf/1810.04805",
+  "category": "PDFs",
+  "evidence": [
+   "The masked language model randomly masks some of the tokens from the input, and the objective is to predict the original vocabulary id of the masked",
+   "the MLM ob- jective enables the representation to fuse the left and the right context"
+  ]
+ },
+ {
+  "id": "nC080",
+  "question": "In the original Transformer paper, why use several attention heads side by side rather than a single one?",
+  "ideal_answer": "Multi-head attention lets the model jointly attend to information from different representation subspaces at different positions; with a single attention head, averaging inhibits this.",
+  "source_url": "https://arxiv.org/pdf/1706.03762",
+  "category": "PDFs",
+  "evidence": [
+   "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this."
+  ]
+ },
+ {
+  "id": "nC081",
+  "question": "Why doesn't adapting a big model with low-rank update matrices slow down serving, according to the LoRA paper?",
+  "ideal_answer": "The simple linear design allows the trainable matrices to be merged with the frozen weights when deployed, introducing no inference latency compared to a fully fine-tuned model.",
+  "source_url": "https://arxiv.org/pdf/2106.09685",
+  "category": "PDFs",
+  "evidence": [
+   "Our simple linear design allows us to merge the trainable matrices with the frozen weights when deployed, introducing no inference latency compared to a fully"
+  ]
+ },
+ {
+  "id": "nC082",
+  "question": "In QLoRA, how much memory does squeezing the scaling constants save per weight?",
+  "ideal_answer": "Double Quantization quantizes the quantization constants, saving an average of about 0.37 bits per parameter (approximately 3 GB for a 65B model).",
+  "source_url": "https://arxiv.org/pdf/2305.14314",
+  "category": "PDFs",
+  "evidence": [
+   "(2) Double Quantization, a method that quantizes the quantization constants, saving an average of about 0.37 bits per parameter (approximately 3 GB for a 65B model)."
+  ]
+ },
+ {
+  "id": "nC083",
+  "question": "What problem does QLoRA's third innovation solve when training on very long inputs?",
+  "ideal_answer": "Paged Optimizers use NVIDIA unified memory to avoid the gradient checkpointing memory spikes that occur when processing a mini-batch with a long sequence length.",
+  "source_url": "https://arxiv.org/pdf/2305.14314",
+  "category": "PDFs",
+  "evidence": [
+   "(3) Paged Optimizers, using NVIDIA unified memory to avoid the gradient checkpointing memory spikes that occur when processing a mini-batch with a long sequence length."
+  ]
+ },
+ {
+  "id": "nC084",
+  "question": "What slows down the final stretch of a MapReduce job, and why might a single computer be the cause?",
+  "ideal_answer": "A straggler: a machine that takes an unusually long time to complete one of the last few map or reduce tasks. For example, a machine with a bad disk may have frequent correctable errors that slow its read performance from 30 MB/s to 1 MB/s.",
+  "source_url": "https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "One of the common causes that lengthens the total time taken for a MapReduce operation is a",
+   "a ma- chine that takes an unusually long time to complete one of the last few map or reduce tasks in the computation.",
+   "a machine with a bad disk may experience fre- quent correctable errors that slow its read performance from 30 MB/s to 1 MB/s."
+  ]
+ },
+ {
+  "id": "nC085",
+  "question": "In the Raft paper, when does a log record count as final?",
+  "ideal_answer": "An entry is considered committed if it is safe for that entry to be applied to state machines.",
+  "source_url": "https://raft.github.io/raft.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "An entry is considered committed if it is safe for that entry to be applied to state machines."
+  ]
+ },
+ {
+  "id": "nC086",
+  "question": "In the AES standard, how many pieces of four-word key material come out of the key expansion, and where is each one used?",
+  "ideal_answer": "A round key is one of the Nr + 1 arrays of four words derived from the block cipher key using the key expansion routine; each round key is an input to an instance of ADDROUNDKEY() in the AES block cipher.",
+  "source_url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "Round key One of the Nr + 1 arrays of four words that are derived from the block cipher key using the key expansion routine; each round key is an input to an instance of ADDROUNDKEY() in the AES block cipher."
+  ]
+ }
+]

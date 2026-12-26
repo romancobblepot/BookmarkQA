@@ -1,0 +1,44 @@
+# Secrets and tokens: never in git
+.env
+.env.*
+data/my_token.txt
+
+# Local data: crawled pages, indexes, databases, logs, personal files, evaluation output
+data/html/
+data/index/
+data/index_cohere-embed-v5.0-pro/
+data/crawler.db
+data/tenants.json
+data/extension_received.json
+data/eval/
+data/format_review/
+data/format_review_md/
+data/format_review_cache/
+data/goldens_mini_v1/
+data/goldens_mini_v1_src/
+data/*.log
+data/**/*.html
+data/**/*.htm
+
+# Local tool state
+ecr_scans/
+.claude/
+.DS_Store
+
+# Python and Node
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.deepeval/
+node_modules/
+
+# Private notes
+Iterations_summary.md
+Iteration_*.json
+ANALYSIS.md
+non_article.txt
+/Ideas.md
+PLAN.md
+/PROGRESS.md
+/plan_*.md

@@ -1,0 +1,146 @@
+[
+ {
+  "page": "4_code_and_notebooks/11_github-com-karpathy-micrograd-blob-master-micrograd-engine-py.txt",
+  "retriever": {
+   "query": "In micrograd's engine, how does the program decide the order in which to push derivatives back through the computation when I call the final step?",
+   "ideal_answer": "backward builds a topological ordering of the graph with a recursive build_topo that visits each node's children (the _prev set) before appending the node itself. It then sets the output's gradient to 1 and calls each node's _backward in reversed topological order, applying the chain rule one variable at a time.",
+   "evidence": [
+    "# topological order all of the children in the graph topo = [] visited = set() def build_topo(v): if v not in visited: visited.add(v) for child in v._prev: build_topo(child) topo.append(v) build_topo(self)",
+    "go one variable at a time and apply the chain rule to get its gradient self.grad = 1 for v in reversed(topo): v._backward()"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/11_github-com-karpathy-micrograd-blob-master-micrograd-engine-py.txt",
+  "retriever": {
+   "query": "In micrograd, why do units whose activation was negative receive no gradient flowing back through the rectifier?",
+   "ideal_answer": "In relu, the backward step adds (out.data > 0) * out.grad to the input's gradient. When the output was clipped to 0 (the input was negative) the comparison is false, so nothing flows back.",
+   "evidence": [
+    "def relu(self): out = Value(0 if self.data < 0 else self.data, (self,), 'ReLU') def _backward(): self.grad += (out.data > 0) * out.grad"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/05_github-com-golang-go-blob-master-src-strings-builder-go.txt",
+  "retriever": {
+   "query": "In Go, what happens if I accidentally duplicate a string-building helper after it already holds content and keep using the copy?",
+   "ideal_answer": "Builder has a dynamic copy check: copyCheck panics with \"strings: illegal use of non-zero Builder copied by value\" when a non-zero Builder that was copied by value is used. The documentation says not to copy a non-zero Builder.",
+   "evidence": [
+    "// Do not copy a non-zero Builder.",
+    "panic(\"strings: illegal use of non-zero Builder copied by value\")"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/05_github-com-golang-go-blob-master-src-strings-builder-go.txt",
+  "retriever": {
+   "query": "How can I reserve room ahead of time so that appending a known amount of text doesn't cause repeated reallocations, and what if I pass a negative size?",
+   "ideal_answer": "Call Grow(n): it grows the capacity if necessary to guarantee space for another n bytes, so at least n bytes can be written without another allocation. If n is negative, Grow panics.",
+   "evidence": [
+    "// Grow grows b's capacity, if necessary, to guarantee space for // another n bytes. After Grow(n), at least n bytes can be written to b // without another allocation. If n is negative, Grow panics."
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/14_github-com-kubernetes-examples-blob-master-web-guestbook-all-in-one-gu.txt",
+  "retriever": {
+   "query": "In the Kubernetes guestbook demo, how many instances of the read-only copies of the data store run compared with the writable primary?",
+   "ideal_answer": "The primary (leader) Deployment runs 1 replica and the follower Deployment runs 2 replicas.",
+   "evidence": [
+    "name: redis-leader spec: selector: matchLabels: app: redis role: leader tier: backend replicas: 1",
+    "name: redis-follower spec: selector: matchLabels: app: redis role: follower tier: backend replicas: 2"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/02_github-com-python-cpython-blob-main-Lib-heapq-py.txt",
+  "retriever": {
+   "query": "Why does Python's priority-queue module avoid exiting early from the sift loop, as many textbooks do, when moving the displaced element into place?",
+   "ideal_answer": "The comment says the loop could break out as soon as the new item is less than or equal to both children, but that is not a good idea. During a heap pop the last array element that is sifted in tends to be large, so comparing it against values from the root usually doesn't pay and usually doesn't get out of the loop early. It cites Knuth, Volume 3.",
+   "evidence": [
+    "# We *could* break out of the loop as soon as we find a pos where newitem <= # both its children, but turns out that's not a good idea, and despite that # many books write the algorithm that way. During a heap pop, the last array # element is sifted in, and that tends to be large, so that comparing it # against values starting from the root usually doesn't pay (= usually doesn't # get us out of the loop early). See Knuth, Volume 3, where this is # explained and quantified in an exercise."
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/12_github-com-karpathy-nanoGPT-blob-master-model-py.txt",
+  "retriever": {
+   "query": "In nanoGPT's optimizer setup, which parameters get weight decay and which don't?",
+   "ideal_answer": "Any parameter that is 2D (all weight tensors in matmuls plus embeddings) is weight decayed; all biases and layernorms (1D) are not.",
+   "evidence": [
+    "# create optim groups. Any parameters that is 2D will be weight decayed, otherwise no. # i.e. all weight tensors in matmuls + embeddings decay, all biases and layernorms don't."
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/12_github-com-karpathy-nanoGPT-blob-master-model-py.txt",
+  "retriever": {
+   "query": "During generation in nanoGPT, what shortcut avoids running the output layer on every position?",
+   "ideal_answer": "An inference-time mini-optimization: only the lm_head is forwarded on the very last position.",
+   "evidence": [
+    "# inference-time mini-optimization: only forward the lm_head on the very last position"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/12_github-com-karpathy-nanoGPT-blob-master-model-py.txt",
+  "retriever": {
+   "query": "How does nanoGPT shrink the context window of a pretrained GPT-2 checkpoint so a smaller model can use it?",
+   "ideal_answer": "Through model surgery to decrease the block size, for example loading the GPT-2 pretrained checkpoint (block size 1024) but wanting a smaller block size for a smaller, simpler model.",
+   "evidence": [
+    "# model surgery to decrease the block size if necessary # e.g. we may load the GPT2 pretrained model checkpoint (block size 1024) # but want to use a smaller block size for some smaller, simpler model"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/08_github-com-google-guava-blob-master-guava-src-com-google-common-base-S.txt",
+  "retriever": {
+   "query": "Which Guava string utility hands back an empty text when it is given a missing one?",
+   "ideal_answer": "Strings.nullToEmpty: it returns the given string if it is non-null, and the empty string otherwise.",
+   "evidence": [
+    "Returns the given string if it is non-null; the empty string otherwise."
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/08_github-com-google-guava-blob-master-guava-src-com-google-common-base-S.txt",
+  "retriever": {
+   "query": "In Guava, how do I left-pad text so that it reaches a minimum width?",
+   "ideal_answer": "Strings.padStart returns a string of at least minLength consisting of the given string prepended with padding characters.",
+   "evidence": [
+    "Returns a string, of length at least {@code minLength}, consisting of {@code string} prepended"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/08_github-com-google-guava-blob-master-guava-src-com-google-common-base-S.txt",
+  "retriever": {
+   "query": "Which Guava utility builds a text by chaining a given number of copies of another text?",
+   "ideal_answer": "Strings.repeat returns a string consisting of a specific number of concatenated copies of an input string.",
+   "evidence": [
+    "Returns a string consisting of a specific number of concatenated copies of an input string."
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/07_github-com-redis-redis-blob-unstable-src-adlist-c.txt",
+  "retriever": {
+   "query": "In Redis's linked-list code, what does the function that turns the last element into the first do when the list holds a single item?",
+   "ideal_answer": "listRotateTailToHead removes the tail node and inserts it at the head, but returns immediately without changing anything when the list length is 1 or less.",
+   "evidence": [
+    "/* Rotate the list removing the tail node and inserting it to the head. */ void listRotateTailToHead(list *list) { if (listLength(list) <= 1) return;"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/07_github-com-redis-redis-blob-unstable-src-adlist-c.txt",
+  "retriever": {
+   "query": "In Redis's generic list code, how does emptying a list differ from releasing it?",
+   "ideal_answer": "listEmpty removes all the elements without destroying the list itself, while listRelease frees the whole list (and cannot fail).",
+   "evidence": [
+    "/* Remove all the elements from the list without destroying the list itself. */",
+    "/* Free the whole list. * * This function can't fail. */"
+   ]
+  }
+ }
+]

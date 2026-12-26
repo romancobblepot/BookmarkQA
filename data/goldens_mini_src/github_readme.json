@@ -1,0 +1,144 @@
+[
+ {
+  "page": "3_github_readme/18_github-com-psf-requests.txt",
+  "retriever": {
+   "query": "Is the old advice about manually encoding my form data before posting still needed with this Python web-calling package?",
+   "ideal_answer": "No. Requests lets you send HTTP/1.1 requests extremely easily: there is no need to manually add query strings to URLs or to form-encode PUT and POST data, and nowadays you can just use the json method.",
+   "evidence": [
+    "There’s no need to manually add query strings to your URLs, or to form-encode your PUT & POST data — but nowadays, just use the json method!"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/18_github-com-psf-requests.txt",
+  "retriever": {
+   "query": "When downloading the source of this Python HTTP package with git, I get a complaint about a strange commit date. What do I do?",
+   "ideal_answer": "Add the -c fetch.fsck.badTimezone=ignore flag when cloning, to avoid an error about a bad commit timestamp: git clone -c fetch.fsck.badTimezone=ignore https://github.com/psf/requests.git. You can also apply the setting to your global Git config with git config --global fetch.fsck.badTimezone ignore.",
+   "evidence": [
+    "When cloning the Requests repository, you may need to add the -c fetch.fsck.badTimezone=ignore flag to avoid an error about a bad commit timestamp"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/14_github-com-vllm-project-vllm.txt",
+  "retriever": {
+   "query": "How does vLLM avoid wasting graphics-card RAM on the stored per-token state of running generations?",
+   "ideal_answer": "The README lists efficient management of attention key and value memory with PagedAttention as one of the ways vLLM is fast.",
+   "evidence": [
+    "Efficient management of attention key and value memory with PagedAttention"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/14_github-com-vllm-project-vllm.txt",
+  "retriever": {
+   "query": "Does vLLM expose an interface that apps written for a commercial chatbot vendor's cloud API can connect to?",
+   "ideal_answer": "Yes. vLLM provides an OpenAI-compatible API server, plus Anthropic Messages API and gRPC support.",
+   "evidence": [
+    "OpenAI-compatible API server, plus Anthropic Messages API and gRPC support"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/19_github-com-ggml-org-llama-cpp.txt",
+  "retriever": {
+   "query": "How do I quickly pull a tiny checkpoint from the Hub and chat with it using llama.cpp, and also expose it over HTTP?",
+   "ideal_answer": "Once installed, run llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF to download and run a model directly from Hugging Face, and llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF to launch an OpenAI-compatible API server.",
+   "evidence": [
+    "Download and run a model directly from Hugging Face llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF",
+    "Launch OpenAI-compatible API server llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/18_github-com-psf-requests.txt",
+  "retriever": {
+   "query": "Does the Python requests package reuse sockets for repeated calls to the same host and keep login state between them?",
+   "ideal_answer": "The README lists Keep-Alive & Connection Pooling and Sessions with Cookie Persistence among its supported features.",
+   "evidence": [
+    "Keep-Alive & Connection Pooling",
+    "Sessions with Cookie Persistence"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/17_github-com-tensorflow-tensorflow.txt",
+  "retriever": {
+   "query": "How can I install a smaller TensorFlow build without GPU support, and how do I update it later?",
+   "ideal_answer": "Install the CPU-only package with pip install tensorflow-cpu, and update by adding the --upgrade flag to the install commands.",
+   "evidence": [
+    "A smaller CPU-only TensorFlow package is also available: pip install tensorflow-cpu To update TensorFlow to the latest version, add the --upgrade flag to the commands above."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/17_github-com-tensorflow-tensorflow.txt",
+  "retriever": {
+   "query": "Which group inside Google first built TensorFlow, and for what purpose?",
+   "ideal_answer": "Researchers and engineers in the Machine Intelligence team at Google Brain, to conduct research in machine learning and neural networks.",
+   "evidence": [
+    "TensorFlow was originally developed by researchers and engineers working within the Machine Intelligence team at Google Brain to conduct research in machine learning and neural networks."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/17_github-com-tensorflow-tensorflow.txt",
+  "retriever": {
+   "query": "Where do I get the latest unreleased TensorFlow builds for testing, and what are the packages called?",
+   "ideal_answer": "Nightly binaries are available for testing as the tf-nightly and tf-nightly-cpu packages on PyPI.",
+   "evidence": [
+    "Nightly binaries are available for testing using the tf-nightly and tf-nightly-cpu packages on PyPI."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/15_github-com-facebook-react.txt",
+  "retriever": {
+   "query": "Can I adopt React in a project that already exists without rewriting it, and where else besides the browser can it run?",
+   "ideal_answer": "Yes. React makes no assumptions about the rest of your technology stack, so you can develop new features in React without rewriting existing code. It can also render on the server using Node and power mobile apps using React Native.",
+   "evidence": [
+    "We don't make assumptions about the rest of your technology stack, so you can develop new features in React without rewriting existing code. React can also render on the server using Node and power mobile apps using React Native"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/15_github-com-facebook-react.txt",
+  "retriever": {
+   "query": "What benefit does the React README claim for describing views for each state rather than updating the screen step by step?",
+   "ideal_answer": "Declarative views make your code more predictable, simpler to understand, and easier to debug.",
+   "evidence": [
+    "Declarative views make your code more predictable, simpler to understand, and easier to debug."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/12_github-com-pallets-flask.txt",
+  "retriever": {
+   "query": "If I pick the lightweight Python framework from Pallets, am I told which folders and add-on packages to use?",
+   "ideal_answer": "No. Flask offers suggestions but doesn't enforce any dependencies or project layout; it is up to the developer to choose the tools and libraries they want to use.",
+   "evidence": [
+    "Flask offers suggestions, but doesn't enforce any dependencies or project layout. It is up to the developer to choose the tools and libraries they want to use."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/12_github-com-pallets-flask.txt",
+  "retriever": {
+   "query": "Which two existing libraries did Flask start out as a thin layer over?",
+   "ideal_answer": "Werkzeug and Jinja.",
+   "evidence": [
+    "It began as a simple wrapper around Werkzeug and Jinja"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/16_github-com-rust-lang-rust.txt",
+  "retriever": {
+   "query": "Why does the main Rust repository say people should choose the language, apart from its tooling?",
+   "ideal_answer": "Performance (fast and memory-efficient, suitable for critical services and embedded devices, easily integrated with other languages) and reliability (a rich type system and ownership model ensure memory and thread safety, reducing bugs at compile-time); the README also lists productivity.",
+   "evidence": [
+    "Performance: Fast and memory-efficient, suitable for critical services, embedded devices, and easily integrated with other languages. Reliability: Our rich type system and ownership model ensure memory and thread safety, reducing bugs at compile-time."
+   ]
+  }
+ }
+]

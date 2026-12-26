@@ -1,0 +1,748 @@
+[
+ {
+  "page": "2_docs/01_docs-apollo-io-reference-authentication.txt",
+  "retriever": {
+   "query": "In the Apollo API, which user does a request made with an API key act as, and how can you confirm it?",
+   "ideal_answer": "An API key identifies your Apollo workspace, not the user who created it. Every API key request acts as the workspace's longest-standing active admin: the earliest-created user who hasn't been deleted and has admin access, and by default that user owns the records you create. To confirm which user your key acts as, call get current user profile with the key; the id returned is the acting user, and the same value can appear in owner fields such as object_owner_id.",
+   "evidence": [
+    "When you create an API key, it identifies your Apollo workspace, not the user who created it.",
+    "Every API key request acts as your workspace's longest-standing active admin: the earliest-created user who hasn't been deleted and has admin access.",
+    "To confirm which user your key acts as, call get current user profile with it."
+   ]
+  },
+  "faithfulness": {
+   "query": "When should I use API key authentication and when OAuth 2.0 with the Apollo API?",
+   "ideal_context": [
+    "How you authenticate depends on whether you're accessing your own Apollo workspace or building an integration for other Apollo users.\n- For your own workspace: Use API key authentication.\n- For other Apollo users: Use OAuth authentication.",
+    "Apollo users accessing their own data authenticate with an API key passed in the x-api-key header.",
+    "Apollo partners accessing data on behalf of other Apollo users authenticate with an OAuth 2.0 access token passed in the Authorization: Bearer header."
+   ]
+  },
+  "correctness": {
+   "question": "What kind of API key does Apollo recommend, and which header carries it?",
+   "ideal_answer": "Apollo recommends a scoped key limited to the endpoints your workflow requires, using a master API key only when an endpoint needs it. The key is passed in the x-api-key header.",
+   "evidence": [
+    "Apollo recommends that you use a scoped key limited to the endpoints your workflow requires. Use a master API key only when an endpoint needs it.",
+    "authenticate with an API key passed in the x-api-key header"
+   ]
+  }
+ },
+ {
+  "page": "2_docs/02_docs-nvidia-com-cugraph-latest-nx-cugraph.txt",
+  "retriever": {
+   "query": "How much faster did nx-cugraph make the betweenness centrality demo than plain NetworkX?",
+   "ideal_answer": "Without nx-cugraph the demo script took a wall time of 7min 41s. With NX_CUGRAPH_AUTOCONFIG=True it took a wall time of 5.32 s.",
+   "evidence": [
+    "Wall time: 7min 41s",
+    "NX_CUGRAPH_AUTOCONFIG=True ipython demo.ipy",
+    "Wall time: 5.32 s"
+   ]
+  },
+  "faithfulness": {
+   "query": "What is nx-cugraph and how do you enable it?",
+   "ideal_context": [
+    "nx-cugraph is a NetworkX backend that provides GPU acceleration to many popular NetworkX algorithms.",
+    "Zero Code Change Acceleration Just set the environment variable NX_CUGRAPH_AUTOCONFIG=True to enable nx-cugraph in NetworkX.",
+    "Run the same code on CPU or GPU Nothing changes, not even your import statements, when going from CPU to GPU."
+   ]
+  },
+  "correctness": {
+   "question": "What is the release status of nx-cugraph?",
+   "ideal_answer": "nx-cugraph is Generally Available (GA) as part of the RAPIDS package.",
+   "evidence": [
+    "nx-cugraph is now Generally Available (GA) as part of the RAPIDS package."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/04_huggingface-co-learn-agents-course-en-unit0-introduction.txt",
+  "retriever": {
+   "query": "What do you need to complete to earn the fundamentals certification versus the certificate of completion in the Hugging Face AI Agents course?",
+   "ideal_answer": "For the fundamentals certification you need to complete Unit 1. For the certificate of completion you need to complete Unit 1, one of the use case assignments proposed during the course, and the final challenge. The certification process is completely free and there is no deadline.",
+   "evidence": [
+    "To get a certification for fundamentals: you need to complete Unit 1 of the course.",
+    "To get a certificate of completion: you need to complete Unit 1, one of the use case assignments we’ll propose during the course, and the final challenge.",
+    "There’s no deadline for the certification process."
+   ]
+  },
+  "faithfulness": {
+   "query": "What do chapters 1 and 2 of the Agents course syllabus cover, and what are the three bonus units?",
+   "ideal_context": [
+    "| 1 | Agent Fundamentals | Explain Tools, Thoughts, Actions, Observations, and their formats. Explain LLMs, messages, special tokens and chat templates. Show a simple use case using python functions as tools.",
+    "| 2 | Frameworks | Understand how the fundamentals are implemented in popular libraries : smolagents, LangGraph, LLamaIndex",
+    "In addition to the main syllabus, you have 3 bonus units:\n- Bonus Unit 1 : Fine-tuning an LLM for Function-calling\n- Bonus Unit 2 : Agent Observability and Evaluation\n- Bonus Unit 3 : Agents in Games with Pokemon"
+   ]
+  },
+  "correctness": {
+   "question": "What prerequisites and tools does the AI Agents course require?",
+   "ideal_answer": "You should have basic knowledge of Python and basic knowledge of LLMs (Unit 1 has a section to recap them). You only need two things: a computer with an internet connection, and a free Hugging Face account to push and load models and agents and create Spaces.",
+   "evidence": [
+    "Basic knowledge of Python",
+    "Basic knowledge of LLMs (we have a section in Unit 1 to recap what they are)",
+    "A Hugging Face Account: to push and load models, agents, and create Spaces."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/13_www-postgresql-org-docs-current-indexes-types-html.txt",
+  "retriever": {
+   "query": "For which comparisons can PostgreSQL use a B-tree index, and when can a LIKE pattern use one?",
+   "ideal_answer": "B-trees can handle equality and range queries on data that can be sorted into some ordering; the planner considers one for comparisons using <, <=, =, >= and >, and BETWEEN, IN and IS NULL or IS NOT NULL conditions can also use it. For LIKE and ~ the pattern must be a constant anchored to the beginning of the string, for example col LIKE 'foo%' or col ~ '^foo', but not col LIKE '%bar'.",
+   "evidence": [
+    "B-trees can handle equality and range queries on data that can be sorted into some ordering.",
+    "if the pattern is a constant and is anchored to the beginning of the string",
+    "col LIKE 'foo%' or col ~ '^foo', but not col LIKE '%bar'"
+   ]
+  },
+  "faithfulness": {
+   "query": "What is a Hash index in PostgreSQL and how do you create one?",
+   "ideal_context": [
+    "By default, the CREATE INDEX command creates B-tree indexes, which fit the most common situations. The other index types are selected by writing the keyword USING followed by the index type name. For example, to create a Hash index:\nCREATE INDEX name ON table USING HASH (column);",
+    "Hash indexes store a 32-bit hash code derived from the value of the indexed column. Hence, such indexes can only handle simple equality comparisons. The query planner will consider using a hash index whenever an indexed column is involved in a comparison using the equal operator:"
+   ]
+  },
+  "correctness": {
+   "question": "What is a BRIN index and when is it most effective?",
+   "ideal_answer": "BRIN (Block Range INdexes) store summaries about the values stored in consecutive physical block ranges of a table. They are most effective for columns whose values are well-correlated with the physical order of the table rows. For data types with a linear sort order, the summary is the minimum and maximum values in the column for each block range.",
+   "evidence": [
+    "BRIN indexes (a shorthand for Block Range INdexes) store summaries about the values stored in consecutive physical block ranges of a table.",
+    "they are most effective for columns whose values are well-correlated with the physical order of the table rows",
+    "the indexed data corresponds to the minimum and maximum values of the values in the column for each block range"
+   ]
+  }
+ },
+ {
+  "page": "2_docs/10_fastapi-tiangolo-com-tutorial-path-params.txt",
+  "retriever": {
+   "query": "In FastAPI, why must the /users/me path operation be declared before /users/{user_id}?",
+   "ideal_answer": "Because path operations are evaluated in order. If /users/{user_id} came first, it would also match /users/me, treating it as a parameter user_id with a value of \"me\".",
+   "evidence": [
+    "Because path operations are evaluated in order, you need to make sure that the path for /users/me is declared before the one for /users/{user_id}",
+    "Otherwise, the path for /users/{user_id} would match also for /users/me"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does FastAPI do when a path parameter declared as an int receives the value foo?",
+   "ideal_context": [
+    "But if you go to the browser at http://127.0.0.1:8000/items/foo, you will see a nice HTTP error of:",
+    "\"msg\": \"Input should be a valid integer, unable to parse string as an integer\"",
+    "because the path parameter item_id had a value of \"foo\", which is not an int.",
+    "The same error would appear if you provided a float instead of an int, as in: http://127.0.0.1:8000/items/4.2",
+    "All the data validation is performed under the hood by Pydantic, so you get all the benefits from it."
+   ]
+  },
+  "correctness": {
+   "question": "How do you declare a FastAPI path parameter that itself contains a path such as home/johndoe/myfile.txt?",
+   "ideal_answer": "Use the path convertor from Starlette: declare the route as /files/{file_path:path}, where the last part, :path, tells it that the parameter should match any path. OpenAPI doesn't support declaring a path parameter that contains a path, so the docs will still work but won't say the parameter contains a path. For a leading slash, the URL needs a double slash, as in /files//home/johndoe/myfile.txt.",
+   "evidence": [
+    "/files/{file_path:path}",
+    "the last part, :path, tells it that the parameter should match any path",
+    "OpenAPI doesn't support a way to declare a path parameter to contain a path inside",
+    "/files//home/johndoe/myfile.txt, with a double slash (//) between files and home"
+   ]
+  }
+ },
+ {
+  "page": "2_docs/14_developer-chrome-com-docs-extensions-reference-api-bookmarks.txt",
+  "retriever": {
+   "query": "What permission does the chrome.bookmarks API need in the manifest, and what does bookmarks.create() make when url is missing?",
+   "ideal_answer": "You must declare the \"bookmarks\" permission in the extension manifest. bookmarks.create() creates a bookmark or folder under the specified parentId; if url is NULL or missing, it will be a folder.",
+   "evidence": [
+    "You must declare the \"bookmarks\" permission in the extension manifest to use the bookmarks API.",
+    "Creates a bookmark or folder under the specified parentId. If url is NULL or missing, it will be a folder."
+   ]
+  },
+  "faithfulness": {
+   "query": "Which bookmark changes fire the onChanged event, and what does onRemoved send when a folder is removed recursively?",
+   "ideal_context": [
+    "Fired when a bookmark or folder changes. Note: Currently, only title and url changes trigger this.",
+    "Fired when a bookmark or folder is removed. When a folder is removed recursively, a single notification is fired for the folder, and none for its contents."
+   ]
+  },
+  "correctness": {
+   "question": "Which properties of a bookmark can bookmarks.update() change?",
+   "ideal_answer": "update() updates the properties of a bookmark or folder. You specify only the properties you want to change, and unspecified properties are left unchanged. Currently, only title and url are supported.",
+   "evidence": [
+    "Specify only the properties that you want to change; unspecified properties will be left unchanged.",
+    "Note: Currently, only 'title' and 'url' are supported."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/09_docs-docker-com-get-started-docker-overview.txt",
+  "retriever": {
+   "query": "How does a container differ from a virtual machine in Docker's overview, and what is the trade-off?",
+   "ideal_answer": "A virtual machine isolates software by pretending to be a whole computer: every VM boots its own complete operating system, including its own kernel. A container is still a process, so every container on a machine shares that machine's kernel; there is no operating system to boot, so a container starts in about a second and one machine can run many. The trade-off is that a VM's isolation is stronger: containers that share a kernel are separated by that kernel, while VMs are separated by the hardware boundary the hypervisor creates.",
+   "evidence": [
+    "Every VM boots its own complete operating system, including its own kernel",
+    "every container on a machine shares that machine’s kernel",
+    "The trade-off is that a VM’s isolation is stronger"
+   ]
+  },
+  "faithfulness": {
+   "query": "Why are Docker images immutable and made of layers, and where does a running container write data?",
+   "ideal_context": [
+    "Images are immutable. Once built, an image never changes. Ten containers started from the same image start from exactly the same files, today or next month. To change an image, you build a new one.",
+    "Images are made of layers. Each layer is a set of file changes: add these files, change those.",
+    "When a container starts, it uses the image’s layers as they are and adds one thin writable layer of its own on top. Anything the running app writes, such as a new to-do in its database, goes into that writable layer, never into the image."
+   ]
+  },
+  "correctness": {
+   "question": "How is a Docker image's full name made up, using docker.io/library/node:22-slim as the example?",
+   "ideal_answer": "It has three parts: the registry (docker.io; if left out Docker uses Docker Hub), the repository (library/node; required) and the tag (22-slim; if left out Docker uses latest). Docker Official Images live in the library namespace, which can also be left out, so node:22-slim and docker.io/library/node:22-slim are the same image.",
+   "evidence": [
+    "| Registry | docker.io | Docker uses Docker Hub |",
+    "| Repository | library/node | Required |",
+    "| Tag | 22-slim | Docker uses latest |",
+    "That’s why node:22-slim and docker.io/library/node:22-slim are the same image."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/07_react-dev-learn.txt",
+  "retriever": {
+   "query": "Why does React require a key attribute on list items rendered with map(), and where should the key come from?",
+   "ideal_answer": "For each item in a list you should pass a string or a number that uniquely identifies that item among its siblings. Usually the key should come from your data, such as a database ID. React uses your keys to know what happened if you later insert, delete, or reorder the items.",
+   "evidence": [
+    "you should pass a string or a number that uniquely identifies that item among its siblings",
+    "Usually, a key should be coming from your data, such as a database ID.",
+    "React uses your keys to know what happened if you later insert, delete, or reorder the items."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does lifting state up mean in React, and how do two buttons end up sharing a count?",
+   "ideal_context": [
+    "To make both MyButton components display the same count and update together, you need to move the state from the individual buttons “upwards” to the closest component containing all of them.",
+    "The information you pass down like this is called props.",
+    "This is called “lifting state up”. By moving state up, you’ve shared it between components."
+   ]
+  },
+  "correctness": {
+   "question": "What do you get from useState, and what happens when you call the setter?",
+   "ideal_answer": "useState gives you two things: the current state (count) and the function that lets you update it (setCount); the convention is to name them [something, setSomething]. The first time the button is displayed count is 0 because 0 was passed to useState(). Calling setCount tells React to call your component function again, which is called a re-render.",
+   "evidence": [
+    "You’ll get two things from useState: the current state (count), and the function that lets you update it (setCount).",
+    "the convention is to write [something, setSomething]",
+    "Calling setCount tells React to call your component function again. This is called a re-render."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/08_kubernetes-io-docs-concepts-workloads-pods.txt",
+  "retriever": {
+   "query": "How do containers in the same Kubernetes Pod communicate, compared with containers in different Pods?",
+   "ideal_answer": "Within a Pod, containers share an IP address and port space and can find each other via localhost. They can also use standard inter-process communications such as SystemV semaphores or POSIX shared memory. Containers in different Pods have distinct IP addresses and cannot communicate by OS-level IPC without special configuration; they use IP networking to communicate.",
+   "evidence": [
+    "Within a Pod, containers share an IP address and port space, and can find each other via localhost.",
+    "standard inter-process communications like SystemV semaphores or POSIX shared memory",
+    "Containers in different Pods have distinct IP addresses and can not communicate by OS-level IPC without special configuration."
+   ]
+  },
+  "faithfulness": {
+   "query": "Why are Pods rarely created directly in Kubernetes, and what should you use instead?",
+   "ideal_context": [
+    "Usually you don't need to create Pods directly, even singleton Pods. Instead, create them using workload resources such as Deployment or Job. If your Pods need to track state, consider the StatefulSet resource.",
+    "You'll rarely create individual Pods directly in Kubernetes—even singleton Pods. This is because Pods are designed as relatively ephemeral, disposable entities."
+   ]
+  },
+  "correctness": {
+   "question": "How are CPU limits and memory limits enforced for a container in a Kubernetes Pod?",
+   "ideal_answer": "CPU limits are enforced by CPU throttling: when a container approaches its CPU limit, the kernel restricts its access to CPU. Memory limits are enforced by the kernel with out-of-memory (OOM) kills when a container exceeds its limit. The kube-scheduler uses resource requests to decide which node to place the Pod on, and the kubelet enforces the limits.",
+   "evidence": [
+    "CPU limits are enforced by CPU throttling.",
+    "Memory limits are enforced by the kernel with out-of-memory (OOM) kills when a container exceeds its limit.",
+    "the kubelet enforces those limits so that the running container is not allowed to use more of that resource than the limit you set"
+   ]
+  }
+ },
+ {
+  "page": "2_docs/06_developer-mozilla-org-en-US-docs-Web-API-Fetch-API-Using-Fetch.txt",
+  "retriever": {
+   "query": "Does fetch() reject its promise when the server responds with a 404, and how should you handle error statuses?",
+   "ideal_answer": "fetch() rejects the promise on some errors, but not if the server responds with an error status like 404. So you should also check the response status (response.ok) and throw an error if it is not OK.",
+   "evidence": [
+    "The fetch() function will reject the promise on some errors, but not if the server responds with an error status like 404: so we also check the response status and throw if it is not OK."
+   ]
+  },
+  "faithfulness": {
+   "query": "Why can't you send the same fetch Request with a body twice, and how do you work around it?",
+   "ideal_context": [
+    "Note that just like response bodies, request bodies are streams, and making the request reads the stream, so if a request contains a body, you can't make it twice:",
+    "Instead, you would need to create a clone of the request before sending it:"
+   ]
+  },
+  "correctness": {
+   "question": "What request method does fetch() use by default, and when can a request include a body?",
+   "ideal_answer": "By default fetch() makes a GET request, and you can use the method option for a different method. You cannot include a body with GET requests; bodies are for requests such as POST or PUT. If the mode option is no-cors, method must be one of GET, POST or HEAD.",
+   "evidence": [
+    "By default, fetch() makes a GET request, but you can use the method option to use a different request method:",
+    "You cannot include a body with GET requests",
+    "If the mode option is set to no-cors, then method must be one of GET, POST or HEAD."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/03_platform-claude-com-docs-en-agents-and-tools-tool-use-programmatic-too.txt",
+  "retriever": {
+   "query": "In programmatic tool calling, what does adding allowed_callers with code_execution_20260120 to a tool definition do?",
+   "ideal_answer": "It makes that tool callable from within code execution.",
+   "evidence": [
+    "Adding allowed_callers: [\"code_execution_20260120\"] to a tool definition is what makes that tool callable from within code execution"
+   ]
+  },
+  "faithfulness": {
+   "query": "What happens if my tool result does not arrive in time during a programmatic tool call?",
+   "ideal_context": [
+    "If your tool result doesn’t arrive within about 4 minutes, the pending call raises a TimeoutError inside Claude’s running code. Claude receives the error in stderr and typically retries the call:"
+   ]
+  },
+  "correctness": {
+   "question": "What must the content of a tool_result answering a programmatic call be?",
+   "ideal_answer": "A string or text blocks. Image, document and other content block types are rejected.",
+   "evidence": [
+    "Text-only tool result content: The content of each tool_result that answers a programmatic call must be a string or text blocks. Image, document, and other content block types are rejected."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/03_platform-claude-com-docs-en-agents-and-tools-tool-use-programmatic-too.txt",
+  "retriever": {
+   "query": "What is the container ID used for in programmatic tool calling, and when is it required?",
+   "ideal_answer": "Passing the container ID back on the next request keeps state. While a programmatic tool call is waiting for your result, the container ID is required on that request and the API rejects the request without it.",
+   "evidence": [
+    "Reuse: Pass the container ID back on the next request to keep state. While a programmatic tool call is waiting for your result, the container ID is required on that request, not optional: the API rejects the request without it."
+   ]
+  },
+  "faithfulness": {
+   "query": "How does programmatic tool calling reduce token use compared with direct calls?",
+   "ideal_context": [
+    "For example, calling 10 tools directly uses roughly 10 times the tokens of calling them programmatically and returning a summary."
+   ]
+  },
+  "correctness": {
+   "question": "Which toolsets only accept \"direct\" in the allowed_callers field?",
+   "ideal_answer": "The computer use and browser use toolsets (computer_toolset_20260801 and browser_toolset_20260801).",
+   "evidence": [
+    "The computer use and browser use toolsets (computer_toolset_20260801 and browser_toolset_20260801), whose allowed_callers field accepts only \"direct\""
+   ]
+  }
+ },
+ {
+  "page": "2_docs/05_docs-python-org-3-library-asyncio-task-html.txt",
+  "retriever": {
+   "query": "What does asyncio.TaskGroup do that helps avoid tasks being garbage collected?",
+   "ideal_answer": "It keeps a strong reference to each task and awaits them.",
+   "evidence": [
+    "To avoid this, use asyncio.TaskGroup which keeps a strong reference to each task, awaits them"
+   ]
+  },
+  "faithfulness": {
+   "query": "What happens to the awaited object when a Task that is awaiting it is cancelled?",
+   "ideal_context": [
+    "If the Task being cancelled is currently awaiting on a future-like object, that awaited object will also be cancelled. This cancellation propagates down the entire chain of awaited objects."
+   ]
+  },
+  "correctness": {
+   "question": "What does asyncio.sleep() always do, and what happens to a result if one is provided?",
+   "ideal_answer": "sleep() always suspends the current task, allowing other tasks to run; if a result is provided it is returned to the caller when the coroutine completes.",
+   "evidence": [
+    "If result is provided, it is returned to the caller when the coroutine completes.",
+    "sleep() always suspends the current task, allowing other tasks"
+   ]
+  }
+ },
+ {
+  "page": "2_docs/05_docs-python-org-3-library-asyncio-task-html.txt",
+  "retriever": {
+   "query": "Does asyncio.wait raise TimeoutError when its timeout runs out?",
+   "ideal_answer": "No. The timeout controls the maximum number of seconds to wait before returning, and the function does not raise TimeoutError.",
+   "evidence": [
+    "timeout (a float or int), if specified, can be used to control the maximum number of seconds to wait before returning. Note that this function does not raise TimeoutError."
+   ]
+  },
+  "faithfulness": {
+   "query": "What changed in asyncio.wait in Python 3.10 and 3.11?",
+   "ideal_context": [
+    "Changed in version 3.10: Removed the loop parameter. Changed in version 3.11: Passing coroutine objects to wait() directly is forbidden."
+   ]
+  },
+  "correctness": {
+   "question": "What does the asyncio documentation call the preferred way of writing asyncio applications?",
+   "ideal_answer": "Coroutines declared with the async/await syntax.",
+   "evidence": [
+    "Coroutines declared with the async/await syntax is the preferred way of writing asyncio applications."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/11_doc-rust-lang-org-book-ch04-01-what-is-ownership-html.txt",
+  "retriever": {
+   "query": "In the Rust Book, what happens to a value when its owner goes out of scope?",
+   "ideal_answer": "The value will be dropped.",
+   "evidence": [
+    "When the owner goes out of scope, the value will be dropped."
+   ]
+  },
+  "faithfulness": {
+   "query": "Why is pushing to the stack faster than allocating on the heap?",
+   "ideal_context": [
+    "Pushing to the stack is faster than allocating on the heap because the allocator never has to search for a place to store new data; that location is always at the top of the stack."
+   ]
+  },
+  "correctness": {
+   "question": "What happens to the values passed into a function and its local variables when the function is called and when it ends?",
+   "ideal_answer": "They are pushed onto the stack when the function is called and popped off the stack when the function is over.",
+   "evidence": [
+    "When your code calls a function, the values passed into the function (including, potentially, pointers to data on the heap) and the function’s local variables get pushed onto the stack. When the function is over, those values get popped off the stack."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/11_doc-rust-lang-org-book-ch04-01-what-is-ownership-html.txt",
+  "retriever": {
+   "query": "How does the Rust Book define a scope?",
+   "ideal_answer": "A scope is the range within a program for which an item is valid.",
+   "evidence": [
+    "A scope is the range within a program for which an item is valid."
+   ]
+  },
+  "faithfulness": {
+   "query": "Until when is a variable referring to a string literal valid?",
+   "ideal_context": [
+    "The variable s refers to a string literal, where the value of the string is hardcoded into the text of our program. The variable is valid from the point at which it’s declared until the end of the current scope."
+   ]
+  },
+  "correctness": {
+   "question": "Does passing a variable to a function move or copy it?",
+   "ideal_answer": "It will move or copy, just as assignment does.",
+   "evidence": [
+    "Passing a variable to a function will move or copy, just as assignment does."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/12_go-dev-doc-effective-go.txt",
+  "retriever": {
+   "query": "According to Effective Go, what decides whether a name is visible outside its package?",
+   "ideal_answer": "Whether its first character is upper case.",
+   "evidence": [
+    "the visibility of a name outside a package is determined by whether its first character is upper case."
+   ]
+  },
+  "faithfulness": {
+   "query": "How does Effective Go say errors should be handled?",
+   "ideal_context": [
+    "Occasionally you'll see code that discards the error value in order to ignore the error; this is terrible practice. Always check error returns; they're provided for a reason."
+   ]
+  },
+  "correctness": {
+   "question": "How are slices related to arrays in Go according to Effective Go?",
+   "ideal_answer": "Slices wrap arrays to give a more general, powerful and convenient interface to sequences of data, and most array programming in Go is done with slices rather than simple arrays.",
+   "evidence": [
+    "Slices wrap arrays to give a more general, powerful, and convenient interface to sequences of data.",
+    "Except for items with explicit dimension such as transformation matrices, most array programming in Go is done with slices rather than simple arrays."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/12_go-dev-doc-effective-go.txt",
+  "retriever": {
+   "query": "What does Effective Go say about parentheses in Go control structures?",
+   "ideal_answer": "Go needs fewer parentheses than C and Java: control structures (if, for, switch) do not have parentheses in their syntax.",
+   "evidence": [
+    "Go needs fewer parentheses than C and Java: control structures (if, for, switch) do not have parentheses in"
+   ]
+  },
+  "faithfulness": {
+   "query": "Why does Effective Go say initialization in Go is more powerful than in C or C++?",
+   "ideal_context": [
+    "Although it doesn't look superficially very different from initialization in C or C++, initialization in Go is more powerful. Complex structures can be built during initialization and the ordering issues among initialized objects, even among different packages, are handled correctly."
+   ]
+  },
+  "correctness": {
+   "question": "What does a type assertion do in Go?",
+   "ideal_answer": "It takes an interface value and extracts from it a value of the specified explicit type.",
+   "evidence": [
+    "A type assertion takes an interface value and extracts from it a value of the specified explicit type."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/15_git-scm-com-docs-git-rebase.txt",
+  "retriever": {
+   "query": "What is the first thing git rebase does, according to the documentation?",
+   "ideal_answer": "It makes a list of all commits on your current branch since it branched off from the upstream that do not have an equivalent commit in the upstream.",
+   "evidence": [
+    "Make a list of all commits on your current branch since it branched off from <upstream> that do not have an equivalent commit in <upstream>."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the --autostash option do and what caution does the page give?",
+   "ideal_context": [
+    "Automatically create a temporary stash entry before the operation begins, and apply it after the operation ends. This means that you can run rebase on a dirty worktree. However, use with care: the final stash application after a successful rebase might result in non-trivial conflicts."
+   ]
+  },
+  "correctness": {
+   "question": "What are the two modes when rebasing merges, and which is the default?",
+   "ideal_answer": "rebase-cousins and no-rebase-cousins; if the mode is not specified it defaults to no-rebase-cousins.",
+   "evidence": [
+    "When rebasing merges, there are two modes: rebase-cousins and no-rebase-cousins. If the mode is not specified, it defaults to no-rebase-cousins."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/15_git-scm-com-docs-git-rebase.txt",
+  "retriever": {
+   "query": "What does the --update-refs option of git rebase do, and which branches does it skip?",
+   "ideal_answer": "It automatically force-updates any branches that point to commits that are being rebased, except branches that are checked out in a worktree.",
+   "evidence": [
+    "Automatically force-update any branches that point to commits that are being rebased. Any branches that are checked out in a worktree are not updated in this way."
+   ]
+  },
+  "faithfulness": {
+   "query": "How do the apply and merge backends differ in where they write error messages?",
+   "ideal_context": [
+    "Progress, informational, and error messages: The two backends provide slightly different progress and informational messages. Also, the apply backend writes error messages (such as \"Your files would be overwritten…\") to stdout, while the merge backend writes them to stderr."
+   ]
+  },
+  "correctness": {
+   "question": "What does the upstream argument of git rebase default to?",
+   "ideal_answer": "It may be any valid commit, not just a branch name, and defaults to the configured upstream for the current branch.",
+   "evidence": [
+    "Upstream branch to compare against. May be any valid commit, not just an existing branch name. Defaults to the configured upstream for the current branch."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/16_nginx-org-en-docs-http-ngx-http-proxy-module-html.txt",
+  "retriever": {
+   "query": "What is the usual limit of proxy_connect_timeout in nginx?",
+   "ideal_answer": "It defines a timeout for establishing a connection with a proxied server, and cannot usually exceed 75 seconds.",
+   "evidence": [
+    "Defines a timeout for establishing a connection with a proxied server. It should be noted that this timeout cannot usually exceed 75 seconds."
+   ]
+  },
+  "faithfulness": {
+   "query": "How does the nginx proxy read timeout work?",
+   "ideal_context": [
+    "Defines a timeout for reading a response from the proxied server. The timeout is set only between two successive read operations, not for the transmission of the whole response. If the proxied server does not transmit anything within this time, the connection is closed."
+   ]
+  },
+  "correctness": {
+   "question": "When can nginx pass a request to the next server?",
+   "ideal_answer": "Only if nothing has been sent to the client yet; if an error or timeout occurs in the middle of transferring a response, fixing it is impossible.",
+   "evidence": [
+    "One should bear in mind that passing a request to the next server is only possible if nothing has been sent to a client yet. That is, if an error or timeout occurs in the middle of the transferring of a response, fixing this is impossible."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/16_nginx-org-en-docs-http-ngx-http-proxy-module-html.txt",
+  "retriever": {
+   "query": "What does the stale-if-error extension of Cache-Control permit in nginx?",
+   "ideal_answer": "It permits using a stale cached response in case of an error.",
+   "evidence": [
+    "The “stale-if-error” extension of the “Cache-Control” header field permits using a stale cached response in case of an error."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the cache purge directive do and what does a successful purge return?",
+   "ideal_context": [
+    "Defines conditions under which the request will be considered a cache purge request. If at least one value of the string parameters is not empty and is not equal to “0” then the cache entry with a corresponding cache key is removed. The result of successful operation is indicated by returning the 204 (No Content) response."
+   ]
+  },
+  "correctness": {
+   "question": "If a domain name given to a proxy directive resolves to several addresses, how are they used?",
+   "ideal_answer": "All of them are used in a round-robin fashion.",
+   "evidence": [
+    "If a domain name resolves to several addresses, all of them will be used in a round-robin fashion."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/17_docs-djangoproject-com-en-stable-topics-db-queries.txt",
+  "retriever": {
+   "query": "Are Blog.objects.get(id__exact=14) and Blog.objects.get(id=14) equivalent in Django?",
+   "ideal_answer": "Yes. The __exact lookup is implied, as a convenience, because exact lookups are the common case.",
+   "evidence": [
+    "For example, the following two statements are equivalent: >>> Blog.objects.get(id__exact=14) # Explicit form >>> Blog.objects.get(id=14) # __exact is implied This is for convenience, because exact lookups are the common case."
+   ]
+  },
+  "faithfulness": {
+   "query": "When do Django querysets not cache their results?",
+   "ideal_context": [
+    "Querysets do not always cache their results. When evaluating only part of the queryset, the cache is checked, but if it is not populated then the items returned by the subsequent query are not cached. Specifically, this means that limiting the queryset using an array slice or an index will not populate the cache."
+   ]
+  },
+  "correctness": {
+   "question": "What can happen when you chain multiple filters in a Django query?",
+   "ideal_answer": "The query performs multiple joins to the primary model, potentially yielding duplicates.",
+   "evidence": [
+    "As the second (more permissive) query chains multiple filters, it performs multiple joins to the primary model, potentially yielding duplicates."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/17_docs-djangoproject-com-en-stable-topics-db-queries.txt",
+  "retriever": {
+   "query": "Does Django's database layer have to be the only way to access the database?",
+   "ideal_answer": "No. It is merely an interface to your database, which you can also access via other tools, programming languages or database frameworks.",
+   "evidence": [
+    "Finally, it’s important to note that the Django database layer is merely an interface to your database. You can access your database via other tools, programming languages or database frameworks; there’s nothing Django-specific about your database."
+   ]
+  },
+  "faithfulness": {
+   "query": "Which models does the Django queries guide refer to throughout?",
+   "ideal_context": [
+    "Throughout this guide (and in the reference), we’ll refer to the following models, which comprise a blog application:"
+   ]
+  },
+  "correctness": {
+   "question": "Can instances of models with deferred fields be copied?",
+   "ideal_answer": "Not with this pattern, unless values are assigned to the deferred fields.",
+   "evidence": [
+    "Note that it is not possible to copy instances of models with deferred fields using this pattern unless values are assigned to them:"
+   ]
+  }
+ },
+ {
+  "page": "2_docs/18_pandas-pydata-org-docs-user-guide-10min-html.txt",
+  "retriever": {
+   "query": "What does DataFrame.to_numpy() do about the different dtypes of a DataFrame?",
+   "ideal_answer": "NumPy arrays have one dtype for the whole array while pandas DataFrames have one dtype per column; to_numpy() finds the NumPy dtype that can hold all of the dtypes in the DataFrame.",
+   "evidence": [
+    "NumPy arrays have one dtype for the entire array while pandas DataFrames have one dtype per column. When you call DataFrame.to_numpy(), pandas will find the NumPy dtype that can hold all of the dtypes in the DataFrame."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does IPython do for pandas column names?",
+   "ideal_context": [
+    "If you’re using IPython, tab completion for column names (as well as public attributes) is automatically enabled."
+   ]
+  },
+  "correctness": {
+   "question": "What does reindexing do, and does it return the original data?",
+   "ideal_answer": "Reindexing changes, adds or deletes the index on a specified axis, and returns a copy of the data.",
+   "evidence": [
+    "Reindexing allows you to change/add/delete the index on a specified axis. This returns a copy of the data:"
+   ]
+  }
+ },
+ {
+  "page": "2_docs/18_pandas-pydata-org-docs-user-guide-10min-html.txt",
+  "retriever": {
+   "query": "What does describe() show in pandas?",
+   "ideal_answer": "A quick statistic summary of your data.",
+   "evidence": [
+    "describe() shows a quick statistic summary of your data:"
+   ]
+  },
+  "faithfulness": {
+   "query": "Which methods does the pandas guide use to view the top and bottom rows of a frame?",
+   "ideal_context": [
+    "Use DataFrame.head() and DataFrame.tail() to view the top and bottom rows of the frame"
+   ]
+  },
+  "correctness": {
+   "question": "How does the pandas guide create a DataFrame with a datetime index?",
+   "ideal_answer": "By passing a NumPy array with a datetime index made with date_range().",
+   "evidence": [
+    "Creating a DataFrame by passing a NumPy array with a datetime index using date_range()"
+   ]
+  }
+ },
+ {
+  "page": "2_docs/19_www-sqlite-org-lang-select-html.txt",
+  "retriever": {
+   "query": "How does the SQLite documentation describe the SELECT statement, and how many steps does it present for a simple SELECT?",
+   "ideal_answer": "It is the most complicated command in the SQL language, and a simple SELECT is presented as a four step process.",
+   "evidence": [
+    "The SELECT statement is the most complicated command in the SQL language.",
+    "statement is presented as a four step process in the description below:"
+   ]
+  },
+  "faithfulness": {
+   "query": "Is the step-by-step description of how a SELECT is processed how SQL engines must work?",
+   "ideal_context": [
+    "To make the description easier to follow, some of the passages below describe the way the data returned by a SELECT statement is determined as a series of steps. It is important to keep in mind that this is purely illustrative - in practice neither SQLite nor any other SQL engine is required to follow"
+   ]
+  },
+  "correctness": {
+   "question": "What is the input data of a simple SELECT with no FROM clause?",
+   "ideal_answer": "Implicitly a single row with 0 columns.",
+   "evidence": [
+    "FROM clause processing: The input data for the simple SELECT is determined. The input data is either implicitly a single row with 0 columns (if there is no FROM clause) or is determined by the FROM"
+   ]
+  }
+ },
+ {
+  "page": "2_docs/19_www-sqlite-org-lang-select-html.txt",
+  "retriever": {
+   "query": "What is the core of a SELECT statement in SQLite, and how common are simple SELECT statements?",
+   "ideal_answer": "The core is a \"simple SELECT\", shown by the select-core and simple-select-stmt syntax diagrams; in practice most SELECT statements are simple SELECT statements.",
+   "evidence": [
+    "The core of a SELECT statement is a \"simple SELECT\" shown by the select-core and simple-select-stmt syntax diagrams below.",
+    "In practice, most SELECT statements are simple SELECT statements."
+   ]
+  },
+  "faithfulness": {
+   "query": "Why does the SQLite SELECT page show a single combined syntax diagram?",
+   "ideal_context": [
+    "The \"select-stmt\" syntax diagram above attempts to show as much of the SELECT statement syntax as possible in a single diagram, because some readers find that helpful."
+   ]
+  },
+  "correctness": {
+   "question": "Where are syntax restrictions that the diagrams do not show described?",
+   "ideal_answer": "In the text.",
+   "evidence": [
+    "These and other similar syntax restrictions are described in the text."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/20_redis-io-docs-latest-develop-data-types-strings.txt",
+  "retriever": {
+   "query": "What does the Redis INCRBY command do when the key does not exist?",
+   "ideal_answer": "It increments the integer value of a key by a number, using 0 as the initial value if the key doesn't exist; it is O(1).",
+   "evidence": [
+    "Increments the integer value of a key by a number. Uses 0 as initial value if the key doesn't exist."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the Redis SET command return?",
+   "ideal_context": [
+    "OK if SET was executed correctly, or null if the SET operation was not performed because the user specified the NX or XX option but the condition was not met."
+   ]
+  },
+  "correctness": {
+   "question": "What does SET do with a key that already holds a value of another type?",
+   "ideal_answer": "It sets the string value of a key, ignoring its type; the key is created if it doesn't exist.",
+   "evidence": [
+    "Sets the string value of a key, ignoring its type. The key is created if it doesn't exist."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/20_redis-io-docs-latest-develop-data-types-strings.txt",
+  "retriever": {
+   "query": "What does the Redis MSETEX command do?",
+   "ideal_answer": "It atomically sets multiple string keys with a shared expiration in a single operation.",
+   "evidence": [
+    "Atomically sets multiple string keys with a shared expiration in a single operation."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the Redis LCS command find and what is its complexity?",
+   "ideal_context": [
+    "Finds the longest common substring. O(N*M) where N and M are the lengths of s1 and s2, respectively"
+   ]
+  },
+  "correctness": {
+   "question": "What is the time complexity of GETRANGE?",
+   "ideal_answer": "O(N) where N is the length of the returned string, but because creating a substring is cheap it can be considered O(1) for small strings.",
+   "evidence": [
+    "Returns a substring of the string stored at a key. O(N) where N is the length of the returned string. The complexity is ultimately determined by the returned length, but because creating a substring from an existing string is very cheap, it can be considered O(1) for small strings."
+   ]
+  }
+ }
+]

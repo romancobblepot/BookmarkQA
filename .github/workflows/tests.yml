@@ -1,0 +1,46 @@
+# CI, phase 1 (crawler_architecture.md 11.246 G3, 11.251): the tests on every push, no keys, no AWS, nothing stored in GitHub.
+# Checked on a clean copy of the committed files first: 630 Python tests, 137 web app tests, 108 extension tests.
+name: tests
+
+on:
+  push:
+    branches: [staging, main]
+  pull_request:
+  workflow_call:  # the deploy workflow runs these tests first (11.260)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.1"  # the version the Dockerfiles use
+      - uses: actions/setup-node@v4  # some Python tests run the extension's and web app's JavaScript against the real server
+        with:
+          node-version: 22
+      - run: uv sync --frozen
+      - run: uv run --frozen pytest -q
+        env:
+          PYTHONPATH: src:tests
+
+  javascript:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+        working-directory: webapp
+      - run: npm test
+        working-directory: extension

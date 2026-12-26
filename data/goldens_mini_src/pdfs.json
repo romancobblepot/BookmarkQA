@@ -1,0 +1,148 @@
+[
+ {
+  "page": "6_pdfs/09_bitcoin-org-bitcoin-pdf.txt",
+  "retriever": {
+   "query": "If every payment is published for the world to see, how can the system still keep users' identities hidden?",
+   "ideal_answer": "Privacy is kept by breaking the flow of information at another place: the public keys are kept anonymous. The public can see that someone is sending an amount to someone else, but without information linking the transaction to anyone, like a stock exchange tape that shows the time and size of trades without the parties. As an additional firewall, a new key pair should be used for each transaction.",
+   "evidence": [
+    "privacy can still be maintained by breaking the flow of information in another place: by keeping public keys anonymous. The public can see that someone is sending an amount to someone else, but without information linking the transaction to anyone."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/17_www-berkshirehathaway-com-letters-2023ltr-pdf.txt",
+  "retriever": {
+   "query": "Why does the conglomerate keep a huge pile of liquid reserves rather than investing everything, according to the owners' letter?",
+   "ideal_answer": "Berkshire holds a cash and U.S. Treasury bill position far in excess of what conventional wisdom deems necessary, as extreme fiscal conservatism: a corporate pledge to those who own it. During the 2008 panic it generated cash from operations and did not rely on commercial paper, bank lines or debt markets; it did not predict the economic paralysis but was always prepared for one.",
+   "evidence": [
+    "Your company also holds a cash and U.S. Treasury bill position far in excess of what conventional wisdom deems necessary. During the 2008 panic, Berkshire generated cash from operations and did not rely in any manner on commercial paper, bank lines or debt markets.",
+    "Extreme fiscal conservatism is a corporate pledge we make to those who have joined us in ownership of Berkshire."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/20_web-stanford-edu-jurafsky-slp3-3-pdf.txt",
+  "retriever": {
+   "query": "When scoring a long sentence with a counting-based word predictor, why do implementations work with logs of the numbers, combining them by addition?",
+   "ideal_answer": "Probabilities are at most 1, so multiplying many of them makes the product smaller and smaller, and multiplying enough n-grams together would result in numerical underflow. Adding in log space is equivalent to multiplying in linear space, so log probabilities are combined by adding them, which gives results that are not as small.",
+   "evidence": [
+    "Multiplying enough n-grams together would result in numerical underflow. Adding in log space is equivalent to multiplying in linear space, so we combine log probabilities by adding them."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/14_www-allthingsdistributed-com-files-amazon-dynamo-sosp2007-pdf.txt",
+  "retriever": {
+   "query": "What does the key-value store do with a copy of data meant for a machine that is briefly offline, and what happens once that machine is back?",
+   "ideal_answer": "With hinted handoff, if node A is temporarily down or unreachable during a write, the replica that would normally live on A is sent to another node, D, with a hint in its metadata naming the intended recipient. D keeps hinted replicas in a separate local database that is scanned periodically, and when it detects that A has recovered it tries to deliver the replica to A, then may delete it locally.",
+   "evidence": [
+    "if node A is temporarily down or unreachable during a write operation then a replica that would normally have lived on A will now be sent to node D.",
+    "Upon detecting that A has recovered, D will attempt to deliver the replica to A."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/16_www-irs-gov-pub-irs-pdf-fw4-pdf.txt",
+  "retriever": {
+   "query": "What should someone with a second job do on their withholding paperwork, and when is the shortcut checkbox accurate?",
+   "ideal_answer": "Step 2 applies if you have more than one job at the same time, or are married filing jointly and you and your spouse both work; submit a separate Form W-4 for each job. If you and your spouse have a total of only two jobs, you may check the box in option (c), which must also be checked on the other job's form, and withholding then halves the standard deduction and tax brackets for each job. That option is accurate for jobs with similar pay; otherwise more tax than necessary may be withheld, and the bigger the pay difference the larger the extra amount.",
+   "evidence": [
+    "Step 2. Use this step if you (1) have more than one job at the same time, or (2) are married filing jointly and you and your spouse both work. Submit a separate Form W-4 for each job.",
+    "This option is accurate for jobs with similar pay; otherwise, more tax than necessary may be withheld"
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/13_lamport-azurewebsites-net-pubs-paxos-simple-pdf.txt",
+  "retriever": {
+   "query": "Why does requiring more than half of the participants to accept guarantee that only one outcome can ever be settled on?",
+   "ideal_answer": "Because any two majorities have at least one acceptor in common. Letting a large enough set be any majority ensures that only a single value is chosen, provided an acceptor can accept at most one value.",
+   "evidence": [
+    "To ensure that only a single value is chosen, we can let a large enough set consist of any majority of the agents. Because any two majorities have at least one acceptor in common, this works if an acceptor can accept at most one value."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/05_arxiv-org-pdf-1810-04805.txt",
+  "retriever": {
+   "query": "How does BERT get around the limitation that ordinary language models only read in one direction?",
+   "ideal_answer": "BERT uses a masked language model pre-training objective: it randomly masks some input tokens and predicts the original vocabulary id of each masked word from its context only. Unlike left-to-right pre-training, this lets the representation fuse the left and the right context, allowing a deep bidirectional Transformer.",
+   "evidence": [
+    "The masked language model randomly masks some of the tokens from the input, and the objective is to predict the original vocabulary id of the masked",
+    "the MLM ob- jective enables the representation to fuse the left and the right context"
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/04_arxiv-org-pdf-1706-03762.txt",
+  "retriever": {
+   "query": "In the original Transformer paper, why use several attention heads side by side rather than a single one?",
+   "ideal_answer": "Multi-head attention lets the model jointly attend to information from different representation subspaces at different positions; with a single attention head, averaging inhibits this.",
+   "evidence": [
+    "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/07_arxiv-org-pdf-2106-09685.txt",
+  "retriever": {
+   "query": "Why doesn't adapting a big model with low-rank update matrices slow down serving, according to the LoRA paper?",
+   "ideal_answer": "The simple linear design allows the trainable matrices to be merged with the frozen weights when deployed, introducing no inference latency compared to a fully fine-tuned model.",
+   "evidence": [
+    "Our simple linear design allows us to merge the trainable matrices with the frozen weights when deployed, introducing no inference latency compared to a fully"
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/08_arxiv-org-pdf-2305-14314.txt",
+  "retriever": {
+   "query": "In QLoRA, how much memory does squeezing the scaling constants save per weight?",
+   "ideal_answer": "Double Quantization quantizes the quantization constants, saving an average of about 0.37 bits per parameter (approximately 3 GB for a 65B model).",
+   "evidence": [
+    "(2) Double Quantization, a method that quantizes the quantization constants, saving an average of about 0.37 bits per parameter (approximately 3 GB for a 65B model)."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/08_arxiv-org-pdf-2305-14314.txt",
+  "retriever": {
+   "query": "What problem does QLoRA's third innovation solve when training on very long inputs?",
+   "ideal_answer": "Paged Optimizers use NVIDIA unified memory to avoid the gradient checkpointing memory spikes that occur when processing a mini-batch with a long sequence length.",
+   "evidence": [
+    "(3) Paged Optimizers, using NVIDIA unified memory to avoid the gradient checkpointing memory spikes that occur when processing a mini-batch with a long sequence length."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/10_static-googleusercontent-com-media-research-google-com-en-archive-mapr.txt",
+  "retriever": {
+   "query": "What slows down the final stretch of a MapReduce job, and why might a single computer be the cause?",
+   "ideal_answer": "A straggler: a machine that takes an unusually long time to complete one of the last few map or reduce tasks. For example, a machine with a bad disk may have frequent correctable errors that slow its read performance from 30 MB/s to 1 MB/s.",
+   "evidence": [
+    "One of the common causes that lengthens the total time taken for a MapReduce operation is a",
+    "a ma- chine that takes an unusually long time to complete one of the last few map or reduce tasks in the computation.",
+    "a machine with a bad disk may experience fre- quent correctable errors that slow its read performance from 30 MB/s to 1 MB/s."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/12_raft-github-io-raft-pdf.txt",
+  "retriever": {
+   "query": "In the Raft paper, when does a log record count as final?",
+   "ideal_answer": "An entry is considered committed if it is safe for that entry to be applied to state machines.",
+   "evidence": [
+    "An entry is considered committed if it is safe for that entry to be applied to state machines."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/15_nvlpubs-nist-gov-nistpubs-FIPS-NIST-FIPS-197-upd1-pdf.txt",
+  "retriever": {
+   "query": "In the AES standard, how many pieces of four-word key material come out of the key expansion, and where is each one used?",
+   "ideal_answer": "A round key is one of the Nr + 1 arrays of four words derived from the block cipher key using the key expansion routine; each round key is an input to an instance of ADDROUNDKEY() in the AES block cipher.",
+   "evidence": [
+    "Round key One of the Nr + 1 arrays of four words that are derived from the block cipher key using the key expansion routine; each round key is an input to an instance of ADDROUNDKEY() in the AES block cipher."
+   ]
+  }
+ }
+]

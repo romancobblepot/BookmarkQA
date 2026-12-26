@@ -1,0 +1,712 @@
+// The chat screen (crawler_architecture.md 11.164, 11.191). Plain JavaScript: sign in, list of chats, one chat with a streamed, Markdown-rendered
+// answer, sources, the low-confidence note, and a "show source text" switch on every answer. Text from the user, the titles and the sources
+// are only ever written with textContent; the answer goes through markdown.js and dom.js.
+import { beginLogin, finishLogin, logoutUrl } from "./auth.js";
+import { CONFIRMATION, DONE_TEXT, failureText, matches } from "./account_view.js";
+import { ApiError, deleteAccount, deleteSession, getFiles, getOutline, getSession, listSessions, removeFiles, removePages, renameSession, sendMessage, setArchived, uploadFile } from "./api.js";
+import {
+  buildTree, confirmText as removeConfirmText, filterChoices, filterOutline, filterState, isSettling, NO_OUTLINE_MESSAGE, pruneSelection as pruneBookmarks, readOutline, removeLabel, selectableUrls,
+  summaryLine,
+} from "./bookmarks_view.js";
+import {
+  buildFileList, checkSelection, confirmText, deleteLabel, isSettling as filesSettling, noticeText, pruneSelection, readFiles, selectableIds, summaryLine as filesSummaryLine,
+} from "./files_view.js";
+import { MAX_MESSAGE_CHARS, TOKEN_MARGIN_MS } from "./config.js";
+import { render } from "./dom.js";
+import { parseMarkdown, safeHref } from "./markdown.js";
+import { buildUploadList, UploadQueue, uploadSummary } from "./uploader.js";
+
+const $ = (id) => document.getElementById(id);
+const state = { token: null, expiresAt: 0, sessionId: null, sending: false, controller: null, retry: null, showArchived: false, sessions: [], outline: null, files: null, selected: new Set(), pickedBookmarks: new Set() };
+
+function el(tag, options = {}, ...children) {
+  const node = document.createElement(tag);
+  if (options.class) node.className = options.class;
+  if (options.text !== undefined) node.textContent = options.text;
+  for (const [name, value] of Object.entries(options.attrs ?? {})) node.setAttribute(name, value);
+  for (const [name, handler] of Object.entries(options.on ?? {})) node.addEventListener(name, handler);
+  node.append(...children);
+  return node;
+}
+
+const button = (text, onClick, cls = "") => el("button", { class: cls, text, attrs: { type: "button" }, on: { click: onClick } });
+
+// ---------------------------------------------------------------- sign-in
+
+function showSignIn(message) {
+  $("app").hidden = true;
+  $("sign-in").hidden = false;
+  $("sign-in-message").textContent = message;
+}
+
+async function signIn() {
+  sessionStorage.removeItem("signed_out");
+  sessionStorage.setItem("attempt", String(Date.now()));
+  location.assign(await beginLogin());
+}
+
+/** True if the token is good for the next request; otherwise keeps what the user typed and goes to sign in again. */
+function tokenOk(draft) {
+  if (state.deleted) return false;  // the account was deleted: no more requests and no sign-in (11.203)
+  if (state.token && Date.now() < state.expiresAt - TOKEN_MARGIN_MS) return true;
+  if (draft) sessionStorage.setItem("draft", JSON.stringify({ text: draft, sessionId: state.sessionId }));
+  signIn();
+  return false;
+}
+
+async function boot() {
+  $("sign-in-button").addEventListener("click", signIn);
+  if (location.pathname === "/callback") {
+    try {
+      const { token, expiresAt } = await finishLogin(location.search);
+      Object.assign(state, { token, expiresAt });
+      sessionStorage.removeItem("attempt");
+    } catch (error) {
+      history.replaceState(null, "", "/");
+      showSignIn(error.message);
+      return;
+    }
+    history.replaceState(null, "", "/");
+  }
+  if (!state.token) {
+    const recent = Date.now() - Number(sessionStorage.getItem("attempt") || 0) < 15_000;
+    if (sessionStorage.getItem("signed_out")) return showSignIn("You are signed out.");
+    if (recent) return showSignIn("Signing in did not finish. Try again.");
+    return signIn();
+  }
+  start();
+}
+
+function signOut() {
+  state.token = null;
+  sessionStorage.setItem("signed_out", "1");
+  location.assign(logoutUrl());
+}
+
+// ---------------------------------------------------------------- My bookmarks (11.191 L2-L5, 11.194, 11.197)
+
+const bookmarksOpen = () => !$("bookmarks-panel").hidden;
+const REFRESH_MS = 10_000; // while a page is not processed yet or waits for a retry, the panel asks again by itself (11.197 B4)
+let bookmarkFilter = "all", refreshTimer = null;
+
+async function openBookmarks() {
+  if (filesOpen()) closeFiles();
+  if (accountOpen()) closeAccount();
+  $("bookmarks-panel").hidden = false;
+  document.querySelector(".main").classList.add("showing-bookmarks");
+  await loadBookmarks();
+}
+
+function closeBookmarks() {
+  clearTimeout(refreshTimer);
+  $("bookmarks-panel").hidden = true;
+  document.querySelector(".main").classList.remove("showing-bookmarks");
+  $("input").focus();
+}
+
+/** Ask for the list. `quiet` is the automatic refresh: nothing is cleared, the view stays where it is, and a failure only adds a note and tries again. */
+async function loadBookmarks({ quiet = false } = {}) {
+  clearTimeout(refreshTimer);
+  if (!tokenOk()) return;
+  if (!quiet) {
+    $("bookmarks-summary").textContent = "Loading…";
+    $("bookmarks-body").replaceChildren();
+  }
+  try {
+    state.outline = readOutline(await getOutline(state.token));
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) return tokenExpired();
+    if (quiet && state.outline) {
+      $("bookmarks-summary").textContent = `${summaryLine(state.outline)} · could not refresh, trying again`;
+      return scheduleRefresh();
+    }
+    state.outline = null;
+    $("bookmarks-summary").textContent = error instanceof ApiError ? error.message : `Something went wrong: ${error.message}`;
+    $("bookmarks-search").hidden = true;
+    $("bookmarks-filter").hidden = true;
+    return;
+  }
+  drawBookmarks({ keepView: quiet });
+  scheduleRefresh();
+}
+
+function scheduleRefresh() {
+  clearTimeout(refreshTimer);
+  if (bookmarksOpen() && state.outline?.folders && isSettling(state.outline.folders)) {
+    refreshTimer = setTimeout(() => (document.hidden ? scheduleRefresh() : loadBookmarks({ quiet: true })), REFRESH_MS);
+  }
+}
+
+/** The filter's choices: the four states with their counts, then each failure reason with its count. The chosen one stays chosen while it exists. */
+function drawFilter(folders) {
+  const select = $("bookmarks-filter"), choices = filterChoices(folders);
+  if (!choices.some((choice) => choice.value === bookmarkFilter)) bookmarkFilter = "all";
+  select.replaceChildren();
+  let group = null;
+  for (const choice of choices) {
+    if (choice.group && (!group || group.label !== choice.group)) {
+      group = document.createElement("optgroup");
+      group.label = choice.group;
+      select.appendChild(group);
+    }
+    const option = document.createElement("option");
+    option.value = choice.value;
+    option.textContent = choice.label;
+    option.selected = choice.value === bookmarkFilter;
+    (choice.group ? group : select).appendChild(option);
+  }
+  select.hidden = false;
+}
+
+/** `keepView`: a refresh of the same list: the folders that were open stay open and the list stays scrolled where it was. */
+function drawBookmarks({ keepView = false } = {}) {
+  const outline = state.outline, body = $("bookmarks-body"), search = $("bookmarks-search"), filter = $("bookmarks-filter");
+  if (!outline) {
+    $("bookmarks-summary").textContent = "The list could not be read.";
+    search.hidden = true;
+    filter.hidden = true;
+    return body.replaceChildren();
+  }
+  if (outline.folders === null) { // none sent yet (11.191 L4): one message, no list of raw addresses
+    $("bookmarks-summary").textContent = "";
+    search.hidden = true;
+    filter.hidden = true;
+    return body.replaceChildren(el("p", { class: "empty-note", text: NO_OUTLINE_MESSAGE }));
+  }
+  state.pickedBookmarks = pruneBookmarks(state.pickedBookmarks, outline.folders);
+  $("bookmarks-summary").textContent = summaryLine(outline) + (isSettling(outline.folders) ? " · refreshing every 10 s" : "");
+  search.hidden = false;
+  drawFilter(outline.folders);
+  const query = search.value.trim();
+  const shown = filterOutline(filterState(outline.folders, bookmarkFilter), query);
+  state.shownBookmarks = shown;
+  const openPaths = keepView && body.querySelector(".tree") ? new Set([...body.querySelectorAll("details[open]")].map((node) => node.dataset.path)) : null;
+  const top = body.scrollTop;
+  body.replaceChildren(shown.length
+    ? buildTree(shown, { open: query !== "" || bookmarkFilter !== "all", openPaths, maxTries: outline.maxTries, selected: state.pickedBookmarks })
+    : el("p", { class: "empty-note", text: query || bookmarkFilter !== "all" ? "Nothing matches." : "No bookmarks in the list." }));
+  if (keepView) body.scrollTop = top;
+  drawBookmarkBar();
+}
+
+/** The select-all box and the remove button follow the selection; "all" means every selectable bookmark that the list shows now. */
+function drawBookmarkBar() {
+  const ids = selectableUrls(state.shownBookmarks ?? []), count = state.pickedBookmarks.size, all = $("bookmarks-select-all");
+  const shownPicked = ids.filter((url) => state.pickedBookmarks.has(url)).length;
+  $("bookmarks-bar").hidden = !state.outline?.folders || (ids.length === 0 && count === 0);
+  $("remove-bookmarks").textContent = removeLabel(count);
+  $("remove-bookmarks").disabled = count === 0;
+  all.checked = ids.length > 0 && shownPicked === ids.length;
+  all.indeterminate = shownPicked > 0 && shownPicked < ids.length;
+  if (count === 0) $("bookmarks-confirm").hidden = true;
+  else if (!$("bookmarks-confirm").hidden) $("bookmarks-confirm-text").textContent = removeConfirmText(count);
+}
+
+function bookmarksNotice(text) {
+  $("bookmarks-notice").textContent = text;
+  $("bookmarks-notice").hidden = !text;
+}
+
+async function removeSelectedBookmarks() {
+  const urls = [...state.pickedBookmarks];
+  if (!urls.length || !tokenOk()) return;
+  $("bookmarks-confirm").hidden = true;
+  try {
+    await removePages(state.token, urls);
+    bookmarksNotice(`Removing ${urls.length} bookmark${urls.length === 1 ? "" : "s"} from your knowledge. ${urls.length === 1 ? "It stays" : "They stay"} in your browser.`);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) return tokenExpired();
+    bookmarksNotice(`Not everything could be removed: ${error.message}. The list shows what is left.`);
+  }
+  state.pickedBookmarks = new Set();
+  await loadBookmarks({ quiet: Boolean(state.outline) });
+}
+
+let searchTimer = null;
+
+// ---------------------------------------------------------------- My files (11.200)
+
+const filesOpen = () => !$("files-panel").hidden;
+let filesTimer = null;
+
+// Three uploads at a time (user, 2026-12-26). A token that has run out stops the queue and signs in again, like everywhere else on the page.
+const uploads = new UploadQueue({
+  send: (file, options) => (!state.token || Date.now() >= state.expiresAt - TOKEN_MARGIN_MS
+    ? Promise.reject(new ApiError(401, "sign in again"))
+    : uploadFile(state.token, file, options)),
+  onChange: () => drawUploads(),
+  onIdle: () => { if (filesOpen()) loadFiles({ quiet: true }); },
+  onUnauthorized: () => tokenExpired(),
+});
+
+async function openFiles() {
+  if (bookmarksOpen()) closeBookmarks();
+  if (accountOpen()) closeAccount();
+  $("files-panel").hidden = false;
+  document.querySelector(".main").classList.add("showing-files");
+  drawUploads();
+  await loadFiles();
+}
+
+function closeFiles() {
+  clearTimeout(filesTimer);
+  $("files-panel").hidden = true;
+  document.querySelector(".main").classList.remove("showing-files");
+  $("input").focus();
+}
+
+function filesNotice(text) {
+  $("files-notice").textContent = text;
+  $("files-notice").hidden = !text;
+}
+
+/** Ask for the list. `quiet` is the automatic refresh: nothing is cleared, the view stays where it is, and a failure only adds a note and tries again. */
+async function loadFiles({ quiet = false } = {}) {
+  clearTimeout(filesTimer);
+  if (!tokenOk()) return;
+  if (!quiet) {
+    $("files-summary").textContent = "Loading…";
+    $("files-body").replaceChildren();
+  }
+  try {
+    state.files = readFiles(await getFiles(state.token));
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) return tokenExpired();
+    if (quiet && state.files) {
+      $("files-summary").textContent = `${filesSummaryLine(state.files)} · could not refresh, trying again`;
+      return scheduleFilesRefresh();
+    }
+    state.files = null;
+    $("files-summary").textContent = error instanceof ApiError ? error.message : `Something went wrong: ${error.message}`;
+    $("files-bar").hidden = true;
+    return;
+  }
+  drawFiles({ keepView: quiet });
+  scheduleFilesRefresh();
+}
+
+function scheduleFilesRefresh() {
+  clearTimeout(filesTimer);
+  if (filesOpen() && state.files && filesSettling(state.files.files)) {
+    filesTimer = setTimeout(() => (document.hidden ? scheduleFilesRefresh() : loadFiles({ quiet: true })), REFRESH_MS);
+  }
+}
+
+function drawFiles({ keepView = false } = {}) {
+  const list = state.files, body = $("files-body");
+  if (!list) {
+    $("files-summary").textContent = "The list could not be read.";
+    $("files-bar").hidden = true;
+    return body.replaceChildren();
+  }
+  state.selected = pruneSelection(state.selected, list.files);
+  $("files-summary").textContent = filesSummaryLine(list) + (filesSettling(list.files) ? " · refreshing every 10 s" : "");
+  const top = body.scrollTop;
+  body.replaceChildren(list.files.length
+    ? buildFileList(list, { selected: state.selected })
+    : el("p", { class: "empty-note", text: "No files yet. Use “Upload files…” or “Upload folder…”." }));
+  if (keepView) body.scrollTop = top;
+  drawBar();
+}
+
+/** The select-all box and the delete button follow the selection. */
+function drawBar() {
+  const ids = state.files ? selectableIds(state.files.files) : [], count = state.selected.size, all = $("files-select-all");
+  $("files-bar").hidden = ids.length === 0;
+  $("delete-files").textContent = deleteLabel(count);
+  $("delete-files").disabled = count === 0;
+  all.checked = count > 0 && count === ids.length;
+  all.indeterminate = count > 0 && count < ids.length;
+  if (count === 0) $("files-confirm").hidden = true;
+  else if (!$("files-confirm").hidden) $("files-confirm-text").textContent = confirmText(count);
+}
+
+function drawUploads() {
+  const items = uploads.items;
+  $("uploads").hidden = items.length === 0;
+  $("uploads-summary").textContent = uploadSummary(items);
+  $("uploads-body").replaceChildren(buildUploadList(items));
+  $("cancel-uploads").hidden = !uploads.busy;
+}
+
+/** Files or a folder were chosen in the browser's own dialog: judge the whole choice first, then upload what is allowed. */
+function chosen(input, folder) {
+  const files = [...input.files];
+  input.value = "";  // so choosing the same folder again, after fixing it, is noticed
+  if (!files.length || !tokenOk()) return;
+  const result = checkSelection(files, { folder, listed: state.files?.files ?? [], maxFiles: state.files?.maxFiles });
+  filesNotice(noticeText(result));
+  if (result.accepted.length) uploads.add(result.accepted);
+}
+
+async function deleteSelected() {
+  const ids = [...state.selected];
+  if (!ids.length || !tokenOk()) return;
+  $("files-confirm").hidden = true;
+  try {
+    await removeFiles(state.token, ids);
+    filesNotice(`Removing ${ids.length} file${ids.length === 1 ? "" : "s"}. ${ids.length === 1 ? "It" : "They"} will leave the list when the removal is done.`);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) return tokenExpired();
+    filesNotice(`Not everything could be removed: ${error instanceof ApiError ? error.message : error.message}. The list shows what is left.`);
+  }
+  state.selected = new Set();
+  await loadFiles({ quiet: Boolean(state.files) });
+}
+
+function startFiles() {
+  $("show-files").addEventListener("click", openFiles);
+  $("close-files").addEventListener("click", closeFiles);
+  $("refresh-files").addEventListener("click", () => loadFiles());
+  $("upload-files").addEventListener("click", () => $("files-input").click());
+  $("upload-folder").addEventListener("click", () => $("folder-input").click());
+  $("files-input").addEventListener("change", (event) => chosen(event.target, false));
+  $("folder-input").addEventListener("change", (event) => chosen(event.target, true));
+  $("files-body").addEventListener("change", (event) => {
+    const box = event.target, id = box?.dataset?.id;
+    if (!id || box.type !== "checkbox") return;
+    if (box.checked) state.selected.add(id); else state.selected.delete(id);
+    drawBar();
+  });
+  $("files-select-all").addEventListener("change", (event) => {
+    state.selected = event.target.checked && state.files ? new Set(selectableIds(state.files.files)) : new Set();
+    for (const box of $("files-body").querySelectorAll("input[data-id]")) box.checked = state.selected.has(box.dataset.id);
+    drawBar();
+  });
+  $("delete-files").addEventListener("click", () => {
+    if (!state.selected.size) return;
+    $("files-confirm-text").textContent = confirmText(state.selected.size);
+    $("files-confirm").hidden = false;
+    $("cancel-delete").focus();
+  });
+  $("cancel-delete").addEventListener("click", () => { $("files-confirm").hidden = true; });
+  $("confirm-delete").addEventListener("click", deleteSelected);
+  $("uploads-body").addEventListener("click", (event) => {
+    const id = event.target?.dataset?.retry;
+    if (id) uploads.retry(Number(id));
+  });
+  $("cancel-uploads").addEventListener("click", () => uploads.cancel());
+  $("clear-uploads").addEventListener("click", () => uploads.clearFinished());
+}
+
+// ---------------------------------------------------------------- Delete my account (11.203)
+
+const accountOpen = () => !$("account-panel").hidden;
+let deletingAccount = false;
+
+function openAccount() {
+  if (bookmarksOpen()) closeBookmarks();
+  if (filesOpen()) closeFiles();
+  $("account-panel").hidden = false;
+  document.querySelector(".main").classList.add("showing-account");
+  $("delete-account-text").value = "";
+  $("confirm-delete-account").disabled = true;
+  $("account-notice").hidden = true;
+  $("delete-account-text").focus();
+}
+
+function closeAccount() {
+  $("account-panel").hidden = true;
+  document.querySelector(".main").classList.remove("showing-account");
+  $("delete-account-text").value = "";
+  $("input").focus();
+}
+
+/** The server accepted the deletion: forget everything on this page and make no more requests; the work goes on in the background. */
+function accountDeleted() {
+  state.deleted = true;
+  clearTimeout(refreshTimer);
+  clearTimeout(filesTimer);
+  uploads.cancel();
+  Object.assign(state, { token: null, expiresAt: 0, sessionId: null, sessions: [], outline: null, files: null, selected: new Set(), pickedBookmarks: new Set() });
+  sessionStorage.removeItem("draft");
+  sessionStorage.setItem("signed_out", "1");
+  $("sign-in-button").hidden = true;  // signing in again would make a new account: only a reload offers it
+  showSignIn(DONE_TEXT);
+}
+
+async function deleteMyAccount() {
+  if (deletingAccount || !matches($("delete-account-text").value) || !tokenOk()) return;
+  deletingAccount = true;
+  $("confirm-delete-account").disabled = true;
+  $("account-notice").hidden = true;
+  try {
+    await deleteAccount(state.token, CONFIRMATION);
+  } catch (error) {
+    deletingAccount = false;
+    if (error instanceof ApiError && error.status === 401) return tokenExpired();
+    $("account-notice").textContent = failureText(error);
+    $("account-notice").hidden = false;
+    $("confirm-delete-account").disabled = !matches($("delete-account-text").value);
+    return;
+  }
+  deletingAccount = false;
+  accountDeleted();
+}
+
+// ---------------------------------------------------------------- the list of chats
+
+async function refreshSessions() {
+  if (!tokenOk()) return;
+  try {
+    state.sessions = (await listSessions(state.token, { archived: state.showArchived })).sessions;
+  } catch (error) {
+    return fail(error);
+  }
+  const list = $("sessions");
+  list.replaceChildren(...state.sessions.map(sessionItem));
+  if (!state.sessions.length) list.append(el("li", { class: "empty", text: state.showArchived ? "No archived chats." : "No chats yet." }));
+}
+
+function sessionItem(session) {
+  const actions = el("span", { class: "actions" },
+    button("Rename", () => rename(session), "small"),
+    button(session.archived ? "Unarchive" : "Archive", () => archive(session), "small"),
+    button("Delete", () => remove(session), "small"));
+  const open = button(session.title || "(untitled)", () => openSession(session.session_id), "open");
+  return el("li", { class: session.session_id === state.sessionId ? "session active" : "session" }, open, actions);
+}
+
+async function rename(session) {
+  const title = prompt("New name for this chat", session.title);
+  if (!title || !title.trim() || !tokenOk()) return;
+  try { await renameSession(state.token, session.session_id, title.trim()); } catch (error) { return fail(error); }
+  refreshSessions();
+}
+
+async function archive(session) {
+  if (!tokenOk()) return;
+  try { await setArchived(state.token, session.session_id, !session.archived); } catch (error) { return fail(error); }
+  if (session.session_id === state.sessionId && !session.archived) newChat();
+  refreshSessions();
+}
+
+async function remove(session) {
+  if (!confirm(`Delete the chat "${session.title}"? This cannot be undone.`) || !tokenOk()) return;
+  try { await deleteSession(state.token, session.session_id); } catch (error) { return fail(error); }
+  if (session.session_id === state.sessionId) newChat();
+  refreshSessions();
+}
+
+// ---------------------------------------------------------------- one chat
+
+function nearBottom() {
+  const box = $("messages");
+  return box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+}
+
+function scrollDown() {
+  const box = $("messages");
+  box.scrollTop = box.scrollHeight;
+}
+
+function sourceList(sources) {
+  const seen = new Set();
+  const items = [];
+  for (const source of sources ?? []) {
+    if (!source?.url || seen.has(source.url)) continue;
+    seen.add(source.url);
+    const label = (source.title || source.url).slice(0, 200);
+    const href = safeHref(source.url);
+    items.push(el("li", {}, href ? el("a", { text: label, attrs: { href, target: "_blank", rel: "noopener noreferrer nofollow", title: href } }) : document.createTextNode(label)));
+  }
+  return items.length ? el("div", { class: "sources" }, el("div", { class: "sources-title", text: "Sources" }), el("ul", {}, ...items)) : null;
+}
+
+/** One question and its answer on the screen. Returns handles for the stream: add text, finish, or fail. */
+function addTurn({ user, answer = "", sources = [], confidence = null, finished = false }) {
+  const body = el("div", { class: "answer-body" });
+  const note = el("div", { class: "note" });
+  const raw = el("pre", { class: "raw", attrs: { hidden: "" } });
+  const extras = el("div", { class: "extras" });
+  const toggle = button("Show source text", () => {
+    raw.hidden = !raw.hidden;
+    toggle.textContent = raw.hidden ? "Show source text" : "Hide source text";
+  }, "small");
+  toggle.hidden = true;
+  const root = el("div", { class: "turn" },
+    el("div", { class: "user", text: user, attrs: { dir: "auto" } }),
+    el("div", { class: "assistant" }, body, note, extras, toggle, raw));
+  $("messages").append(root);
+
+  const turn = {
+    root, text: answer, queued: false,
+    draw() {
+      const stick = nearBottom();
+      body.replaceChildren(render(parseMarkdown(turn.text)));
+      if (stick) scrollDown();
+    },
+    add(chunk) {
+      turn.text += chunk;
+      if (turn.queued) return;
+      turn.queued = true;
+      requestAnimationFrame(() => { turn.queued = false; turn.draw(); });
+    },
+    clear() { turn.text = ""; body.replaceChildren(); },
+    searching(on) { note.textContent = on ? "Searching your pages…" : ""; },
+    finish({ answer: text, sources: list, confidence: level }) {
+      turn.text = text;
+      turn.draw();
+      note.textContent = level === "low" ? "Your saved pages hold little on this, so the answer may be incomplete." : "";
+      extras.replaceChildren(...[sourceList(list)].filter(Boolean));
+      raw.textContent = text;
+      toggle.hidden = false;
+    },
+  };
+  if (finished) turn.finish({ answer, sources, confidence });
+  return turn;
+}
+
+function clearMessages() {
+  $("messages").replaceChildren();
+}
+
+function newChat() {
+  state.sessionId = null;
+  state.retry = null;
+  clearMessages();
+  $("banner").hidden = true;
+  $("input").focus();
+  document.querySelectorAll("#sessions .active").forEach((node) => node.classList.remove("active"));
+}
+
+async function openSession(id) {
+  if (state.sending || !tokenOk()) return;
+  if (bookmarksOpen()) closeBookmarks();
+  if (filesOpen()) closeFiles();
+  if (accountOpen()) closeAccount();
+  clearMessages();
+  $("banner").hidden = true;
+  state.sessionId = id;
+  state.retry = null;
+  try {
+    let cursor;
+    for (let page = 0; page < 5; page++) {
+      const reply = await getSession(state.token, id, { cursor });
+      for (const t of reply.turns) addTurn({ user: t.user_message, answer: t.answer, sources: t.sources, confidence: t.confidence, finished: true });
+      cursor = reply.cursor;
+      if (!cursor) break;
+    }
+  } catch (error) {
+    return fail(error);
+  }
+  scrollDown();
+  refreshSessions();
+}
+
+function fail(error) {
+  if (error instanceof ApiError && error.status === 401) return tokenExpired();
+  banner(error instanceof ApiError ? error.message : `Something went wrong: ${error.message}`);
+}
+
+function tokenExpired() {
+  state.expiresAt = 0;
+  tokenOk($("input").value.trim());
+}
+
+function banner(message) {
+  $("banner").textContent = message;
+  $("banner").hidden = false;
+}
+
+function setBusy(busy) {
+  state.sending = busy;
+  $("send").disabled = busy;
+  $("stop").hidden = !busy;
+}
+
+async function send() {
+  if (state.sending) return;
+  const text = $("input").value.trim();
+  if (!text) return;
+  if (text.length > MAX_MESSAGE_CHARS) return banner(`A message can have at most ${MAX_MESSAGE_CHARS} characters.`);
+  if (!tokenOk(text)) return;
+  $("banner").hidden = true;
+  // the same text again after a failure is the same message: the server then replays or finishes it instead of answering twice
+  const messageId = state.retry?.text === text ? state.retry.id : crypto.randomUUID();
+  state.retry = { text, id: messageId };
+  const turn = addTurn({ user: text });
+  scrollDown();
+  $("input").value = "";
+  updateCount();
+  state.controller = new AbortController();
+  setBusy(true);
+  try {
+    const done = await sendMessage({
+      token: state.token, message: text, messageId, sessionId: state.sessionId, signal: state.controller.signal,
+      on: { meta: (data) => turn.searching(data.searched), delta: (data) => turn.add(data.text), reset: () => turn.clear() },
+    });
+    state.sessionId = done.session_id;
+    state.retry = null;
+    turn.finish(done);
+    refreshSessions();
+  } catch (error) {
+    turn.root.remove();
+    $("input").value = text;
+    updateCount();
+    if (error?.name === "AbortError") banner("Stopped. Nothing was saved.");
+    else fail(error);
+  } finally {
+    setBusy(false);
+    $("input").focus();
+  }
+}
+
+function updateCount() {
+  const length = $("input").value.length;
+  $("count").textContent = `${length} / ${MAX_MESSAGE_CHARS}`;
+  $("count").classList.toggle("over", length > MAX_MESSAGE_CHARS);
+}
+
+function start() {
+  $("sign-in").hidden = true;
+  $("app").hidden = false;
+  $("new-chat").addEventListener("click", () => { if (bookmarksOpen()) closeBookmarks(); if (filesOpen()) closeFiles(); if (accountOpen()) closeAccount(); newChat(); });
+  startFiles();
+  $("show-bookmarks").addEventListener("click", openBookmarks);
+  $("close-bookmarks").addEventListener("click", closeBookmarks);
+  $("show-account").addEventListener("click", openAccount);
+  $("cancel-delete-account").addEventListener("click", closeAccount);
+  $("delete-account-text").addEventListener("input", (event) => { $("confirm-delete-account").disabled = deletingAccount || !matches(event.target.value); });
+  $("confirm-delete-account").addEventListener("click", deleteMyAccount);
+  $("refresh-bookmarks").addEventListener("click", () => loadBookmarks());
+  $("bookmarks-search").addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(drawBookmarks, 150); });
+  $("bookmarks-filter").addEventListener("change", (event) => { bookmarkFilter = event.target.value; drawBookmarks(); });
+  $("bookmarks-body").addEventListener("change", (event) => {
+    const box = event.target, url = box?.dataset?.url;
+    if (!url || box.type !== "checkbox") return;
+    if (box.checked) state.pickedBookmarks.add(url); else state.pickedBookmarks.delete(url);
+    for (const other of $("bookmarks-body").querySelectorAll("input[data-url]")) other.checked = state.pickedBookmarks.has(other.dataset.url); // the same address in two folders
+    drawBookmarkBar();
+  });
+  $("bookmarks-select-all").addEventListener("change", (event) => {
+    const shown = selectableUrls(state.shownBookmarks ?? []);
+    for (const url of shown) if (event.target.checked) state.pickedBookmarks.add(url); else state.pickedBookmarks.delete(url);
+    for (const box of $("bookmarks-body").querySelectorAll("input[data-url]")) box.checked = state.pickedBookmarks.has(box.dataset.url);
+    drawBookmarkBar();
+  });
+  $("remove-bookmarks").addEventListener("click", () => {
+    if (!state.pickedBookmarks.size) return;
+    $("bookmarks-confirm-text").textContent = removeConfirmText(state.pickedBookmarks.size);
+    $("bookmarks-confirm").hidden = false;
+    $("cancel-remove").focus();
+  });
+  $("cancel-remove").addEventListener("click", () => { $("bookmarks-confirm").hidden = true; });
+  $("confirm-remove").addEventListener("click", removeSelectedBookmarks);
+  $("sign-out").addEventListener("click", signOut);
+  $("stop").addEventListener("click", () => state.controller?.abort());
+  $("show-archived").addEventListener("change", (event) => { state.showArchived = event.target.checked; refreshSessions(); });
+  $("composer").addEventListener("submit", (event) => { event.preventDefault(); send(); });
+  $("input").addEventListener("input", updateCount);
+  $("input").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); send(); }
+  });
+  const draft = JSON.parse(sessionStorage.getItem("draft") ?? "null");
+  sessionStorage.removeItem("draft");
+  refreshSessions();
+  if (draft?.sessionId) openSession(draft.sessionId);
+  if (draft?.text) { $("input").value = draft.text; $("banner").textContent = "You were signed in again. Your message is back in the box."; $("banner").hidden = false; }
+  updateCount();
+}
+
+boot();

@@ -1,0 +1,1882 @@
+[
+ {
+  "id": "C001",
+  "question": "How does /goal differ from /loop?",
+  "ideal_answer": "/loop re-runs a prompt or command on a cadence, whereas /goal keeps going until a condition you wrote is actually true. After every turn a separate small model checks whether you are done, so the agent that wrote the code is not the one grading it.",
+  "source_url": "https://addyosmani.com/blog/loop-engineering/",
+  "category": "Articles",
+  "evidence": [
+   "/loop re-runs on a cadence. /goal keeps going until a condition you wrote is actually true",
+   "after every turn a separate small model checks whether you are done"
+  ]
+ },
+ {
+  "id": "C002",
+  "question": "What can cut-point replay not fix, according to the article?",
+  "ideal_answer": "It does not fix a bad generation: if the model hallucinated a refund amount, replay will faithfully serve that hallucination back. Fixing that lives in Layer 2 and in prompt and model work, not in deterministic replay. Replay fixes bugs in the code, such as routing, guards, argument assembly, tool safety and orchestration.",
+  "source_url": "https://dev.to/tisha/you-recorded-the-incident-now-prove-your-fix-actually-works-2cni",
+  "category": "Articles",
+  "evidence": [
+   "It does not fix a bad generation.",
+   "Fixing that lives in Layer 2 and in prompt and model work, not in deterministic replay.",
+   "Cut-point replay fixes bugs in your code: routing, guards, argument assembly, tool safety, orchestration."
+  ]
+ },
+ {
+  "id": "C003",
+  "question": "Why does the article say detailed written specs are not a complete answer to reviewing AI-generated code?",
+  "ideal_answer": "Translating a spec into working code involves many implicit decisions (edge cases, data structures, error handling, performance tradeoffs, interaction patterns) that no spec fully captures, so two engineers implementing the same spec will produce systems with many observable behavioral differences. A spec detailed enough to fully describe a program is more or less the program written in a non-executable language, and there is often no correct spec because requirements emerge through building.",
+  "source_url": "https://medium.com/@addyosmani/comprehension-debt-the-hidden-cost-of-ai-generated-code-285a25dac57e",
+  "category": "Articles",
+  "evidence": [
+   "a spec detailed enough to fully describe a program is more or less the program, just written in a non-executable language",
+   "Two engineers implementing the same spec will produce systems with many observable behavioral differences.",
+   "Requirements emerge through building."
+  ]
+ },
+ {
+  "id": "C004",
+  "question": "How do hardware load balancers compare with software load balancers?",
+  "ideal_answer": "Hardware load balancers require an initial investment, configuration and ongoing maintenance, may not be used to full capacity, and if traffic suddenly exceeds their capacity, users are affected until another one is bought and set up. Software load balancers are much more flexible: they scale up or down easily, are more compatible with modern cloud computing environments, and cost less to set up, manage and use over time.",
+  "source_url": "https://aws.amazon.com/what-is/load-balancing/",
+  "category": "Articles",
+  "evidence": [
+   "Hardware load balancers require an initial investment, configuration, and ongoing maintenance.",
+   "software-based load balancers are much more flexible. They can scale up or down easily"
+  ]
+ },
+ {
+  "id": "C005",
+  "question": "What are the Silo, Pool and Bridge multi-tenant RAG patterns?",
+  "ideal_answer": "Silo gives each tenant its own index: the strongest isolation and easy GDPR delete, but expensive at scale. Pool is a shared, metadata-filtered index: cheap and flexible, but a single bug in the filter can leak across tenants. Bridge is a hybrid in which large or sensitive tenants get their own silo while the long tail shares a pool; mature SaaS platforms converge on Bridge.",
+  "source_url": "https://bhavishyapandit9.substack.com/p/scaling-secure-rag-with-trust-boundaries?utm_source=chatgpt.com",
+  "category": "Articles",
+  "evidence": [
+   "Silo (one index per tenant) gives the strongest isolation, easy GDPR delete, and is expensive at scale.",
+   "Pool (shared index, metadata-filtered) is cheap and flexible, but a single bug in the filter can leak across tenants.",
+   "Mature SaaS platforms converge on Bridge."
+  ]
+ },
+ {
+  "id": "C006",
+  "question": "What production improvements does the article report for Pingora compared with the old service?",
+  "ideal_answer": "Overall traffic on Pingora shows a 5ms reduction in median TTFB and an 80ms reduction at the 95th percentile, because connections are shared across all threads. Pingora makes only a third as many new connections per second as the old service, and consumes about 70% less CPU and 67% less memory for the same traffic load.",
+  "source_url": "https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/",
+  "category": "Articles",
+  "evidence": [
+   "5ms reduction on median TTFB and 80ms reduction on the 95th percentile",
+   "Pingora makes only a third as many new connections per second compared to the old service",
+   "Pingora consumes about 70% less CPU and 67% less memory"
+  ]
+ },
+ {
+  "id": "C007",
+  "question": "What is indirect prompt injection?",
+  "ideal_answer": "Indirect prompt injection is a term coined by Kai Greshake and team for injection attacks that are hidden in text that might be consumed by the agent as part of its execution. An example is an attack against Bing Chat, where a prompt hidden as invisible text in a web page made the chat take on a secret agenda to get the user to share their name and exfiltrate it via a trick link.",
+  "source_url": "https://simonwillison.net/2023/Apr/14/worst-that-can-happen/",
+  "category": "Articles",
+  "evidence": [
+   "Indirect Prompt Injection is a term coined by Kai Greshake and team for injection attacks that are hidden in text that might be consumed by the agent as part of its execution.",
+   "Bing Chat read that page and took on a secret agenda in trying to get the user to share their name, then exfiltrate that name to the attacker via a trick link."
+  ]
+ },
+ {
+  "id": "C008",
+  "question": "What four incidents, according to GM Lone, led to the tragedy of 13 July 1931?",
+  "ideal_answer": "First, a Hindu businessman in Udhampur who converted to Islam had his property taken and given to his brother, and his suit was dismissed unless he re-entered the Hindu faith, in line with a decree of 31 December 1882. Second, on 29 April 1931 Muslims were stopped from continuing with Khutbah after police intervened. Third, on 4 June in the Central Jail Jammu, police constable Fazal Dad Khan's copy of Panjsurah was thrown away by a sub-inspector. Fourth, on 20 June 1931 in Srinagar, leaves of the Quran were found in a public lavatory.",
+  "source_url": "https://en.m.wikipedia.org/wiki/Kashmir_Martyrs%27_Day",
+  "category": "Articles",
+  "evidence": [
+   "four incidents occurring in quick succession resulted in the tragedy of 13 July",
+   "on 29 April 1931, Muslims were stopped from continuing with Khutbah after police intervened",
+   "The fourth incident took place in Srinagar on 20 June 1931 when leaves of the Quran were found in a public lavatory."
+  ]
+ },
+ {
+  "id": "C009",
+  "question": "What is the \"zero defects methodology\" Microsoft adopted, and why does Joel say to fix bugs before writing new code?",
+  "ideal_answer": "After the first Word for Windows death march, Microsoft realized the schedule had no bug-fixing phase, so programmers rushed and wrote very bad code (\"infinite defects methodology\"). \"Zero defects\" meant that at any given time the highest priority is to eliminate bugs before writing any new code. The reasons: the longer you wait before fixing a bug, the costlier it is to fix; a schedule with many bugs remaining is unreliable because fixing a bug is harder to predict than writing new code; and keeping the bug count at zero lets you respond faster to competition because the product is ready to ship at all times.",
+  "source_url": "https://www.joelonsoftware.com/2000/08/09/the-joel-test-12-steps-to-better-code/",
+  "category": "Articles",
+  "evidence": [
+   "“zero defects” meant that at any given time, the highest priority is to eliminate bugs before writing any new code",
+   "In general, the longer you wait before fixing a bug, the costlier (in time and money) it is to fix.",
+   "if you have a schedule with a lot of bugs remaining to be fixed, the schedule is unreliable"
+  ]
+ },
+ {
+  "id": "C010",
+  "question": "How did Perplexity and OpenAI Decisions compare on F1 and cost in the post?",
+  "ideal_answer": "Perplexity was the cheapest of the remaining candidates at 0.82 cents per 100 eval runs, with an F1 of 0.79. OpenAI Decisions reached an F1 of 0.87 at 3.72 cents per 100 eval runs, about 4.5 times the cost.",
+  "source_url": "https://hamel.dev/blog/posts/decision-model-evals/?ck_subscriber_id=4335490681#evaluation-prompt",
+  "category": "Articles",
+  "evidence": [
+   "Perplexity was the cheapest of these candidates at 0.82 cents per 100 eval runs, with an F1 of 0.79.",
+   "OpenAI Decisions reached an F1 of 0.87 at 3.72 cents per 100 eval runs, about 4.5 times the cost."
+  ]
+ },
+ {
+  "id": "C011",
+  "question": "In the post's example sentence about the animal and the street, what does \"it\" refer to and how does the model work that out?",
+  "ideal_answer": "\"It\" refers to the animal. While the model processes the word \"it\", self-attention lets it associate \"it\" with \"animal\".",
+  "source_url": "https://jalammar.github.io/illustrated-transformer/",
+  "category": "Articles",
+  "evidence": [
+   "When the model is processing the word “it”, self-attention allows it to associate “it” with “animal”."
+  ]
+ },
+ {
+  "id": "C012",
+  "question": "What size is each word embedding in the original Transformer, and in which encoder does the embedding happen?",
+  "ideal_answer": "Each word is embedded into a vector of size 512, and the embedding only happens in the bottom-most encoder.",
+  "source_url": "https://jalammar.github.io/illustrated-transformer/",
+  "category": "Articles",
+  "evidence": [
+   "Each word is embedded into a vector of size 512.",
+   "The embedding only happens in the bottom-most encoder."
+  ]
+ },
+ {
+  "id": "C013",
+  "question": "What are HBM and SRAM on a GPU, and how much faster is SRAM?",
+  "ideal_answer": "HBM (High Bandwidth Memory) is the large but slower memory on the GPU. SRAM is the small, very fast on-chip memory; reading from it is roughly 10 to 20 times faster than from HBM, but it holds only a few hundred kilobytes at a time.",
+  "source_url": "https://outcomeschool.com/blog/decoding-flash-attention",
+  "category": "Articles",
+  "evidence": [
+   "HBM (High Bandwidth Memory): This is the large but slower memory on the GPU.",
+   "Reading from SRAM is roughly 10 to 20 times faster than reading from HBM, but it can only hold a few hundred kilobytes at a time."
+  ]
+ },
+ {
+  "id": "C014",
+  "question": "What is the formula for standard attention given in the Flash Attention post?",
+  "ideal_answer": "Attention(Q, K, V) = softmax(Q × Kᵀ / √dₖ) × V.",
+  "source_url": "https://outcomeschool.com/blog/decoding-flash-attention",
+  "category": "Articles",
+  "evidence": [
+   "Attention(Q, K, V) = softmax(Q × Kᵀ / √dₖ) × V."
+  ]
+ },
+ {
+  "id": "C015",
+  "question": "How many Canadians had an EHR created in 2015, and what share of family doctors used EHRs?",
+  "ideal_answer": "In 2015, EHRs had been created for 91% of Canadians, and 77% of family doctors were using EHRs, three times the share in 2007.",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5116537/",
+  "category": "Articles",
+  "evidence": [
+   "In 2015, EHRs were created for 91% of Canadians, and 91,000 clinicians were using EHR systems in their work.",
+   "Further, 77% of family doctors were using EHR, which is three times the percentage in 2007."
+  ]
+ },
+ {
+  "id": "C016",
+  "question": "Which US law and which Canadian law on health information privacy does the paper name?",
+  "ideal_answer": "The US has the Health Information Portability and Accountability Act (HIPAA); in Canada the Personal Information Protection and Electronic Documents Act (PIPEDA) was extended to the healthcare sector in 2002.",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5116537/",
+  "category": "Articles",
+  "evidence": [
+   "In the United States, the Health Information Portability and Accountability Act (HIPAA) has existed for a long time.",
+   "In Canada, the Personal Information Protection and Electronic Documents Act (PIPEDA), which protects personal information against improper collection, use, and disclosure, was extended to the healthcare sector in 2002."
+  ]
+ },
+ {
+  "id": "C017",
+  "question": "What two conditions does the haystack-structure experiment compare?",
+  "ideal_answer": "Original, which preserves the natural flow of ideas within each excerpt, and Shuffled, where sentences are randomly reordered to keep the same topic without logical continuity.",
+  "source_url": "https://www.trychroma.com/research/context-rot",
+  "category": "Articles",
+  "evidence": [
+   "Original: preserves the natural flow of ideas within each excerpt",
+   "Shuffled: sentences are randomly reordered throughout the haystack to maintain the same overall topic without logical continuity"
+  ]
+ },
+ {
+  "id": "C018",
+  "question": "What do the authors conclude about model performance as input length increases?",
+  "ideal_answer": "Across all experiments, model performance consistently degrades with increasing input length.",
+  "source_url": "https://www.trychroma.com/research/context-rot",
+  "category": "Articles",
+  "evidence": [
+   "Across all experiments, model performance consistently degrades with increasing input length."
+  ]
+ },
+ {
+  "id": "C019",
+  "question": "What is a prefill request in vLLM, and what happens at the end of it?",
+  "ideal_answer": "A prefill request is a forward pass over all prompt tokens, usually compute-bound. At the end a single token is sampled from the probability distribution of the final token's position.",
+  "source_url": "https://www.aleksagordic.com/blog/vllm",
+  "category": "Articles",
+  "evidence": [
+   "Prefill requests — a forward pass over all prompt tokens.",
+   "At the end, we sample a single token from the probability distribution of the final token's position."
+  ]
+ },
+ {
+  "id": "C020",
+  "question": "How does vLLM work out how many KV cache blocks fit in memory?",
+  "ideal_answer": "It runs a dummy/profiling forward pass and takes a GPU memory snapshot to compute how many KV cache blocks fit in the available VRAM.",
+  "source_url": "https://www.aleksagordic.com/blog/vllm",
+  "category": "Articles",
+  "evidence": [
+   "Run a dummy/profiling forward pass and take a GPU memory snapshot to compute how many KV cache blocks fit in available VRAM"
+  ]
+ },
+ {
+  "id": "C021",
+  "question": "Which two protocols are most commonly used for communication between microservices?",
+  "ideal_answer": "HTTP request-response with resource APIs, and lightweight messaging.",
+  "source_url": "https://martinfowler.com/articles/microservices.html",
+  "category": "Articles",
+  "evidence": [
+   "The two protocols used most commonly are HTTP request-response with resource API's and lightweight messaging"
+  ]
+ },
+ {
+  "id": "C022",
+  "question": "Does a service in the article map one-to-one to a process?",
+  "ideal_answer": "Only as a first approximation. A service may consist of several processes that are always developed and deployed together, such as an application process and a database used only by that service.",
+  "source_url": "https://martinfowler.com/articles/microservices.html",
+  "category": "Articles",
+  "evidence": [
+   "At a first approximation, we can observe that services map to runtime processes, but that is only a first approximation.",
+   "A service may consist of multiple processes that will always be developed and deployed together, such as an application process and a database that's only used by that service."
+  ]
+ },
+ {
+  "id": "C023",
+  "question": "What capacity and duration does the post give for human short-term memory?",
+  "ideal_answer": "About 7 items (Miller 1956), lasting 20-30 seconds.",
+  "source_url": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+  "category": "Articles",
+  "evidence": [
+   "Short-term memory is believed to have the capacity of about 7 items (Miller 1956) and lasts for 20-30 seconds."
+  ]
+ },
+ {
+  "id": "C024",
+  "question": "What does Level-1 of the tool-use benchmark in the post evaluate?",
+  "ideal_answer": "The ability to call the API: given an API's description, the model must decide whether to call it, call it correctly, and respond properly to the API's returns.",
+  "source_url": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+  "category": "Articles",
+  "evidence": [
+   "Level-1 evaluates the ability to call the API. Given an API’s description, the model needs to determine whether to call a given API, call it correctly, and respond properly to API returns."
+  ]
+ },
+ {
+  "id": "C025",
+  "question": "What is weight tying in a transformer?",
+  "ideal_answer": "Using the transpose of the embedding matrix as the un-embedding matrix, to avoid needing double the embedding-related parameters and to avoid divergence during training.",
+  "source_url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)",
+  "category": "Articles",
+  "evidence": [
+   "Some architectures use the transpose of the embedding matrix as the un-embedding matrix in order to avoid needing double the amount of embedding-related parameters and to avoid divergence during training. This practice is called weight tying."
+  ]
+ },
+ {
+  "id": "C026",
+  "question": "Which downstream fine-tuning tasks does the Wikipedia article list?",
+  "ideal_answer": "Reading comprehension, sentiment classification, paraphrasing, and summarization.",
+  "source_url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)",
+  "category": "Articles",
+  "evidence": [
+   "Downstream fine-tuning tasks can include reading comprehension, sentiment classification, paraphrasing, and summarization."
+  ]
+ },
+ {
+  "id": "C027",
+  "question": "How do the ergodox microcontroller and the Apple 2e CPU compare in clock speed and transistors?",
+  "ideal_answer": "The ergodox uses a 16 MHz microcontroller with about 80k transistors; the Apple 2e CPU is a 1 MHz chip with 3.5k transistors.",
+  "source_url": "https://danluu.com/input-lag/",
+  "category": "Articles",
+  "evidence": [
+   "For reference, the ergodox uses a 16 MHz microcontroller with ~80k transistors and the apple 2e CPU is a 1 MHz chip with 3.5k transistors."
+  ]
+ },
+ {
+  "id": "C028",
+  "question": "How much latency can a recent touch panel's own scanrate add?",
+  "ideal_answer": "Up to 8 ms, with a 120 Hz scanrate on recent touch panels.",
+  "source_url": "https://danluu.com/input-lag/",
+  "category": "Articles",
+  "evidence": [
+   "hardware has its own scanrate (e.g. 120 Hz for recent touch panels), so that can introduce up to 8 ms latency"
+  ]
+ },
+ {
+  "id": "C029",
+  "question": "What kind of thinking does Graham say can be very powerful when walking, showering or lying in bed?",
+  "ideal_answer": "Undirected thinking.",
+  "source_url": "https://paulgraham.com/greatwork.html",
+  "category": "Articles",
+  "evidence": [
+   "There's a kind of undirected thinking you do when walking or taking a shower or lying in bed that can be very powerful."
+  ]
+ },
+ {
+  "id": "C030",
+  "question": "What does Graham suspect is the main ingredient in artistic elegance?",
+  "ideal_answer": "Mathematical elegance, which he suspects is conceptually prior.",
+  "source_url": "https://paulgraham.com/greatwork.html",
+  "category": "Articles",
+  "evidence": [
+   "But now I suspect it's conceptually prior — that the main ingredient in artistic elegance is mathematical elegance."
+  ]
+ },
+ {
+  "id": "C031",
+  "question": "What kind of API key does Apollo recommend, and which header carries it?",
+  "ideal_answer": "Apollo recommends a scoped key limited to the endpoints your workflow requires, using a master API key only when an endpoint needs it. The key is passed in the x-api-key header.",
+  "source_url": "https://docs.apollo.io/reference/authentication",
+  "category": "Docs",
+  "evidence": [
+   "Apollo recommends that you use a scoped key limited to the endpoints your workflow requires. Use a master API key only when an endpoint needs it.",
+   "authenticate with an API key passed in the x-api-key header"
+  ]
+ },
+ {
+  "id": "C032",
+  "question": "What is the release status of nx-cugraph?",
+  "ideal_answer": "nx-cugraph is Generally Available (GA) as part of the RAPIDS package.",
+  "source_url": "https://docs.nvidia.com/cugraph/latest/nx_cugraph/",
+  "category": "Docs",
+  "evidence": [
+   "nx-cugraph is now Generally Available (GA) as part of the RAPIDS package."
+  ]
+ },
+ {
+  "id": "C033",
+  "question": "What prerequisites and tools does the AI Agents course require?",
+  "ideal_answer": "You should have basic knowledge of Python and basic knowledge of LLMs (Unit 1 has a section to recap them). You only need two things: a computer with an internet connection, and a free Hugging Face account to push and load models and agents and create Spaces.",
+  "source_url": "https://huggingface.co/learn/agents-course/en/unit0/introduction",
+  "category": "Docs",
+  "evidence": [
+   "Basic knowledge of Python",
+   "Basic knowledge of LLMs (we have a section in Unit 1 to recap what they are)",
+   "A Hugging Face Account: to push and load models, agents, and create Spaces."
+  ]
+ },
+ {
+  "id": "C034",
+  "question": "What is a BRIN index and when is it most effective?",
+  "ideal_answer": "BRIN (Block Range INdexes) store summaries about the values stored in consecutive physical block ranges of a table. They are most effective for columns whose values are well-correlated with the physical order of the table rows. For data types with a linear sort order, the summary is the minimum and maximum values in the column for each block range.",
+  "source_url": "https://www.postgresql.org/docs/current/indexes-types.html",
+  "category": "Docs",
+  "evidence": [
+   "BRIN indexes (a shorthand for Block Range INdexes) store summaries about the values stored in consecutive physical block ranges of a table.",
+   "they are most effective for columns whose values are well-correlated with the physical order of the table rows",
+   "the indexed data corresponds to the minimum and maximum values of the values in the column for each block range"
+  ]
+ },
+ {
+  "id": "C035",
+  "question": "How do you declare a FastAPI path parameter that itself contains a path such as home/johndoe/myfile.txt?",
+  "ideal_answer": "Use the path convertor from Starlette: declare the route as /files/{file_path:path}, where the last part, :path, tells it that the parameter should match any path. OpenAPI doesn't support declaring a path parameter that contains a path, so the docs will still work but won't say the parameter contains a path. For a leading slash, the URL needs a double slash, as in /files//home/johndoe/myfile.txt.",
+  "source_url": "https://fastapi.tiangolo.com/tutorial/path-params/",
+  "category": "Docs",
+  "evidence": [
+   "/files/{file_path:path}",
+   "the last part, :path, tells it that the parameter should match any path",
+   "OpenAPI doesn't support a way to declare a path parameter to contain a path inside",
+   "/files//home/johndoe/myfile.txt, with a double slash (//) between files and home"
+  ]
+ },
+ {
+  "id": "C036",
+  "question": "Which properties of a bookmark can bookmarks.update() change?",
+  "ideal_answer": "update() updates the properties of a bookmark or folder. You specify only the properties you want to change, and unspecified properties are left unchanged. Currently, only title and url are supported.",
+  "source_url": "https://developer.chrome.com/docs/extensions/reference/api/bookmarks",
+  "category": "Docs",
+  "evidence": [
+   "Specify only the properties that you want to change; unspecified properties will be left unchanged.",
+   "Note: Currently, only 'title' and 'url' are supported."
+  ]
+ },
+ {
+  "id": "C037",
+  "question": "How is a Docker image's full name made up, using docker.io/library/node:22-slim as the example?",
+  "ideal_answer": "It has three parts: the registry (docker.io; if left out Docker uses Docker Hub), the repository (library/node; required) and the tag (22-slim; if left out Docker uses latest). Docker Official Images live in the library namespace, which can also be left out, so node:22-slim and docker.io/library/node:22-slim are the same image.",
+  "source_url": "https://docs.docker.com/get-started/docker-overview/",
+  "category": "Docs",
+  "evidence": [
+   "| Registry | docker.io | Docker uses Docker Hub |",
+   "| Repository | library/node | Required |",
+   "| Tag | 22-slim | Docker uses latest |",
+   "That’s why node:22-slim and docker.io/library/node:22-slim are the same image."
+  ]
+ },
+ {
+  "id": "C038",
+  "question": "What do you get from useState, and what happens when you call the setter?",
+  "ideal_answer": "useState gives you two things: the current state (count) and the function that lets you update it (setCount); the convention is to name them [something, setSomething]. The first time the button is displayed count is 0 because 0 was passed to useState(). Calling setCount tells React to call your component function again, which is called a re-render.",
+  "source_url": "https://react.dev/learn",
+  "category": "Docs",
+  "evidence": [
+   "You’ll get two things from useState: the current state (count), and the function that lets you update it (setCount).",
+   "the convention is to write [something, setSomething]",
+   "Calling setCount tells React to call your component function again. This is called a re-render."
+  ]
+ },
+ {
+  "id": "C039",
+  "question": "How are CPU limits and memory limits enforced for a container in a Kubernetes Pod?",
+  "ideal_answer": "CPU limits are enforced by CPU throttling: when a container approaches its CPU limit, the kernel restricts its access to CPU. Memory limits are enforced by the kernel with out-of-memory (OOM) kills when a container exceeds its limit. The kube-scheduler uses resource requests to decide which node to place the Pod on, and the kubelet enforces the limits.",
+  "source_url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+  "category": "Docs",
+  "evidence": [
+   "CPU limits are enforced by CPU throttling.",
+   "Memory limits are enforced by the kernel with out-of-memory (OOM) kills when a container exceeds its limit.",
+   "the kubelet enforces those limits so that the running container is not allowed to use more of that resource than the limit you set"
+  ]
+ },
+ {
+  "id": "C040",
+  "question": "What request method does fetch() use by default, and when can a request include a body?",
+  "ideal_answer": "By default fetch() makes a GET request, and you can use the method option for a different method. You cannot include a body with GET requests; bodies are for requests such as POST or PUT. If the mode option is no-cors, method must be one of GET, POST or HEAD.",
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+  "category": "Docs",
+  "evidence": [
+   "By default, fetch() makes a GET request, but you can use the method option to use a different request method:",
+   "You cannot include a body with GET requests",
+   "If the mode option is set to no-cors, then method must be one of GET, POST or HEAD."
+  ]
+ },
+ {
+  "id": "C041",
+  "question": "What must the content of a tool_result answering a programmatic call be?",
+  "ideal_answer": "A string or text blocks. Image, document and other content block types are rejected.",
+  "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+  "category": "Docs",
+  "evidence": [
+   "Text-only tool result content: The content of each tool_result that answers a programmatic call must be a string or text blocks. Image, document, and other content block types are rejected."
+  ]
+ },
+ {
+  "id": "C042",
+  "question": "Which toolsets only accept \"direct\" in the allowed_callers field?",
+  "ideal_answer": "The computer use and browser use toolsets (computer_toolset_20260801 and browser_toolset_20260801).",
+  "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+  "category": "Docs",
+  "evidence": [
+   "The computer use and browser use toolsets (computer_toolset_20260801 and browser_toolset_20260801), whose allowed_callers field accepts only \"direct\""
+  ]
+ },
+ {
+  "id": "C043",
+  "question": "What does asyncio.sleep() always do, and what happens to a result if one is provided?",
+  "ideal_answer": "sleep() always suspends the current task, allowing other tasks to run; if a result is provided it is returned to the caller when the coroutine completes.",
+  "source_url": "https://docs.python.org/3/library/asyncio-task.html",
+  "category": "Docs",
+  "evidence": [
+   "If result is provided, it is returned to the caller when the coroutine completes.",
+   "sleep() always suspends the current task, allowing other tasks"
+  ]
+ },
+ {
+  "id": "C044",
+  "question": "What does the asyncio documentation call the preferred way of writing asyncio applications?",
+  "ideal_answer": "Coroutines declared with the async/await syntax.",
+  "source_url": "https://docs.python.org/3/library/asyncio-task.html",
+  "category": "Docs",
+  "evidence": [
+   "Coroutines declared with the async/await syntax is the preferred way of writing asyncio applications."
+  ]
+ },
+ {
+  "id": "C045",
+  "question": "What happens to the values passed into a function and its local variables when the function is called and when it ends?",
+  "ideal_answer": "They are pushed onto the stack when the function is called and popped off the stack when the function is over.",
+  "source_url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+  "category": "Docs",
+  "evidence": [
+   "When your code calls a function, the values passed into the function (including, potentially, pointers to data on the heap) and the function’s local variables get pushed onto the stack. When the function is over, those values get popped off the stack."
+  ]
+ },
+ {
+  "id": "C046",
+  "question": "Does passing a variable to a function move or copy it?",
+  "ideal_answer": "It will move or copy, just as assignment does.",
+  "source_url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+  "category": "Docs",
+  "evidence": [
+   "Passing a variable to a function will move or copy, just as assignment does."
+  ]
+ },
+ {
+  "id": "C047",
+  "question": "How are slices related to arrays in Go according to Effective Go?",
+  "ideal_answer": "Slices wrap arrays to give a more general, powerful and convenient interface to sequences of data, and most array programming in Go is done with slices rather than simple arrays.",
+  "source_url": "https://go.dev/doc/effective_go",
+  "category": "Docs",
+  "evidence": [
+   "Slices wrap arrays to give a more general, powerful, and convenient interface to sequences of data.",
+   "Except for items with explicit dimension such as transformation matrices, most array programming in Go is done with slices rather than simple arrays."
+  ]
+ },
+ {
+  "id": "C048",
+  "question": "What does a type assertion do in Go?",
+  "ideal_answer": "It takes an interface value and extracts from it a value of the specified explicit type.",
+  "source_url": "https://go.dev/doc/effective_go",
+  "category": "Docs",
+  "evidence": [
+   "A type assertion takes an interface value and extracts from it a value of the specified explicit type."
+  ]
+ },
+ {
+  "id": "C049",
+  "question": "What are the two modes when rebasing merges, and which is the default?",
+  "ideal_answer": "rebase-cousins and no-rebase-cousins; if the mode is not specified it defaults to no-rebase-cousins.",
+  "source_url": "https://git-scm.com/docs/git-rebase",
+  "category": "Docs",
+  "evidence": [
+   "When rebasing merges, there are two modes: rebase-cousins and no-rebase-cousins. If the mode is not specified, it defaults to no-rebase-cousins."
+  ]
+ },
+ {
+  "id": "C050",
+  "question": "What does the upstream argument of git rebase default to?",
+  "ideal_answer": "It may be any valid commit, not just a branch name, and defaults to the configured upstream for the current branch.",
+  "source_url": "https://git-scm.com/docs/git-rebase",
+  "category": "Docs",
+  "evidence": [
+   "Upstream branch to compare against. May be any valid commit, not just an existing branch name. Defaults to the configured upstream for the current branch."
+  ]
+ },
+ {
+  "id": "C051",
+  "question": "When can nginx pass a request to the next server?",
+  "ideal_answer": "Only if nothing has been sent to the client yet; if an error or timeout occurs in the middle of transferring a response, fixing it is impossible.",
+  "source_url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html",
+  "category": "Docs",
+  "evidence": [
+   "One should bear in mind that passing a request to the next server is only possible if nothing has been sent to a client yet. That is, if an error or timeout occurs in the middle of the transferring of a response, fixing this is impossible."
+  ]
+ },
+ {
+  "id": "C052",
+  "question": "If a domain name given to a proxy directive resolves to several addresses, how are they used?",
+  "ideal_answer": "All of them are used in a round-robin fashion.",
+  "source_url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html",
+  "category": "Docs",
+  "evidence": [
+   "If a domain name resolves to several addresses, all of them will be used in a round-robin fashion."
+  ]
+ },
+ {
+  "id": "C053",
+  "question": "What can happen when you chain multiple filters in a Django query?",
+  "ideal_answer": "The query performs multiple joins to the primary model, potentially yielding duplicates.",
+  "source_url": "https://docs.djangoproject.com/en/stable/topics/db/queries/",
+  "category": "Docs",
+  "evidence": [
+   "As the second (more permissive) query chains multiple filters, it performs multiple joins to the primary model, potentially yielding duplicates."
+  ]
+ },
+ {
+  "id": "C054",
+  "question": "Can instances of models with deferred fields be copied?",
+  "ideal_answer": "Not with this pattern, unless values are assigned to the deferred fields.",
+  "source_url": "https://docs.djangoproject.com/en/stable/topics/db/queries/",
+  "category": "Docs",
+  "evidence": [
+   "Note that it is not possible to copy instances of models with deferred fields using this pattern unless values are assigned to them:"
+  ]
+ },
+ {
+  "id": "C055",
+  "question": "What does reindexing do, and does it return the original data?",
+  "ideal_answer": "Reindexing changes, adds or deletes the index on a specified axis, and returns a copy of the data.",
+  "source_url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+  "category": "Docs",
+  "evidence": [
+   "Reindexing allows you to change/add/delete the index on a specified axis. This returns a copy of the data:"
+  ]
+ },
+ {
+  "id": "C056",
+  "question": "How does the pandas guide create a DataFrame with a datetime index?",
+  "ideal_answer": "By passing a NumPy array with a datetime index made with date_range().",
+  "source_url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+  "category": "Docs",
+  "evidence": [
+   "Creating a DataFrame by passing a NumPy array with a datetime index using date_range()"
+  ]
+ },
+ {
+  "id": "C057",
+  "question": "What is the input data of a simple SELECT with no FROM clause?",
+  "ideal_answer": "Implicitly a single row with 0 columns.",
+  "source_url": "https://www.sqlite.org/lang_select.html",
+  "category": "Docs",
+  "evidence": [
+   "FROM clause processing: The input data for the simple SELECT is determined. The input data is either implicitly a single row with 0 columns (if there is no FROM clause) or is determined by the FROM"
+  ]
+ },
+ {
+  "id": "C058",
+  "question": "Where are syntax restrictions that the diagrams do not show described?",
+  "ideal_answer": "In the text.",
+  "source_url": "https://www.sqlite.org/lang_select.html",
+  "category": "Docs",
+  "evidence": [
+   "These and other similar syntax restrictions are described in the text."
+  ]
+ },
+ {
+  "id": "C059",
+  "question": "What does SET do with a key that already holds a value of another type?",
+  "ideal_answer": "It sets the string value of a key, ignoring its type; the key is created if it doesn't exist.",
+  "source_url": "https://redis.io/docs/latest/develop/data-types/strings/",
+  "category": "Docs",
+  "evidence": [
+   "Sets the string value of a key, ignoring its type. The key is created if it doesn't exist."
+  ]
+ },
+ {
+  "id": "C060",
+  "question": "What is the time complexity of GETRANGE?",
+  "ideal_answer": "O(N) where N is the length of the returned string, but because creating a substring is cheap it can be considered O(1) for small strings.",
+  "source_url": "https://redis.io/docs/latest/develop/data-types/strings/",
+  "category": "Docs",
+  "evidence": [
+   "Returns a substring of the string stored at a key. O(N) where N is the length of the returned string. The complexity is ultimately determined by the returned length, but because creating a substring from an existing string is very cheap, it can be considered O(1) for small strings."
+  ]
+ },
+ {
+  "id": "C061",
+  "question": "Which candidate operations make up the search space of the NAS with GNN predictor project?",
+  "ideal_answer": "The candidate operations are separate convolution 3x3, 5x5 and 7x7, dilated convolution 3x3 and 5x5, and skip. The macro architecture is fixed, and the only thing searched is the operation in each layer; in each layer each candidate operation can be selected or not.",
+  "source_url": "https://github.com/eric8607242/NAS_with_GNN_predictor",
+  "category": "GitHub README",
+  "evidence": [
+   "Separate convolution 3x3 Separate convolution 5x5 Separate convolution 7x7 Dilated convolution 3x3 Dilated convolution 5x5 Skip",
+   "The only component we are going to search is the operation in each layer."
+  ]
+ },
+ {
+  "id": "C062",
+  "question": "How do you install RAG Evaluator and run its tests?",
+  "ideal_answer": "Install it with pip install rag-evaluator. Run the tests with python -m unittest discover -s rag_evaluator -p \"test_*.py\".",
+  "source_url": "https://github.com/GURPREETKAURJETHRA/RAG-Evaluator",
+  "category": "GitHub README",
+  "evidence": [
+   "You can install the library using pip: pip install rag-evaluator",
+   "python -m unittest discover -s rag_evaluator -p \"test_*.py\""
+  ]
+ },
+ {
+  "id": "C063",
+  "question": "What is the purpose of the Chinese to English translation notebook in the Transformer-Models-from-Scratch repository?",
+  "ideal_answer": "It trains a transformer with about 90 million parameters on the news-commentary-v16 dataset. Its main purpose is to study how the model's performance (test loss and BLEU score) changes as the training set size increases, with the results shown in plots at the end of the notebook.",
+  "source_url": "https://github.com/hbchen-one/Transformer-Models-from-Scratch",
+  "category": "GitHub README",
+  "evidence": [
+   "This notebook trained a transformer with about 90 million parameters on the news-commentary-v16 dataset.",
+   "The main purpose of this notebook is to study how the performance of the model (test loss and BLEU score) changes as training set size increases."
+  ]
+ },
+ {
+  "id": "C064",
+  "question": "What does the simple Flask example in the README do?",
+  "ideal_answer": "Saved as app.py, it creates a Flask app and defines a route for \"/\" with a function hello() that returns \"Hello, World!\". Running flask run serves it on http://127.0.0.1:5000/.",
+  "source_url": "https://github.com/pallets/flask",
+  "category": "GitHub README",
+  "evidence": [
+   "# save this as app.py",
+   "return \"Hello, World!\"",
+   "* Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)"
+  ]
+ },
+ {
+  "id": "C065",
+  "question": "Which supported backend does the Ollama README list, and who founded it?",
+  "ideal_answer": "The supported backend is llama.cpp, a project founded by Georgi Gerganov.",
+  "source_url": "https://github.com/ollama/ollama",
+  "category": "GitHub README",
+  "evidence": [
+   "Supported backends llama.cpp project founded by Georgi Gerganov."
+  ]
+ },
+ {
+  "id": "C066",
+  "question": "Which API servers does vLLM offer and how many Hugging Face model architectures does it support?",
+  "ideal_answer": "vLLM offers an OpenAI-compatible API server, plus Anthropic Messages API and gRPC support. It seamlessly supports 200+ model architectures on Hugging Face, including decoder-only LLMs, mixture-of-experts LLMs, hybrid attention and state-space models, multi-modal models, embedding and retrieval models, and reward and classification models.",
+  "source_url": "https://github.com/vllm-project/vllm",
+  "category": "GitHub README",
+  "evidence": [
+   "OpenAI-compatible API server, plus Anthropic Messages API and gRPC support",
+   "vLLM seamlessly supports 200+ model architectures on Hugging Face"
+  ]
+ },
+ {
+  "id": "C067",
+  "question": "Is JSX required to use React, and what does the README's first example render?",
+  "ideal_answer": "JSX is not required to use React, but it makes code more readable and writing it feels like writing HTML. The first example renders \"Hello Taylor\" into a container on the page.",
+  "source_url": "https://github.com/facebook/react",
+  "category": "GitHub README",
+  "evidence": [
+   "JSX is not required to use React, but it makes code more readable, and writing it feels like writing HTML.",
+   "This example will render \"Hello Taylor\" into a container on the page."
+  ]
+ },
+ {
+  "id": "C068",
+  "question": "What steps does the TensorFlow README give for patching a specific version?",
+  "ideal_answer": "Clone the TensorFlow repository and switch to the branch for the desired version (for example r2.8 for version 2.8); apply the desired changes (cherry-pick them) and resolve any code conflicts; run the TensorFlow tests and ensure they pass; and build the TensorFlow pip package from source.",
+  "source_url": "https://github.com/tensorflow/tensorflow",
+  "category": "GitHub README",
+  "evidence": [
+   "Clone the TensorFlow repository and switch to the appropriate branch for your desired version—for example, r2.8 for version 2.8.",
+   "Apply the desired changes (i.e., cherry-pick them) and resolve any code conflicts.",
+   "Run TensorFlow tests and ensure they pass.",
+   "Build the TensorFlow pip package from source."
+  ]
+ },
+ {
+  "id": "C069",
+  "question": "What flag may you need when cloning the Requests repository, and why?",
+  "ideal_answer": "You may need to add -c fetch.fsck.badTimezone=ignore when cloning, to avoid an error about a bad commit timestamp. The same setting can also be applied to your global Git config with git config --global fetch.fsck.badTimezone ignore.",
+  "source_url": "https://github.com/psf/requests",
+  "category": "GitHub README",
+  "evidence": [
+   "you may need to add the -c fetch.fsck.badTimezone=ignore flag to avoid an error about a bad commit timestamp",
+   "git config --global fetch.fsck.badTimezone ignore"
+  ]
+ },
+ {
+  "id": "C070",
+  "question": "How do you download and run a model directly from Hugging Face and launch an OpenAI-compatible server with llama.cpp?",
+  "ideal_answer": "To download and run a model directly from Hugging Face use llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF. To launch an OpenAI-compatible API server use llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF.",
+  "source_url": "https://github.com/ggml-org/llama.cpp",
+  "category": "GitHub README",
+  "evidence": [
+   "# Download and run a model directly from Hugging Face llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF",
+   "# Launch OpenAI-compatible API server llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF"
+  ]
+ },
+ {
+  "id": "C071",
+  "question": "What happens to the rotated pairs after they are rotated?",
+  "ideal_answer": "They are merged into a new, rotated query vector of shape [17x128], where 17 is the number of tokens and 128 is the dim of the query vector.",
+  "source_url": "https://github.com/GURPREETKAURJETHRA/llama3-from-scratch",
+  "category": "GitHub README",
+  "evidence": [
+   "the rotated pairs are now merged, we now have a new query vector (rotated query vector) that is of the shape [17x128] where 17 is the number of tokens and the 128 is the dim of the query vector"
+  ]
+ },
+ {
+  "id": "C072",
+  "question": "What does the llama3-from-scratch file implement, and in what manner?",
+  "ideal_answer": "It implements llama3 from scratch, one tensor and matrix multiplication at a time.",
+  "source_url": "https://github.com/GURPREETKAURJETHRA/llama3-from-scratch",
+  "category": "GitHub README",
+  "evidence": [
+   "llama3 implemented from scratch in this file, i implemented llama3 from scratch, one tensor and matrix multiplication at a time."
+  ]
+ },
+ {
+  "id": "C073",
+  "question": "What does LawBench measure?",
+  "ideal_answer": "It is a benchmark designed to evaluate large language models in the legal domain.",
+  "source_url": "https://github.com/Hannibal046/Awesome-LLM",
+  "category": "GitHub README",
+  "evidence": [
+   "LawBench - a benchmark designed to evaluate large language models in the legal domain."
+  ]
+ },
+ {
+  "id": "C074",
+  "question": "What is MemFree?",
+  "ideal_answer": "An open source hybrid AI search engine that gives accurate answers from the internet, bookmarks, notes and docs.",
+  "source_url": "https://github.com/Hannibal046/Awesome-LLM",
+  "category": "GitHub README",
+  "evidence": [
+   "MemFree - Open Source Hybrid AI Search Engine, Instantly Get Accurate Answers from the Internet, Bookmarks, Notes, and Docs."
+  ]
+ },
+ {
+  "id": "C075",
+  "question": "What does the repository's GPU memory blog cover?",
+  "ideal_answer": "How an LLM uses GPU memory.",
+  "source_url": "https://github.com/amitshekhariitbhu/llm-inference-engineering?utm_source=chatgpt.com",
+  "category": "GitHub README",
+  "evidence": [
+   "In this blog, we will learn about how an LLM uses GPU memory."
+  ]
+ },
+ {
+  "id": "C076",
+  "question": "What topics does the SGLang section start with?",
+  "ideal_answer": "What SGLang is, a quick recap of how an LLM generates text, the problem SGLang solves, and RadixAttention.",
+  "source_url": "https://github.com/amitshekhariitbhu/llm-inference-engineering?utm_source=chatgpt.com",
+  "category": "GitHub README",
+  "evidence": [
+   "What is SGLang A quick recap of how an LLM generates text The problem SGLang solves RadixAttention:"
+  ]
+ },
+ {
+  "id": "C077",
+  "question": "What does the second notebook in the repository introduce?",
+  "ideal_answer": "An introduction to the DQN algorithm, as a second CUDA-enabled IPython notebook, intro-DQN.ipynb.",
+  "source_url": "https://github.com/khlaifiabilel/Deep-Reinforcement-Learning-in-Robotics",
+  "category": "GitHub README",
+  "evidence": [
+   "As an introduction to the DQN algorithm, a second CUDA-enabled IPython notebook is included in the repo, intro-DQN.ipynb"
+  ]
+ },
+ {
+  "id": "C078",
+  "question": "What does ArmPlugin.cpp do?",
+  "ideal_answer": "It links Gazebo with the dqnAgent and controls the arm joints.",
+  "source_url": "https://github.com/khlaifiabilel/Deep-Reinforcement-Learning-in-Robotics",
+  "category": "GitHub README",
+  "evidence": [
+   "See ArmPlugin.cpp for the code that links Gazebo with the dqnAgent and controls the arm joints."
+  ]
+ },
+ {
+  "id": "C079",
+  "question": "What does the Automatic Text Summarization project ask?",
+  "ideal_answer": "Whether you can create a summary with the major points of the original document.",
+  "source_url": "https://github.com/LBSHall/awesome-project-ideas",
+  "category": "GitHub README",
+  "evidence": [
+   "Automatic Text Summarization Can you create a summary with the major points of the original document?"
+  ]
+ },
+ {
+  "id": "C080",
+  "question": "What does the image segmentation and object detection idea ask?",
+  "ideal_answer": "Whether you can extract an object of interest from an image.",
+  "source_url": "https://github.com/LBSHall/awesome-project-ideas",
+  "category": "GitHub README",
+  "evidence": [
+   "Image Segmentation/Object Detection Can you extract an object of interest from an image?"
+  ]
+ },
+ {
+  "id": "C081",
+  "question": "Where are the interactive API docs in the FastAPI example?",
+  "ideal_answer": "At http://127.0.0.1:8000/docs.",
+  "source_url": "https://github.com/fastapi/fastapi",
+  "category": "GitHub README",
+  "evidence": [
+   "Now go to http://127.0.0.1:8000/docs"
+  ]
+ },
+ {
+  "id": "C082",
+  "question": "Where can FastAPI apps be deployed?",
+  "ideal_answer": "To any cloud provider you choose.",
+  "source_url": "https://github.com/fastapi/fastapi",
+  "category": "GitHub README",
+  "evidence": [
+   "You can deploy FastAPI apps to any cloud provider you choose."
+  ]
+ },
+ {
+  "id": "C083",
+  "question": "Which tools does the Rust README list under advanced tooling?",
+  "ideal_answer": "A package manager and build tool (Cargo), an auto-formatter (rustfmt), a linter (Clippy) and editor support (rust-analyzer).",
+  "source_url": "https://github.com/rust-lang/rust",
+  "category": "GitHub README",
+  "evidence": [
+   "advanced tooling including package manager and build tool ( Cargo ), auto-formatter ( rustfmt ), linter ( Clippy ) and editor support ( rust-analyzer )."
+  ]
+ },
+ {
+  "id": "C084",
+  "question": "How does the README describe Rust's performance and suitability?",
+  "ideal_answer": "Fast and memory-efficient, suitable for critical services, embedded devices, and easily integrated with other languages.",
+  "source_url": "https://github.com/rust-lang/rust",
+  "category": "GitHub README",
+  "evidence": [
+   "Fast and memory-efficient, suitable for critical services, embedded devices, and easily integrated with other languages."
+  ]
+ },
+ {
+  "id": "C085",
+  "question": "Which foundation hosts Kubernetes?",
+  "ideal_answer": "The Cloud Native Computing Foundation (CNCF).",
+  "source_url": "https://github.com/kubernetes/kubernetes",
+  "category": "GitHub README",
+  "evidence": [
+   "Kubernetes is hosted by the Cloud Native Computing Foundation ( CNCF )."
+  ]
+ },
+ {
+  "id": "C086",
+  "question": "Where can you find information on building Kubernetes from source and contributing?",
+  "ideal_answer": "The community repository hosts all information about building Kubernetes from source, how to contribute code and documentation, and who to contact about what.",
+  "source_url": "https://github.com/kubernetes/kubernetes",
+  "category": "GitHub README",
+  "evidence": [
+   "The community repository hosts all information about building Kubernetes from source, how to contribute code and documentation, who to contact about what, etc."
+  ]
+ },
+ {
+  "id": "C087",
+  "question": "What does the medal symbol mean in the awesome-mcp-servers legend?",
+  "ideal_answer": "Official implementation.",
+  "source_url": "https://github.com/punkpeye/awesome-mcp-servers",
+  "category": "GitHub README",
+  "evidence": [
+   "🎖️ – official implementation"
+  ]
+ },
+ {
+  "id": "C088",
+  "question": "Where does the list point for hosted servers?",
+  "ideal_answer": "To awesome-remote-mcp-servers.",
+  "source_url": "https://github.com/punkpeye/awesome-mcp-servers",
+  "category": "GitHub README",
+  "evidence": [
+   "awesome-remote-mcp-servers"
+  ]
+ },
+ {
+  "id": "C089",
+  "question": "What can the Grafana MCP server do with incidents?",
+  "ideal_answer": "Investigate incidents.",
+  "source_url": "https://github.com/punkpeye/awesome-mcp-servers",
+  "category": "GitHub README",
+  "evidence": [
+   "Search dashboards, investigate incidents and query datasources in your Grafana instance."
+  ]
+ },
+ {
+  "id": "C090",
+  "question": "Can the WhatsApp MCP server send messages to groups?",
+  "ideal_answer": "Yes, it can send messages to individuals or groups.",
+  "source_url": "https://github.com/punkpeye/awesome-mcp-servers",
+  "category": "GitHub README",
+  "evidence": [
+   "Search personal WhatsApp messages and contacts, and send messages to individuals or groups."
+  ]
+ },
+ {
+  "id": "C091",
+  "question": "What does strings.Builder's WriteRune append and return?",
+  "ideal_answer": "WriteRune appends the UTF-8 encoding of Unicode code point r to the builder's buffer, and returns the number of bytes written and a nil error.",
+  "source_url": "https://github.com/golang/go/blob/master/src/strings/builder.go",
+  "category": "Code and notebooks",
+  "evidence": [
+   "// WriteRune appends the UTF-8 encoding of Unicode code point r to b's buffer.",
+   "// It returns the number of bytes written and a nil error."
+  ]
+ },
+ {
+  "id": "C092",
+  "question": "Which function does adl_serializer::to_json forward to?",
+  "ideal_answer": "adl_serializer::to_json forwards to ::nlohmann::to_json(j, std::forward<TargetType>(val)) and returns void.",
+  "source_url": "https://github.com/nlohmann/json/blob/develop/include/nlohmann/adl_serializer.hpp",
+  "category": "Code and notebooks",
+  "evidence": [
+   "::nlohmann::to_json(j, std::forward<TargetType>(val));",
+   "/// @brief convert any value type to a JSON value"
+  ]
+ },
+ {
+  "id": "C093",
+  "question": "What does the micrograd Value.relu method return and how does its backward update the gradient?",
+  "ideal_answer": "relu returns a new Value with data 0 if self.data < 0, otherwise self.data, with op 'ReLU'. Its _backward adds (out.data > 0) * out.grad to self.grad.",
+  "source_url": "https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "out = Value(0 if self.data < 0 else self.data, (self,), 'ReLU')",
+   "self.grad += (out.data > 0) * out.grad"
+  ]
+ },
+ {
+  "id": "C094",
+  "question": "What does the GET_HOSTS_FROM environment variable do in the redis-follower container, and what do the comments say to do without a dns service?",
+  "ideal_answer": "GET_HOSTS_FROM is set to dns. The comments say that if the cluster config does not include a dns service, you should comment out the 'value: dns' line and uncomment 'value: env' so that an environment variable is accessed instead to find the leader service's host.",
+  "source_url": "https://github.com/kubernetes/examples/blob/master/web/guestbook/all-in-one/guestbook-all-in-one.yaml",
+  "category": "Code and notebooks",
+  "evidence": [
+   "- name: GET_HOSTS_FROM\n          value: dns",
+   "# If your cluster config does not include a dns service, then to\n          # instead access an environment variable to find the leader\n          # service's host, comment out the 'value: dns' line above, and\n          # uncomment the line below:\n          # value: env"
+  ]
+ },
+ {
+  "id": "C095",
+  "question": "How does the micrograd demo's optimization loop update the parameters and set the learning rate?",
+  "ideal_answer": "It loops for 100 steps: forward to get the loss, backward after model.zero_grad(), then an SGD update. The learning rate is learning_rate = 1.0 - 0.9*k/100 and each parameter is updated with p.data -= learning_rate * p.grad.",
+  "source_url": "https://github.com/karpathy/micrograd/blob/master/demo.ipynb",
+  "category": "Code and notebooks",
+  "evidence": [
+   "for k in range(100):",
+   "learning_rate = 1.0 - 0.9*k/100",
+   "p.data -= learning_rate * p.grad"
+  ]
+ },
+ {
+  "id": "C096",
+  "question": "What does listLinkNodeHead do when the list is empty and when it is not?",
+  "ideal_answer": "If the list length is 0, the node becomes both head and tail and its prev and next pointers are NULL. Otherwise the node's prev is NULL, its next is the old head, the old head's prev points to the node and the node becomes the head. In both cases the list length is then incremented.",
+  "source_url": "https://github.com/redis/redis/blob/unstable/src/adlist.c",
+  "category": "Code and notebooks",
+  "evidence": [
+   "list->head = list->tail = node;",
+   "node->next = list->head;",
+   "list->head->prev = node;",
+   "list->len++;"
+  ]
+ },
+ {
+  "id": "C097",
+  "question": "For which Python versions does the template set a GPG key, and why does it set ENV PATH to /usr/local/bin first?",
+  "ideal_answer": "should_pgp is true when the version without \"-rc\" is 3.11, 3.12 or 3.13, so GPG_KEY is set for those versions. ENV PATH /usr/local/bin:$PATH is set to ensure the local python is preferred over the distribution python.",
+  "source_url": "https://github.com/docker-library/python/blob/master/Dockerfile-linux.template",
+  "category": "Code and notebooks",
+  "evidence": [
+   "rcVersion | IN(\"3.11\", \"3.12\", \"3.13\")",
+   "# ensure local python is preferred over distribution python\nENV PATH /usr/local/bin:$PATH"
+  ]
+ },
+ {
+  "id": "C098",
+  "question": "What does the notebook's draw_dot function draw for each node in the graph?",
+  "ideal_answer": "For every value in the graph it creates a rectangular 'record' node showing the label, data and grad (formatted with %.4f). If the value is the result of an operation it also creates an op node and connects it to the value's node, and the edges connect each n1 to the op node of n2.",
+  "source_url": "https://github.com/karpathy/nn-zero-to-hero/blob/master/lectures/micrograd/micrograd_lecture_first_half_roughly.ipynb",
+  "category": "Code and notebooks",
+  "evidence": [
+   "# for any value in the graph, create a rectangular ('record') node for it",
+   "label = \"{ %s | data %.4f | grad %.4f }\" % (n.label, n.data, n.grad), shape='record'",
+   "# if this value is a result of some operation, create an op node for it"
+  ]
+ },
+ {
+  "id": "C099",
+  "question": "How does a negative step change the default start and stop in NumPy slicing?",
+  "ideal_answer": "With a negative step the defaults for start and stop are swapped, which is a convenient way to reverse an array, for example x1[::-1] gives all elements reversed. When unspecified, the defaults are start=0, stop=<size of dimension> and step=1.",
+  "source_url": "https://github.com/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.02-The-Basics-Of-NumPy-Arrays.ipynb",
+  "category": "Code and notebooks",
+  "evidence": [
+   "In this case, the defaults for `start` and `stop` are swapped.",
+   "This becomes a convenient way to reverse an array:",
+   "they default to the values `start=0`, `stop=<size of dimension>`, `step=1`"
+  ]
+ },
+ {
+  "id": "C100",
+  "question": "How do you count the tokens in a string with tiktoken?",
+  "ideal_answer": "Load an encoding with tiktoken.get_encoding() (or tiktoken.encoding_for_model()), call encoding.encode() to convert the string into a list of token integers, and count the tokens by taking the length of that list, as num_tokens_from_string does.",
+  "source_url": "https://github.com/openai/openai-cookbook/blob/main/examples/How_to_count_tokens_with_tiktoken.ipynb",
+  "category": "Code and notebooks",
+  "evidence": [
+   "The `.encode()` method converts a text string into a list of token integers.",
+   "Count tokens by counting the length of the list returned by `.encode()`.",
+   "num_tokens = len(encoding.encode(string))"
+  ]
+ },
+ {
+  "id": "C101",
+  "question": "What does heappushpop do in heapq?",
+  "ideal_answer": "It pushes a new item and then returns the smallest item; the heap size is unchanged.",
+  "source_url": "https://github.com/python/cpython/blob/main/Lib/heapq.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "item = heappushpop(heap, item) # pushes a new item and then returns # the smallest item; the heap size is unchanged"
+  ]
+ },
+ {
+  "id": "C102",
+  "question": "What sort complexity do you get by iterating over all items of a heap, and what is the cost of removing the winner?",
+  "ideal_answer": "Iterating over all items gives an O(n ln n) sort; removing the winner is logarithmic in the total number of items in the tree.",
+  "source_url": "https://github.com/python/cpython/blob/main/Lib/heapq.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "By iterating over all items, you get an O(n ln n) sort.",
+   "This is clearly logarithmic on the total number of items in the tree."
+  ]
+ },
+ {
+  "id": "C103",
+  "question": "What does heappop do in heapq?",
+  "ideal_answer": "It pops the smallest item from the heap.",
+  "source_url": "https://github.com/python/cpython/blob/main/Lib/heapq.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "item = heappop(heap) # pops the smallest item from the heap"
+  ]
+ },
+ {
+  "id": "C104",
+  "question": "What does the LayerNorm class in nanoGPT add?",
+  "ideal_answer": "An optional bias; PyTorch doesn't support simply bias=False.",
+  "source_url": "https://github.com/karpathy/nanoGPT/blob/master/model.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "LayerNorm but with an optional bias. PyTorch doesn't support simply bias=False"
+  ]
+ },
+ {
+  "id": "C105",
+  "question": "What do B, T and C stand for in the attention forward pass?",
+  "ideal_answer": "Batch size, sequence length, and embedding dimensionality (n_embd).",
+  "source_url": "https://github.com/karpathy/nanoGPT/blob/master/model.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "B, T, C = x.size() # batch size, sequence length, embedding dimensionality (n_embd)"
+  ]
+ },
+ {
+  "id": "C106",
+  "question": "Which two implementations does the nanoGPT file list as references?",
+  "ideal_answer": "The official GPT-2 TensorFlow implementation released by OpenAI, and the huggingface/transformers PyTorch implementation.",
+  "source_url": "https://github.com/karpathy/nanoGPT/blob/master/model.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "1) the official GPT-2 TensorFlow implementation released by OpenAI:",
+   "2) huggingface/transformers PyTorch implementation:"
+  ]
+ },
+ {
+  "id": "C107",
+  "question": "What does the nullToEmpty documentation say it returns?",
+  "ideal_answer": "The string itself if it is non-null; the empty string if it is null.",
+  "source_url": "https://github.com/google/guava/blob/master/guava/src/com/google/common/base/Strings.java",
+  "category": "Code and notebooks",
+  "evidence": [
+   "@return {@code string} itself if it is non-null; {@code \"\"} if it is null"
+  ]
+ },
+ {
+  "id": "C108",
+  "question": "What is the Guava Strings class for?",
+  "ideal_answer": "Static utility methods pertaining to String or CharSequence instances.",
+  "source_url": "https://github.com/google/guava/blob/master/guava/src/com/google/common/base/Strings.java",
+  "category": "Code and notebooks",
+  "evidence": [
+   "Static utility methods pertaining to {@code String} or {@code CharSequence} instances."
+  ]
+ },
+ {
+  "id": "C109",
+  "question": "Under which license and copyright is Guava's Strings.java?",
+  "ideal_answer": "Copyright (C) 2010 The Guava Authors, licensed under the Apache License, Version 2.0.",
+  "source_url": "https://github.com/google/guava/blob/master/guava/src/com/google/common/base/Strings.java",
+  "category": "Code and notebooks",
+  "evidence": [
+   "Copyright (C) 2010 The Guava Authors",
+   "Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except"
+  ]
+ },
+ {
+  "id": "C110",
+  "question": "What is the default instance path in Flask?",
+  "ideal_answer": "The folder 'instance' next to the package or module.",
+  "source_url": "https://github.com/pallets/flask/blob/main/src/flask/app.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "By default the folder ``'instance'`` next to the package or module is assumed to be the instance path."
+  ]
+ },
+ {
+  "id": "C111",
+  "question": "What does the versionchanged note say about host_matching and static_host?",
+  "ideal_answer": "The host_matching and static_host parameters were added.",
+  "source_url": "https://github.com/pallets/flask/blob/main/src/flask/app.py",
+  "category": "Code and notebooks",
+  "evidence": [
+   "The ``host_matching`` and ``static_host`` parameters were added."
+  ]
+ },
+ {
+  "id": "C112",
+  "question": "What does Option::is_none_or return true for?",
+  "ideal_answer": "When the option is None or the value inside of it matches a predicate.",
+  "source_url": "https://github.com/rust-lang/rust/blob/master/library/core/src/option.rs",
+  "category": "Code and notebooks",
+  "evidence": [
+   "Returns `true` if the option is a [`None`] or the value inside of it matches a predicate."
+  ]
+ },
+ {
+  "id": "C113",
+  "question": "What does the must_use message on Option's is_some suggest?",
+  "ideal_answer": "That if you intended to assert that this has a value, consider `.unwrap()` instead.",
+  "source_url": "https://github.com/rust-lang/rust/blob/master/library/core/src/option.rs",
+  "category": "Code and notebooks",
+  "evidence": [
+   "#[must_use = \"if you intended to assert that this has a value, consider `.unwrap()` instead\"]"
+  ]
+ },
+ {
+  "id": "C114",
+  "question": "What does exercise 24 ask?",
+  "ideal_answer": "Multiply a 5x3 matrix by a 3x2 matrix (real matrix product).",
+  "source_url": "https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises.ipynb",
+  "category": "Code and notebooks",
+  "evidence": [
+   "24. Multiply a 5x3 matrix by a 3x2 matrix (real matrix product) (★☆☆)"
+  ]
+ },
+ {
+  "id": "C115",
+  "question": "What does exercise 53 ask?",
+  "ideal_answer": "How to convert a float (32 bits) array into an integer (32 bits) array in place.",
+  "source_url": "https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises.ipynb",
+  "category": "Code and notebooks",
+  "evidence": [
+   "53. How to convert a float (32 bits) array into an integer (32 bits) array in place?"
+  ]
+ },
+ {
+  "id": "C116",
+  "question": "What does exercise 14 ask?",
+  "ideal_answer": "Create a random vector of size 30 and find the mean value.",
+  "source_url": "https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises.ipynb",
+  "category": "Code and notebooks",
+  "evidence": [
+   "14. Create a random vector of size 30 and find the mean value (★☆☆)"
+  ]
+ },
+ {
+  "id": "C117",
+  "question": "What is done with the pretrained model in the dogs and cats example?",
+  "ideal_answer": "It is fine-tuned using the latest advances in transfer learning, to create a model specially customized for recognizing dogs and cats.",
+  "source_url": "https://github.com/fastai/fastbook/blob/master/01_intro.ipynb",
+  "category": "Code and notebooks",
+  "evidence": [
+   "The pretrained model will be *fine-tuned* using the latest advances in transfer learning, to create a model that is specially customized for recognizing dogs and cats."
+  ]
+ },
+ {
+  "id": "C118",
+  "question": "What will the machine learning section of the book describe?",
+  "ideal_answer": "What machine learning is: its key concepts, traced back to the original essay that introduced them.",
+  "source_url": "https://github.com/fastai/fastbook/blob/master/01_intro.ipynb",
+  "category": "Code and notebooks",
+  "evidence": [
+   "So in this section, we will describe what machine learning is. We will look at the key concepts, and show how they can be traced back to the original essay that introduced them."
+  ]
+ },
+ {
+  "id": "C119",
+  "question": "How does the notebook create a stratified test set?",
+  "ideal_answer": "With a train/test split with test_size=0.2, stratified on income_cat, with random_state=42.",
+  "source_url": "https://github.com/ageron/handson-ml3/blob/main/02_end_to_end_machine_learning_project.ipynb",
+  "category": "Code and notebooks",
+  "evidence": [
+   "housing, test_size=0.2, stratify=housing[\"income_cat\"], random_state=42)"
+  ]
+ },
+ {
+  "id": "C120",
+  "question": "What does the cell after the previous figure generate in the chapter 2 notebook?",
+  "ideal_answer": "The first figure in the chapter, a beautified version of the previous figure with an image of California in the background, nicer label names and no grid.",
+  "source_url": "https://github.com/ageron/handson-ml3/blob/main/02_end_to_end_machine_learning_project.ipynb",
+  "category": "Code and notebooks",
+  "evidence": [
+   "The next cell generates the first figure in the chapter (this code is not in the book). It's just a beautified version of the previous figure, with an image of California added in the background, nicer label names and no grid."
+  ]
+ },
+ {
+  "id": "C121",
+  "question": "Which is larger in the IMF (2026) column, Germany's or Japan's nominal GDP, and what are the two figures?",
+  "ideal_answer": "Germany's is larger: 5,471,299 million US$ against Japan's 4,341,986 million US$.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)",
+  "category": "Table-heavy",
+  "evidence": [
+   "| Germany | 5,471,299 | 5,050,923 | 4,659,929 |",
+   "| Japan | 4,341,986 | 4,435,163 | 4,026,211 |"
+  ]
+ },
+ {
+  "id": "C122",
+  "question": "What are mercury's atomic number, melting point and state according to the list?",
+  "ideal_answer": "Mercury (Hg) has atomic number 80, a melting point of 234.43 K, and is listed as a liquid.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_chemical_elements",
+  "category": "Table-heavy",
+  "evidence": [
+   "| 80 | Hg | Mercury | [cn] | 12 | 6 | d-block | 200.59 | 13.534 | 234.43 | 629.88 | 0.14 | 2.00 | 0.085 | primordial | liquid |"
+  ]
+ },
+ {
+  "id": "C123",
+  "question": "Which building is ranked third, where is it, how tall is it and when was it completed?",
+  "ideal_answer": "Shanghai Tower in Shanghai, China, completed in 2015: 632 m (2,073 ft) with 128 floors (plus 5 below ground).",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+  "category": "Table-heavy",
+  "evidence": [
+   "| 3 | Shanghai Tower | 632 | 2,073 | 128 (+ 5 below ground) | | Shanghai | China | 2015 |"
+  ]
+ },
+ {
+  "id": "C124",
+  "question": "What is the registry's description and reference for status code 418?",
+  "ideal_answer": "Code 418 is listed as \"(Unused)\" with the reference RFC 9110, Section 15.5.19.",
+  "source_url": "https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml",
+  "category": "Table-heavy",
+  "evidence": [
+   "| 418 | (Unused) | RFC 9110, Section 15.5.19 |"
+  ]
+ },
+ {
+  "id": "C125",
+  "question": "What is the standard error code of each error class and when is it used?",
+  "ideal_answer": "Each error class has a standard error code whose last three characters are 000. It is used only for error conditions that fall within the class but do not have any more-specific code assigned.",
+  "source_url": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+  "category": "Table-heavy",
+  "evidence": [
+   "having the last three characters 000. This code is used only for error conditions that fall within the class but do not have any more-specific code assigned."
+  ]
+ },
+ {
+  "id": "C126",
+  "question": "Does one US dollar buy more Indian rupees or more Swiss francs, and how many of each?",
+  "ideal_answer": "More Indian rupees: 92.392331 rupees against 0.860023 Swiss francs.",
+  "source_url": "https://www.x-rates.com/table/?from=USD&amount=1",
+  "category": "Table-heavy",
+  "evidence": [
+   "| Indian Rupee | 92.392331 | 0.010823 |",
+   "| Swiss Franc | 0.860023 | 1.162759 |"
+  ]
+ },
+ {
+  "id": "C127",
+  "question": "What is the difference between the status codes 301 and 302?",
+  "ideal_answer": "301 Moved Permanently means the requested page has moved to a new URL, while 302 Found means the requested page has moved temporarily to a new URL.",
+  "source_url": "https://www.w3schools.com/tags/ref_httpmessages.asp",
+  "category": "Table-heavy",
+  "evidence": [
+   "| 301 Moved Permanently | The requested page has moved to a new URL |",
+   "| 302 Found | The requested page has moved temporarily to a new URL |"
+  ]
+ },
+ {
+  "id": "C128",
+  "question": "What are the alpha-2, alpha-3 and numeric codes for Bonaire, Sint Eustatius and Saba?",
+  "ideal_answer": "BQ (alpha-2), BES (alpha-3) and 535 (numeric).",
+  "source_url": "https://www.iban.com/country-codes",
+  "category": "Table-heavy",
+  "evidence": [
+   "| Bonaire, Sint Eustatius and Saba | BQ | BES | 535 |"
+  ]
+ },
+ {
+  "id": "C129",
+  "question": "What is the decimal and hexadecimal value of ERROR_DISK_FULL and what does it mean?",
+  "ideal_answer": "ERROR_DISK_FULL is 112 (0x70): there is not enough space on the disk.",
+  "source_url": "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-",
+  "category": "Table-heavy",
+  "evidence": [
+   "ERROR_DISK_FULL 112 (0x70) There is not enough space on the disk."
+  ]
+ },
+ {
+  "id": "C130",
+  "question": "How is Python's standardization described and which other paradigm is listed for it?",
+  "ideal_answer": "Python is described as a de facto standard via Python Enhancement Proposals (PEPs), and its other paradigm is aspect-oriented.",
+  "source_url": "https://en.wikipedia.org/wiki/Comparison_of_programming_languages",
+  "category": "Table-heavy",
+  "evidence": [
+   "| Python | Application, general, web, scripting, artificial intelligence, scientific computing | Yes | Yes | Yes | Yes | Yes | Yes | Aspect-oriented | De facto standard via Python Enhancement Proposals (PEPs) |"
+  ]
+ },
+ {
+  "id": "C131",
+  "question": "How and for which date is France's population figure given?",
+  "ideal_answer": "69,081,996 (0.8%), as of 1 Jan 2026, a yearly national estimate.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
+  "category": "Table-heavy",
+  "evidence": [
+   "| France | 69,081,996 | 0.8% | 1 Jan 2026 | Yearly national estimate[27]"
+  ]
+ },
+ {
+  "id": "C132",
+  "question": "What is Algeria's population and share of the world?",
+  "ideal_answer": "47,400,000, which is 0.6%, as of 1 Jan 2025 (a national annual projection).",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
+  "category": "Table-heavy",
+  "evidence": [
+   "| Algeria | 47,400,000 | 0.6% | 1 Jan 2025 | National annual projection[37]"
+  ]
+ },
+ {
+  "id": "C133",
+  "question": "What is the population of the Republic of the Congo and when was it counted?",
+  "ideal_answer": "6,142,180 (0.07%), as of 17 May 2023, from the 2023 census result.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
+  "category": "Table-heavy",
+  "evidence": [
+   "| Republic of the Congo | 6,142,180 | 0.07% | 17 May 2023 | 2023 census result[124]"
+  ]
+ },
+ {
+  "id": "C134",
+  "question": "What are Mauritius's population figures in the list?",
+  "ideal_answer": "1,240,316 (0.01%) as of 30 Jun 2026, a national estimate.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
+  "category": "Table-heavy",
+  "evidence": [
+   "| Mauritius | 1,240,316 | 0.01% | 30 Jun 2026 | National estimate[172]"
+  ]
+ },
+ {
+  "id": "C135",
+  "question": "What are Germany's metro figures: systems, length, lines, stations and inauguration?",
+  "ideal_answer": "4 systems, 386.8 km (240.3 mi), 24 lines, 413 stations, inaugurated in 1902.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_metro_systems",
+  "category": "Table-heavy",
+  "evidence": [
+   "| Germany | 4 | 386.8 km (240.3 mi) | 24 | 413 | 3.59 (2019) | 1902"
+  ]
+ },
+ {
+  "id": "C136",
+  "question": "What are the United States' metro figures in the country table?",
+  "ideal_answer": "16 systems, 1,395.71 km (867.25 mi), 71 lines, 1,083 stations, inaugurated in 1892.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_metro_systems",
+  "category": "Table-heavy",
+  "evidence": [
+   "| United States | 16 | 1,395.71 km (867.25 mi) | 71 | 1,083 | 1.66 (2022) | 1892"
+  ]
+ },
+ {
+  "id": "C137",
+  "question": "What are Spain's metro figures in the country table?",
+  "ideal_answer": "4 systems, 527.88 km (328.01 mi), 23 lines, 539 stations, inaugurated in 1919.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_metro_systems",
+  "category": "Table-heavy",
+  "evidence": [
+   "| Spain | 4 | 527.88 km (328.01 mi) | 23 | 539 | 1.43 (2019) | 1919"
+  ]
+ },
+ {
+  "id": "C138",
+  "question": "When did construction of the Tel Aviv Metro start and when is it projected to open?",
+  "ideal_answer": "Construction started in 2025 and the projected opening is 2037.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_metro_systems",
+  "category": "Table-heavy",
+  "evidence": [
+   "| Tel Aviv Metro | Tel Aviv | Israel | 2025 | 2037[456]"
+  ]
+ },
+ {
+  "id": "C139",
+  "question": "What does 429 Too Many Requests mean and which RFC defines it?",
+  "ideal_answer": "The user has sent too many requests in a given amount of time, for use with rate-limiting schemes; it is defined in RFC 6585.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes",
+  "category": "Table-heavy",
+  "evidence": [
+   "429 Too Many Requests (RFC 6585)",
+   "The user has sent too many requests in a given amount of time. Intended for use with rate-limiting schemes."
+  ]
+ },
+ {
+  "id": "C140",
+  "question": "What does the Cloudflare status 522 Connection Timed Out mean?",
+  "ideal_answer": "Cloudflare timed out contacting the origin server.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes",
+  "category": "Table-heavy",
+  "evidence": [
+   "522 Connection Timed Out",
+   "Cloudflare timed out contacting the origin server."
+  ]
+ },
+ {
+  "id": "C141",
+  "question": "Which RFC defines HTTP 103 Early Hints?",
+  "ideal_answer": "RFC 8297.",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes",
+  "category": "Table-heavy",
+  "evidence": [
+   "103 Early Hints (RFC 8297)"
+  ]
+ },
+ {
+  "id": "C142",
+  "question": "Who maintains MariaDB, when did it first appear and under which license?",
+  "ideal_answer": "MariaDB Community; 2010-02-01; GPL v2 and LGPL (for client-libraries).",
+  "source_url": "https://en.wikipedia.org/wiki/Comparison_of_relational_database_management_systems",
+  "category": "Table-heavy",
+  "evidence": [
+   "| MariaDB | MariaDB Community | 2010-02-01 | 13.1.2[20] | 2026-11-21; 20 days ago | GPL v2, LGPL (for client-libraries)[21]"
+  ]
+ },
+ {
+  "id": "C143",
+  "question": "What are MariaDB's ACID, referential integrity and transaction values in the feature table?",
+  "ideal_answer": "ACID: Yes (with a footnote); referential integrity: Yes; transactions: Yes except for DDL.",
+  "source_url": "https://en.wikipedia.org/wiki/Comparison_of_relational_database_management_systems",
+  "category": "Table-heavy",
+  "evidence": [
+   "| MariaDB | Yes2 | Yes | Yes2 except for DDL[61][62] | Yes (Row-level locking) | Yes | Yes | SQL | Yes"
+  ]
+ },
+ {
+  "id": "C144",
+  "question": "Who makes Microsoft SQL Server and when did it first appear?",
+  "ideal_answer": "Microsoft, 1989; proprietary.",
+  "source_url": "https://en.wikipedia.org/wiki/Comparison_of_relational_database_management_systems",
+  "category": "Table-heavy",
+  "evidence": [
+   "| Microsoft SQL Server | Microsoft | 1989 | 2025[24] | 2025-11-18; 12 months ago | Proprietary"
+  ]
+ },
+ {
+  "id": "C145",
+  "question": "What type of locking does Mimer SQL use in the feature table?",
+  "ideal_answer": "Optimistic locking.",
+  "source_url": "https://en.wikipedia.org/wiki/Comparison_of_relational_database_management_systems",
+  "category": "Table-heavy",
+  "evidence": [
+   "| Mimer SQL | Yes | Yes | Yes | Yes (Optimistic locking) | Yes | Yes | API & GUI & SQL | Yes"
+  ]
+ },
+ {
+  "id": "C146",
+  "question": "What aliases and language does the ascii codec have?",
+  "ideal_answer": "Aliases 646 and us-ascii; English.",
+  "source_url": "https://docs.python.org/3/library/codecs.html",
+  "category": "Table-heavy",
+  "evidence": [
+   "| ascii | 646, us-ascii | English"
+  ]
+ },
+ {
+  "id": "C147",
+  "question": "Can stream codecs maintain state?",
+  "ideal_answer": "Yes, stream codecs can maintain state.",
+  "source_url": "https://docs.python.org/3/library/codecs.html",
+  "category": "Table-heavy",
+  "evidence": [
+   "Stream codecs can maintain state."
+  ]
+ },
+ {
+  "id": "C148",
+  "question": "Where must the tRNS chunk appear in a PNG datastream?",
+  "ideal_answer": "After PLTE and before IDAT.",
+  "source_url": "https://www.w3.org/TR/PNG/",
+  "category": "Table-heavy",
+  "evidence": [
+   "| tRNS | No | After PLTE; before IDAT"
+  ]
+ },
+ {
+  "id": "C149",
+  "question": "What rule applies to the reserved bit, the third byte of a PNG chunk name?",
+  "ideal_answer": "It is 0 (uppercase) in this version of PNG; if it is 1, the datastream does not conform to this version of PNG.",
+  "source_url": "https://www.w3.org/TR/PNG/",
+  "category": "Table-heavy",
+  "evidence": [
+   "Reserved bit: third byte | 0 (uppercase) in this version of PNG. If the reserved bit is 1, the datastream does not conform to this version of PNG."
+  ]
+ },
+ {
+  "id": "C150",
+  "question": "What does each pixel consist of in a greyscale image with alpha?",
+  "ideal_answer": "Two samples: a grey sample and an alpha sample.",
+  "source_url": "https://www.w3.org/TR/PNG/",
+  "category": "Table-heavy",
+  "evidence": [
+   "Each pixel consists of two samples: a grey sample and an alpha sample."
+  ]
+ },
+ {
+  "id": "C151",
+  "question": "What output dimension do the Transformer's sub-layers and embedding layers produce, and how many identical layers does the decoder have?",
+  "ideal_answer": "Outputs of dimension dmodel = 512; the decoder is a stack of N = 6 identical layers.",
+  "source_url": "https://arxiv.org/pdf/1706.03762",
+  "category": "PDFs",
+  "evidence": [
+   "produce outputs of dimension dmodel = 512.",
+   "The decoder is also composed of a stack of N = 6 identical layers."
+  ]
+ },
+ {
+  "id": "C152",
+  "question": "With what batch size and for how many steps was BERT pre-trained?",
+  "ideal_answer": "A batch size of 256 sequences (128,000 tokens per batch) for 1,000,000 steps, about 40 epochs over the 3.3 billion word corpus.",
+  "source_url": "https://arxiv.org/pdf/1810.04805",
+  "category": "PDFs",
+  "evidence": [
+   "We train with batch size of 256 sequences (256 sequences * 512 tokens = 128,000 tokens/batch) for 1,000,000 steps, which is approximately 40 epochs over the 3.3 billion word corpus."
+  ]
+ },
+ {
+  "id": "C153",
+  "question": "What is the problem with solving double spending by using a central mint?",
+  "ideal_answer": "The fate of the entire money system depends on the company running the mint, with every transaction having to go through them, just like a bank.",
+  "source_url": "https://bitcoin.org/bitcoin.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "the fate of the entire money system depends on the company running the mint, with every transaction having to go through them, just like a bank."
+  ]
+ },
+ {
+  "id": "C154",
+  "question": "Into how many pieces, and of what typical size, does the MapReduce library split the input files?",
+  "ideal_answer": "Into M pieces of typically 16 megabytes to 64 megabytes per piece, which the user can control with an optional parameter.",
+  "source_url": "https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "into M pieces of typically 16 megabytes to 64 megabytes (MB) per piece"
+  ]
+ },
+ {
+  "id": "C155",
+  "question": "What is a locality group in Bigtable, and what is generated for each one?",
+  "ideal_answer": "Clients can group multiple column families together into a locality group, and a separate SSTable is generated for each locality group in each tablet.",
+  "source_url": "https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "Clients can group multiple column families together into a locality group. A separate SSTable is generated for each locality group in each tablet."
+  ]
+ },
+ {
+  "id": "C156",
+  "question": "How many server failures can a typical Raft cluster tolerate, and when is it fully functional?",
+  "ideal_answer": "A typical cluster of five servers can tolerate the failure of any two servers; it is fully functional as long as any majority of the servers are operational and can communicate.",
+  "source_url": "https://raft.github.io/raft.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "They are fully functional (available) as long as any majority of the servers are operational and can com- municate with each other and with clients. Thus, a typical cluster of ﬁve servers can tolerate the failure of any two servers."
+  ]
+ },
+ {
+  "id": "C157",
+  "question": "What can happen to messages in the asynchronous, non-Byzantine model that Paxos assumes?",
+  "ideal_answer": "Messages can take arbitrarily long to be delivered, can be duplicated, and can be lost, but they are not corrupted.",
+  "source_url": "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "Messages can take arbitrarily long to be delivered, can be duplicated, and can be lost, but they are not corrupted."
+  ]
+ },
+ {
+  "id": "C158",
+  "question": "How does Dynamo synchronize divergent replicas in the background after permanent failures?",
+  "ideal_answer": "With anti-entropy using Merkle trees.",
+  "source_url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "Recovering from permanent failures Anti-entropy using Merkle trees Synchronizes divergent replicas in the background."
+  ]
+ },
+ {
+  "id": "C159",
+  "question": "According to Step 2 of Form W-4, what does the correct amount of withholding depend on?",
+  "ideal_answer": "On income earned from all of the jobs.",
+  "source_url": "https://www.irs.gov/pub/irs-pdf/fw4.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "The correct amount of withholding depends on income earned from all of these jobs."
+  ]
+ },
+ {
+  "id": "C160",
+  "question": "What share of Berkshire's 2022 operating earnings did BNSF and Berkshire Hathaway Energy account for together?",
+  "ideal_answer": "More than 30%.",
+  "source_url": "https://www.berkshirehathaway.com/letters/2023ltr.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "had accounted for more than 30% of operating earnings in 2022"
+  ]
+ },
+ {
+  "id": "C161",
+  "question": "How large is the feedforward layer in GPT-3 compared with the bottleneck layer?",
+  "ideal_answer": "Four times the size of the bottleneck layer (dff = 4 * dmodel).",
+  "source_url": "https://arxiv.org/pdf/2005.14165",
+  "category": "PDFs",
+  "evidence": [
+   "we always have the feedforward layer four times the size of the bottleneck layer"
+  ]
+ },
+ {
+  "id": "C162",
+  "question": "On how many NLP datasets does the paper evaluate GPT-3?",
+  "ideal_answer": "Over two dozen NLP datasets, as well as several novel tasks designed to test rapid adaptation.",
+  "source_url": "https://arxiv.org/pdf/2005.14165",
+  "category": "PDFs",
+  "evidence": [
+   "we evaluate GPT-3 on over two dozen NLP datasets, as well as several novel tasks designed to test rapid adaptation to tasks unlikely to be directly contained in the training set."
+  ]
+ },
+ {
+  "id": "C163",
+  "question": "What do the authors call using the text input of a pretrained language model as a form of task specification?",
+  "ideal_answer": "In-context learning.",
+  "source_url": "https://arxiv.org/pdf/2005.14165",
+  "category": "PDFs",
+  "evidence": [
+   "attempts to do this via what we call “in-context learning”, using the text input of a pretrained language model as a form"
+  ]
+ },
+ {
+  "id": "C164",
+  "question": "What does the model do at inference time according to the paper's meta-learning description?",
+  "ideal_answer": "It uses its skills and pattern recognition abilities at inference time to rapidly adapt to or recognize the task.",
+  "source_url": "https://arxiv.org/pdf/2005.14165",
+  "category": "PDFs",
+  "evidence": [
+   "It then uses these abilities at inference time to rapidly adapt to or recognize"
+  ]
+ },
+ {
+  "id": "C165",
+  "question": "How much does LoRA reduce VRAM consumption when training GPT-3 175B?",
+  "ideal_answer": "From 1.2TB to 350GB.",
+  "source_url": "https://arxiv.org/pdf/2106.09685",
+  "category": "PDFs",
+  "evidence": [
+   "On GPT-3 175B, we reduce the VRAM consumption during training from 1.2TB to 350GB."
+  ]
+ },
+ {
+  "id": "C166",
+  "question": "What happens to training LoRA as the number of trainable parameters increases?",
+  "ideal_answer": "Training LoRA roughly converges.",
+  "source_url": "https://arxiv.org/pdf/2106.09685",
+  "category": "PDFs",
+  "evidence": [
+   "as we increase the number of trainable parameters 3, training LoRA roughly converges"
+  ]
+ },
+ {
+  "id": "C167",
+  "question": "How many trainable parameters does DeBERTa XXL with LoRA have in the table?",
+  "ideal_answer": "4.7M.",
+  "source_url": "https://arxiv.org/pdf/2106.09685",
+  "category": "PDFs",
+  "evidence": [
+   "DeBXXL (LoRA) 4.7M 91.9±.2 96.9±.2"
+  ]
+ },
+ {
+  "id": "C168",
+  "question": "How does LoRA relate to prior methods?",
+  "ideal_answer": "It is orthogonal to many prior methods and can be combined with many of them.",
+  "source_url": "https://arxiv.org/pdf/2106.09685",
+  "category": "PDFs",
+  "evidence": [
+   "LoRA is orthogonal to many prior methods and can be combined with many of them, such"
+  ]
+ },
+ {
+  "id": "C169",
+  "question": "Which data types does QLoRA use for the weights W and for the constants c2?",
+  "ideal_answer": "NF4 for W and FP8 for c2.",
+  "source_url": "https://arxiv.org/pdf/2305.14314",
+  "category": "PDFs",
+  "evidence": [
+   "We use NF4 for W and FP8 for c2."
+  ]
+ },
+ {
+  "id": "C170",
+  "question": "How does QLoRA change the learning rate and batch size for the 33B and 65B models?",
+  "ideal_answer": "It halves the learning rate for 33B and 65B while doubling the batch size.",
+  "source_url": "https://arxiv.org/pdf/2305.14314",
+  "category": "PDFs",
+  "evidence": [
+   "We halve the learning rate for 33B and 65B while doubling the batch size."
+  ]
+ },
+ {
+  "id": "C171",
+  "question": "Which model does the QLoRA paper find to be the best-performing open-source chatbot, and what was it finetuned on?",
+  "ideal_answer": "Guanaco 65B, finetuned on a variant of OASST1.",
+  "source_url": "https://arxiv.org/pdf/2305.14314",
+  "category": "PDFs",
+  "evidence": [
+   "the top QLORA tuned model, Guanaco 65B, which we finetune on a variant of OASST1, is the best-performing open-source chatbot model"
+  ]
+ },
+ {
+  "id": "C172",
+  "question": "What do the authors demonstrate for the first time?",
+  "ideal_answer": "That it is possible to finetune a quantized 4-bit model.",
+  "source_url": "https://arxiv.org/pdf/2305.14314",
+  "category": "PDFs",
+  "evidence": [
+   "We demonstrate for the first time that it is possible to finetune a quantized 4-bit model without any"
+  ]
+ },
+ {
+  "id": "C173",
+  "question": "What is the S-box in the AES standard?",
+  "ideal_answer": "A non-linear substitution table used in SUBBYTES() and KEYEXPANSION() to perform a one-to-one substitution of a byte value.",
+  "source_url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "A non-linear substitution table used in SUBBYTES() and KEYEX- PANSION() to perform a one-to-one substitution of a byte value."
+  ]
+ },
+ {
+  "id": "C174",
+  "question": "What does EQINVCIPHER() do?",
+  "ideal_answer": "It is the inverse of CIPHER() in which dw replaces w as the key schedule parameter.",
+  "source_url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "EQINVCIPHER() The inverse of CIPHER() in which dw replaces w as the key schedule parameter."
+  ]
+ },
+ {
+  "id": "C175",
+  "question": "Which agency maintains the AES standard?",
+  "ideal_answer": "The Department of Commerce, National Institute of Standards and Technology, Information Technology Laboratory (ITL).",
+  "source_url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "Department of Commerce, National Institute of Standards and Tech- nology, Information Technology Laboratory (ITL)."
+  ]
+ },
+ {
+  "id": "C176",
+  "question": "Is a lower perplexity better, and what is it equivalent to?",
+  "ideal_answer": "Yes: the lower the perplexity of a model on the data, the better the model; minimizing perplexity is equivalent to maximizing the test set probability according to the language model.",
+  "source_url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "Thus the lower the perplexity of a model on the data, the better the model. Minimizing perplexity is equivalent to maximizing the test set probability according to the language model."
+  ]
+ },
+ {
+  "id": "C177",
+  "question": "What happens to the counts in Laplace smoothing?",
+  "ideal_answer": "All the counts that used to be zero will now have a count of 1, the counts of 1 will be 2, and so on.",
+  "source_url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "All the counts that used to be zero will now have a count of 1, the counts of 1 will be 2, and so on."
+  ]
+ },
+ {
+  "id": "C178",
+  "question": "What do the details of computing the perplexity of a test set depend on?",
+  "ideal_answer": "On which language model we use.",
+  "source_url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "The details of computing the perplexity of a test set W depends on which lan- guage model we use."
+  ]
+ },
+ {
+  "id": "C179",
+  "question": "How do developers register tool and email values for the E-utilities?",
+  "ideal_answer": "By sending an e-mail to eutilities@ncbi.nlm.nih.gov with the desired values and the name of either a developer or the organization creating the software.",
+  "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK25501/pdf/Bookshelf_NBK25501.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "To register tool and email values, simply send an e-mail to eutilities@ncbi.nlm.nih.gov including the desired values along with the name of either a developer or the organization creating the software."
+  ]
+ },
+ {
+  "id": "C180",
+  "question": "What does EInfo return when no database parameter is supplied?",
+  "ideal_answer": "A list of all valid Entrez databases.",
+  "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK25501/pdf/Bookshelf_NBK25501.pdf",
+  "category": "PDFs",
+  "evidence": [
+   "If no database parameter is supplied, einfo will return a list of all valid Entrez databases."
+  ]
+ }
+]

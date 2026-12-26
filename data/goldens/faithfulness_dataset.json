@@ -1,0 +1,2039 @@
+[
+ {
+  "id": "f001",
+  "query": "Why should the agent that checks the work be separate from the agent that wrote it in a loop?",
+  "ideal_context": [
+   "The most useful structural thing in a loop, by far, is splitting the one who writes from the one who checks. The model that wrote the code is way too nice grading its own homework. A second agent with different instructions and sometimes a different model catches the stuff the first one talked itself into.",
+   "The reason it matters specifically inside a loop is the loop runs while you are not watching, so a verifier you actually trust is the only reason you can walk away."
+  ],
+  "source_urls": [
+   "https://addyosmani.com/blog/loop-engineering/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f002",
+  "query": "Why does re-running the agent not prove that a fix works?",
+  "ideal_context": [
+   "The moment you re-run to check your fix, you are regenerating. The model samples a fresh path. The retrieval returns slightly different chunks. The batch shape on the endpoint is different from the batch shape at 9:04. Your \"it works now\" is one draw from a distribution, and so was the failure. You have proven nothing, and you know it, because the failure never reproduced on demand in the first place."
+  ],
+  "source_urls": [
+   "https://dev.to/tisha/you-recorded-the-incident-now-prove-your-fix-actually-works-2cni"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f003",
+  "query": "Why does comprehension debt breed false confidence, unlike technical debt?",
+  "ideal_context": [
+   "Comprehension debt is the growing gap between how much code exists in your system and how much of it any human being genuinely understands.",
+   "Unlike technical debt, which announces itself through mounting friction — slow builds, tangled dependencies, the creeping dread every time you touch that one module — comprehension debt breeds false confidence. The codebase looks clean. The tests are green. The reckoning arrives quietly, usually at the worst possible moment."
+  ],
+  "source_urls": [
+   "https://medium.com/@addyosmani/comprehension-debt-the-hidden-cost-of-ai-generated-code-285a25dac57e"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f004",
+  "query": "What four types of load balancer does Elastic Load Balancing offer?",
+  "ideal_context": [
+   "Elastic Load Balancing (ELB) is a fully managed load balancing service that automatically distributes incoming application traffic to multiple targets and virtual appliances across AWS and on-premises resources.",
+   "You can use ELB to set up four different types of software load balancers.\n- An Application Load Balancer routes traffic for HTTP-based requests.\n- A Network Load Balancer routes traffic based on IP addresses. It is ideal for balancing TCP and User Datagram Protocol (UDP)-based requests.\n- A Gateway Load Balancer routes traffic to third-party virtual appliances. It is ideal for incorporating a third-party appliance, such as a network firewall, into your network traffic in a scalable and easy-to-manage way.\n- A Classic Load Balancer routes traffic to applications in the Amazon EC2-Classic network—a single, flat network that you share with other customers."
+  ],
+  "source_urls": [
+   "https://aws.amazon.com/what-is/load-balancing/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f005",
+  "query": "Why can applying metadata filters after the vector search leak information in a pooled multi-tenant index?",
+  "ideal_context": [
+   "The headline failure for Pool: filter bypass via vector similarity alone. Early implementations applied metadata filters AFTER the ANN search, meaning top-k was computed across all tenants, a side-channel even if content itself was not returned. Mitigation: use engines that integrate filtering into graph traversal (Pinecone metadata filters, Weaviate where clauses, Qdrant payload filters with HNSW)."
+  ],
+  "source_urls": [
+   "https://bhavishyapandit9.substack.com/p/scaling-secure-rag-with-trust-boundaries?utm_source=chatgpt.com"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f006",
+  "query": "Why did Cloudflare choose Rust for Pingora and build its own HTTP library instead of using hyper?",
+  "ideal_context": [
+   "We chose Rust as the language of the project because it can do what C can do in a memory safe way without compromising performance.",
+   "Although there are some great off-the-shelf 3rd party HTTP libraries, such as hyper, we chose to build our own because we want to maximize the flexibility in how we handle HTTP traffic and to make sure we can innovate at our own pace."
+  ],
+  "source_urls": [
+   "https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f007",
+  "query": "What protections against prompt injection does the author suggest, and does he think any is fully reliable?",
+  "ideal_context": [
+   "I’m currently still of the opinion that there is no 100% reliable protection against these attacks.",
+   "There are plenty of 95% effective solutions, usually based around filtering the input and output from the models.",
+   "Here’s one thing that might help a bit though: make the generated prompts visible to us.",
+   "One level of protection that’s pretty simple to implement is to keep the user in the loop when an assistant is about to take an action that might be dangerous."
+  ],
+  "source_urls": [
+   "https://simonwillison.net/2023/Apr/14/worst-that-can-happen/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f008",
+  "query": "How many people were killed on 13 July 1931, according to the page?",
+  "ideal_context": [
+   "was an official state holiday observed in Indian-administered Jammu and Kashmir in remembrance of 21 Muslims killed on 13 July 1931 by Dogra forces of the princely state of Jammu and Kashmir.",
+   "In total 23 were killed in attempts to finish the Azan.",
+   "According to the evidence officially placed before the Dalal Inquiry Commission (Srinagar Riot Enquiry Committee),[14] 180 rounds were fired. Seventeen Muslims were killed on the spot and forty received serious injuries, five of whom died later. According to The Hindu, the Daily Tribune dated 28 July 1931 reported the deaths of 21 Muslims in the firing."
+  ],
+  "source_urls": [
+   "https://en.m.wikipedia.org/wiki/Kashmir_Martyrs%27_Day"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f009",
+  "query": "Why is interrupting a programmer so costly, and what example does the author give?",
+  "ideal_context": [
+   "If a coworker asks you a question, causing a 1 minute interruption, but this knocks you out of the zone badly enough that it takes you half an hour to get productive again, your overall productivity is in serious trouble.",
+   "Mutt can’t remember the name of the Unicode version of the strcpy function. He could look it up, which takes 30 seconds, or he could ask Jeff, which takes 15 seconds. Since he’s sitting right next to Jeff, he asks Jeff. Jeff gets distracted and loses 15 minutes of productivity (to save Mutt 15 seconds)."
+  ],
+  "source_urls": [
+   "https://www.joelonsoftware.com/2000/08/09/the-joel-test-12-steps-to-better-code/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f010",
+  "query": "What do precision and recall mean when choosing a decision threshold, and how does the post balance them?",
+  "ideal_context": [
+   "Lowering the threshold catches more failures but can also raise more false alarms. Choosing a threshold means balancing:",
+   "Precision: The share of flagged traces that contain a known failure.",
+   "Recall: The share of known failures that the model catches.",
+   "For this comparison, we’ll give precision and recall equal weight using the F1 score, their harmonic mean. F1 ranges from 0 to 1, and higher is better."
+  ],
+  "source_urls": [
+   "https://hamel.dev/blog/posts/decision-model-evals/?ck_subscriber_id=4335490681#evaluation-prompt"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f011",
+  "query": "Why are the query, key and value vectors smaller than the embedding in the Transformer?",
+  "ideal_context": [
+   "Notice that these new vectors are smaller in dimension than the embedding vector. Their dimensionality is 64, while the embedding and encoder input/output vectors have dimensionality of 512. They don’t HAVE to be smaller, this is an architecture choice to make the computation of multiheaded attention (mostly) constant."
+  ],
+  "source_urls": [
+   "https://jalammar.github.io/illustrated-transformer/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f012",
+  "query": "Why can the feed-forward layer run in parallel across word positions while the self-attention layer cannot?",
+  "ideal_context": [
+   "There are dependencies between these paths in the self-attention layer. The feed-forward layer does not have those dependencies, however, and thus the various paths can be executed in parallel while flowing through the feed-forward layer."
+  ],
+  "source_urls": [
+   "https://jalammar.github.io/illustrated-transformer/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f013",
+  "query": "In standard attention, is the GPU slow at math, or is something else the bottleneck?",
+  "ideal_context": [
+   "So, the same huge matrix is being moved back and forth many times. This back-and-forth is the real bottleneck. The GPU is not slow at math. The computing cores are fast enough - they spend most of their time waiting for data to arrive from slow memory."
+  ],
+  "source_urls": [
+   "https://outcomeschool.com/blog/decoding-flash-attention"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f014",
+  "query": "How many times is the giant N×N matrix touched in GPU memory during standard attention, and what happens in the first two steps?",
+  "ideal_context": [
+   "Here is what happens during standard attention. Notice that the giant N×N matrix is touched four full times by the GPU memory:",
+   "Step 1: The GPU computes the full N×N matrix and writes it to GPU memory.",
+   "Step 2: The matrix is read back from GPU memory to apply softmax."
+  ],
+  "source_urls": [
+   "https://outcomeschool.com/blog/decoding-flash-attention"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f015",
+  "query": "What two sources of information did the EHR roadmap study rely on?",
+  "ideal_context": [
+   "Two sources of information were used—the reports available in this area and experience in the implementation of ICT solutions in the country.",
+   "The second source of information used was experience in the implementation of various IT projects in the healthcare sector over a period of more than a decade."
+  ],
+  "source_urls": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5116537/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f016",
+  "query": "Which corporate hospitals in India have integrated ICT systems, and how freely are their records exchanged?",
+  "ideal_context": [
+   "Some of the corporate hospitals in India, such as Max Health, Apollo, Sankara Nethralaya, Fortis, etc., have implemented integrated ICT systems in place, covering all aspects, i.e., registration and billing as well as laboratory and clinical data.",
+   "However, even in private hospitals, EMRs are rarely exchanged between hospitals."
+  ],
+  "source_urls": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5116537/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f017",
+  "query": "Why do the authors say the usual Needle in a Haystack test may not represent how long context is used?",
+  "ideal_context": [
+   "However, NIAH is fundamentally a simple retrieval task, in which a known sentence (the “needle”) is placed in a long document of unrelated text (the “haystack”), and the model is prompted to retrieve it. While scalable, this benchmark typically assesses direct lexical matching, which may not be representative of flexible, semantically oriented tasks."
+  ],
+  "source_urls": [
+   "https://www.trychroma.com/research/context-rot"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f018",
+  "query": "How do the authors measure the similarity between a needle and its question?",
+  "ideal_context": [
+   "We compute the cosine similarity between needle-question pairs using embeddings. For robustness, we average across five embedding models: text-embedding-3-small, text-embedding-3-large, jina-embeddings-v3, voyage-3-large, and all-MiniLM-L6-v2. We measure how model performance is impacted by needle-question similarity as input length increases."
+  ],
+  "source_urls": [
+   "https://www.trychroma.com/research/context-rot"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f019",
+  "query": "How does the vLLM V1 scheduler differ from V0 when handling prefill and decode requests?",
+  "ideal_context": [
+   "The V1 scheduler can mix both types of requests in the same step, thanks to smarter design choices. In contrast, the V0 engine could only process either prefill or decode at once."
+  ],
+  "source_urls": [
+   "https://www.aleksagordic.com/blog/vllm"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f020",
+  "query": "Can the basic LLM engine in vLLM already serve customers over the web?",
+  "ideal_context": [
+   "The LLM engine is the fundamental building block of vLLM. On its own, it already enables high-throughput inference - but only in an offline setting. You can't serve it to customers over the web yet."
+  ],
+  "source_urls": [
+   "https://www.aleksagordic.com/blog/vllm"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f021",
+  "query": "Why does the article say \"start with a monolith\" advice is not ideal?",
+  "ideal_context": [
+   "One reasonable argument we've heard is that you shouldn't start with a microservices architecture. Instead begin with a monolith, keep it modular, and split it into microservices once the monolith becomes a problem. (Although this advice isn't ideal, since a good in-process interface is usually not a good service interface.)"
+  ],
+  "source_urls": [
+   "https://martinfowler.com/articles/microservices.html"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f022",
+  "query": "Why has infrastructure automation made microservices easier to run, according to the article?",
+  "ideal_context": [
+   "Infrastructure automation techniques have evolved enormously over the last few years - the evolution of the cloud and AWS in particular has reduced the operational complexity of building, deploying and operating microservices."
+  ],
+  "source_urls": [
+   "https://martinfowler.com/articles/microservices.html"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f023",
+  "query": "How does the self-reflection setup give the agent its reflections, and how many are kept?",
+  "ideal_context": [
+   "Self-reflection is created by showing two-shot examples to LLM and each example is a pair of (failed trajectory, ideal reflection for guiding future changes in the plan). Then reflections are added into the agent’s working memory, up to three, to be used as context for querying LLM."
+  ],
+  "source_urls": [
+   "https://lilianweng.github.io/posts/2023-06-23-agent/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f024",
+  "query": "Why does an agent learn to call external APIs?",
+  "ideal_context": [
+   "The agent learns to call external APIs for extra information that is missing from the model weights (often hard to change after pre-training), including current information, code execution capability, access to proprietary information sources and more.",
+   "Equipping LLMs with external tools can significantly extend the model capabilities."
+  ],
+  "source_urls": [
+   "https://lilianweng.github.io/posts/2023-06-23-agent/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f025",
+  "query": "What is the difference between pre-LN and post-LN in transformers?",
+  "ideal_context": [
+   "A study of the Transformer found that applying layer normalization before the attention and feed-forward sublayers can improve training stability and reduce dependence on learning-rate warmup in some settings.[37] This arrangement is called pre-LN; the original Transformer used post-LN."
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f026",
+  "query": "When did decoder-only GPT models become state of the art, and what did ChatGPT trigger?",
+  "ideal_context": [
+   "Starting in 2018, the OpenAI GPT series of decoder-only transformers became state of the art in natural language generation. At the end of 2022, ChatGPT, a chatbot based on a fine-tuned variant of GPT-3.5, became unexpectedly[32][33] popular, triggering a boom around large language models.[34]"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f027",
+  "query": "Why does the author not write up throughput measurements?",
+  "ideal_context": [
+   "Throughput also matters, but this is widely understood and measured. If you go to pretty much any mainstream review or benchmarking site, you can find a wide variety of throughput measurements, so there’s less value in writing up additional throughput measurements."
+  ],
+  "source_urls": [
+   "https://danluu.com/input-lag/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f028",
+  "query": "What reference latency does the author insert into the table?",
+  "ideal_context": [
+   "For reference, the latency of a packet going around the world through fiber from NYC back to NYC via Tokyo and London is inserted in the table."
+  ],
+  "source_urls": [
+   "https://danluu.com/input-lag/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f029",
+  "query": "Why does Graham say per-project procrastination is so dangerous?",
+  "ideal_context": [
+   "One reason per-project procrastination is so dangerous is that it usually camouflages itself as work."
+  ],
+  "source_urls": [
+   "https://paulgraham.com/greatwork.html"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f030",
+  "query": "What does Graham say shows in the work when you adopt a fake persona?",
+  "ideal_context": [
+   "You adopt an impressive but fake persona, and while you're pleased with the impressiveness, the fakeness is what shows in the work."
+  ],
+  "source_urls": [
+   "https://paulgraham.com/greatwork.html"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "f031",
+  "query": "When should I use API key authentication and when OAuth 2.0 with the Apollo API?",
+  "ideal_context": [
+   "How you authenticate depends on whether you're accessing your own Apollo workspace or building an integration for other Apollo users.\n- For your own workspace: Use API key authentication.\n- For other Apollo users: Use OAuth authentication.",
+   "Apollo users accessing their own data authenticate with an API key passed in the x-api-key header.",
+   "Apollo partners accessing data on behalf of other Apollo users authenticate with an OAuth 2.0 access token passed in the Authorization: Bearer header."
+  ],
+  "source_urls": [
+   "https://docs.apollo.io/reference/authentication"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f032",
+  "query": "What is nx-cugraph and how do you enable it?",
+  "ideal_context": [
+   "nx-cugraph is a NetworkX backend that provides GPU acceleration to many popular NetworkX algorithms.",
+   "Zero Code Change Acceleration Just set the environment variable NX_CUGRAPH_AUTOCONFIG=True to enable nx-cugraph in NetworkX.",
+   "Run the same code on CPU or GPU Nothing changes, not even your import statements, when going from CPU to GPU."
+  ],
+  "source_urls": [
+   "https://docs.nvidia.com/cugraph/latest/nx_cugraph/"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f033",
+  "query": "What do chapters 1 and 2 of the Agents course syllabus cover, and what are the three bonus units?",
+  "ideal_context": [
+   "| 1 | Agent Fundamentals | Explain Tools, Thoughts, Actions, Observations, and their formats. Explain LLMs, messages, special tokens and chat templates. Show a simple use case using python functions as tools.",
+   "| 2 | Frameworks | Understand how the fundamentals are implemented in popular libraries : smolagents, LangGraph, LLamaIndex",
+   "In addition to the main syllabus, you have 3 bonus units:\n- Bonus Unit 1 : Fine-tuning an LLM for Function-calling\n- Bonus Unit 2 : Agent Observability and Evaluation\n- Bonus Unit 3 : Agents in Games with Pokemon"
+  ],
+  "source_urls": [
+   "https://huggingface.co/learn/agents-course/en/unit0/introduction"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f034",
+  "query": "What is a Hash index in PostgreSQL and how do you create one?",
+  "ideal_context": [
+   "By default, the CREATE INDEX command creates B-tree indexes, which fit the most common situations. The other index types are selected by writing the keyword USING followed by the index type name. For example, to create a Hash index:\nCREATE INDEX name ON table USING HASH (column);",
+   "Hash indexes store a 32-bit hash code derived from the value of the indexed column. Hence, such indexes can only handle simple equality comparisons. The query planner will consider using a hash index whenever an indexed column is involved in a comparison using the equal operator:"
+  ],
+  "source_urls": [
+   "https://www.postgresql.org/docs/current/indexes-types.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f035",
+  "query": "What does FastAPI do when a path parameter declared as an int receives the value foo?",
+  "ideal_context": [
+   "But if you go to the browser at http://127.0.0.1:8000/items/foo, you will see a nice HTTP error of:",
+   "\"msg\": \"Input should be a valid integer, unable to parse string as an integer\"",
+   "because the path parameter item_id had a value of \"foo\", which is not an int.",
+   "The same error would appear if you provided a float instead of an int, as in: http://127.0.0.1:8000/items/4.2",
+   "All the data validation is performed under the hood by Pydantic, so you get all the benefits from it."
+  ],
+  "source_urls": [
+   "https://fastapi.tiangolo.com/tutorial/path-params/"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f036",
+  "query": "Which bookmark changes fire the onChanged event, and what does onRemoved send when a folder is removed recursively?",
+  "ideal_context": [
+   "Fired when a bookmark or folder changes. Note: Currently, only title and url changes trigger this.",
+   "Fired when a bookmark or folder is removed. When a folder is removed recursively, a single notification is fired for the folder, and none for its contents."
+  ],
+  "source_urls": [
+   "https://developer.chrome.com/docs/extensions/reference/api/bookmarks"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f037",
+  "query": "Why are Docker images immutable and made of layers, and where does a running container write data?",
+  "ideal_context": [
+   "Images are immutable. Once built, an image never changes. Ten containers started from the same image start from exactly the same files, today or next month. To change an image, you build a new one.",
+   "Images are made of layers. Each layer is a set of file changes: add these files, change those.",
+   "When a container starts, it uses the image’s layers as they are and adds one thin writable layer of its own on top. Anything the running app writes, such as a new to-do in its database, goes into that writable layer, never into the image."
+  ],
+  "source_urls": [
+   "https://docs.docker.com/get-started/docker-overview/"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f038",
+  "query": "What does lifting state up mean in React, and how do two buttons end up sharing a count?",
+  "ideal_context": [
+   "To make both MyButton components display the same count and update together, you need to move the state from the individual buttons “upwards” to the closest component containing all of them.",
+   "The information you pass down like this is called props.",
+   "This is called “lifting state up”. By moving state up, you’ve shared it between components."
+  ],
+  "source_urls": [
+   "https://react.dev/learn"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f039",
+  "query": "Why are Pods rarely created directly in Kubernetes, and what should you use instead?",
+  "ideal_context": [
+   "Usually you don't need to create Pods directly, even singleton Pods. Instead, create them using workload resources such as Deployment or Job. If your Pods need to track state, consider the StatefulSet resource.",
+   "You'll rarely create individual Pods directly in Kubernetes—even singleton Pods. This is because Pods are designed as relatively ephemeral, disposable entities."
+  ],
+  "source_urls": [
+   "https://kubernetes.io/docs/concepts/workloads/pods/"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f040",
+  "query": "Why can't you send the same fetch Request with a body twice, and how do you work around it?",
+  "ideal_context": [
+   "Note that just like response bodies, request bodies are streams, and making the request reads the stream, so if a request contains a body, you can't make it twice:",
+   "Instead, you would need to create a clone of the request before sending it:"
+  ],
+  "source_urls": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f041",
+  "query": "What happens if my tool result does not arrive in time during a programmatic tool call?",
+  "ideal_context": [
+   "If your tool result doesn’t arrive within about 4 minutes, the pending call raises a TimeoutError inside Claude’s running code. Claude receives the error in stderr and typically retries the call:"
+  ],
+  "source_urls": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f042",
+  "query": "How does programmatic tool calling reduce token use compared with direct calls?",
+  "ideal_context": [
+   "For example, calling 10 tools directly uses roughly 10 times the tokens of calling them programmatically and returning a summary."
+  ],
+  "source_urls": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f043",
+  "query": "What happens to the awaited object when a Task that is awaiting it is cancelled?",
+  "ideal_context": [
+   "If the Task being cancelled is currently awaiting on a future-like object, that awaited object will also be cancelled. This cancellation propagates down the entire chain of awaited objects."
+  ],
+  "source_urls": [
+   "https://docs.python.org/3/library/asyncio-task.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f044",
+  "query": "What changed in asyncio.wait in Python 3.10 and 3.11?",
+  "ideal_context": [
+   "Changed in version 3.10: Removed the loop parameter. Changed in version 3.11: Passing coroutine objects to wait() directly is forbidden."
+  ],
+  "source_urls": [
+   "https://docs.python.org/3/library/asyncio-task.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f045",
+  "query": "Why is pushing to the stack faster than allocating on the heap?",
+  "ideal_context": [
+   "Pushing to the stack is faster than allocating on the heap because the allocator never has to search for a place to store new data; that location is always at the top of the stack."
+  ],
+  "source_urls": [
+   "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f046",
+  "query": "Until when is a variable referring to a string literal valid?",
+  "ideal_context": [
+   "The variable s refers to a string literal, where the value of the string is hardcoded into the text of our program. The variable is valid from the point at which it’s declared until the end of the current scope."
+  ],
+  "source_urls": [
+   "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f047",
+  "query": "How does Effective Go say errors should be handled?",
+  "ideal_context": [
+   "Occasionally you'll see code that discards the error value in order to ignore the error; this is terrible practice. Always check error returns; they're provided for a reason."
+  ],
+  "source_urls": [
+   "https://go.dev/doc/effective_go"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f048",
+  "query": "Why does Effective Go say initialization in Go is more powerful than in C or C++?",
+  "ideal_context": [
+   "Although it doesn't look superficially very different from initialization in C or C++, initialization in Go is more powerful. Complex structures can be built during initialization and the ordering issues among initialized objects, even among different packages, are handled correctly."
+  ],
+  "source_urls": [
+   "https://go.dev/doc/effective_go"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f049",
+  "query": "What does the --autostash option do and what caution does the page give?",
+  "ideal_context": [
+   "Automatically create a temporary stash entry before the operation begins, and apply it after the operation ends. This means that you can run rebase on a dirty worktree. However, use with care: the final stash application after a successful rebase might result in non-trivial conflicts."
+  ],
+  "source_urls": [
+   "https://git-scm.com/docs/git-rebase"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f050",
+  "query": "How do the apply and merge backends differ in where they write error messages?",
+  "ideal_context": [
+   "Progress, informational, and error messages: The two backends provide slightly different progress and informational messages. Also, the apply backend writes error messages (such as \"Your files would be overwritten…\") to stdout, while the merge backend writes them to stderr."
+  ],
+  "source_urls": [
+   "https://git-scm.com/docs/git-rebase"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f051",
+  "query": "How does the nginx proxy read timeout work?",
+  "ideal_context": [
+   "Defines a timeout for reading a response from the proxied server. The timeout is set only between two successive read operations, not for the transmission of the whole response. If the proxied server does not transmit anything within this time, the connection is closed."
+  ],
+  "source_urls": [
+   "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f052",
+  "query": "What does the cache purge directive do and what does a successful purge return?",
+  "ideal_context": [
+   "Defines conditions under which the request will be considered a cache purge request. If at least one value of the string parameters is not empty and is not equal to “0” then the cache entry with a corresponding cache key is removed. The result of successful operation is indicated by returning the 204 (No Content) response."
+  ],
+  "source_urls": [
+   "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f053",
+  "query": "When do Django querysets not cache their results?",
+  "ideal_context": [
+   "Querysets do not always cache their results. When evaluating only part of the queryset, the cache is checked, but if it is not populated then the items returned by the subsequent query are not cached. Specifically, this means that limiting the queryset using an array slice or an index will not populate the cache."
+  ],
+  "source_urls": [
+   "https://docs.djangoproject.com/en/stable/topics/db/queries/"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f054",
+  "query": "Which models does the Django queries guide refer to throughout?",
+  "ideal_context": [
+   "Throughout this guide (and in the reference), we’ll refer to the following models, which comprise a blog application:"
+  ],
+  "source_urls": [
+   "https://docs.djangoproject.com/en/stable/topics/db/queries/"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f055",
+  "query": "What does IPython do for pandas column names?",
+  "ideal_context": [
+   "If you’re using IPython, tab completion for column names (as well as public attributes) is automatically enabled."
+  ],
+  "source_urls": [
+   "https://pandas.pydata.org/docs/user_guide/10min.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f056",
+  "query": "Which methods does the pandas guide use to view the top and bottom rows of a frame?",
+  "ideal_context": [
+   "Use DataFrame.head() and DataFrame.tail() to view the top and bottom rows of the frame"
+  ],
+  "source_urls": [
+   "https://pandas.pydata.org/docs/user_guide/10min.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f057",
+  "query": "Is the step-by-step description of how a SELECT is processed how SQL engines must work?",
+  "ideal_context": [
+   "To make the description easier to follow, some of the passages below describe the way the data returned by a SELECT statement is determined as a series of steps. It is important to keep in mind that this is purely illustrative - in practice neither SQLite nor any other SQL engine is required to follow"
+  ],
+  "source_urls": [
+   "https://www.sqlite.org/lang_select.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f058",
+  "query": "Why does the SQLite SELECT page show a single combined syntax diagram?",
+  "ideal_context": [
+   "The \"select-stmt\" syntax diagram above attempts to show as much of the SELECT statement syntax as possible in a single diagram, because some readers find that helpful."
+  ],
+  "source_urls": [
+   "https://www.sqlite.org/lang_select.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f059",
+  "query": "What does the Redis SET command return?",
+  "ideal_context": [
+   "OK if SET was executed correctly, or null if the SET operation was not performed because the user specified the NX or XX option but the condition was not met."
+  ],
+  "source_urls": [
+   "https://redis.io/docs/latest/develop/data-types/strings/"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f060",
+  "query": "What does the Redis LCS command find and what is its complexity?",
+  "ideal_context": [
+   "Finds the longest common substring. O(N*M) where N and M are the lengths of s1 and s2, respectively"
+  ],
+  "source_urls": [
+   "https://redis.io/docs/latest/develop/data-types/strings/"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "f061",
+  "query": "What result did the NAS with GNN predictor project get on CIFAR100 compared with random search?",
+  "ideal_context": [
+   "In the project, we perform all experiments based on the CIFAR100 dataset.",
+   "Under the almost hardware resourece limitations, our method obtain a highly competitive result 58.67% top-1 accuracy for CIFAR100 classification, which surpasses random search (+0.9%)"
+  ],
+  "source_urls": [
+   "https://github.com/eric8607242/NAS_with_GNN_predictor"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f062",
+  "query": "What do the BERT Score and Diversity metrics measure in RAG Evaluator?",
+  "ideal_context": [
+   "BERT Score : Evaluates the semantic similarity between the generated output and reference text using BERT embeddings.",
+   "Diversity : Measures the uniqueness of bigrams in the generated output."
+  ],
+  "source_urls": [
+   "https://github.com/GURPREETKAURJETHRA/RAG-Evaluator"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f063",
+  "query": "What does the Multi30k German to English notebook report, and why does the author think the score is high?",
+  "ideal_context": [
+   "This notebook trained a transformer model of about 26 million parameters on the Multi30k dataset, and achieved a BLEU score of 35.5 on the test set. This BLUE score seems high, which I think one reason is that the sentences in this dataset are relatively simple."
+  ],
+  "source_urls": [
+   "https://github.com/hbchen-one/Transformer-Models-from-Scratch"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f064",
+  "query": "How does the Flask README say people can support or contribute to the project?",
+  "ideal_context": [
+   "The Pallets organization develops and supports Flask and the libraries it uses. In order to grow the community of contributors and users, and allow the maintainers to devote more time to the projects, please donate today",
+   "See our detailed contributing documentation for many ways to contribute, including reporting issues, requesting features, asking or answering questions, and making PRs."
+  ],
+  "source_urls": [
+   "https://github.com/pallets/flask"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f065",
+  "query": "What REST API request does the Ollama README show for chatting with a model?",
+  "ideal_context": [
+   "Ollama has a REST API for running and managing models.",
+   "curl http://localhost:11434/api/chat -d '{ \"model\": \"gemma4\", \"messages\": [{ \"role\": \"user\", \"content\": \"Why is the sky blue?\" }], \"stream\": false }'"
+  ],
+  "source_urls": [
+   "https://github.com/ollama/ollama"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f066",
+  "query": "How do you install vLLM according to its README?",
+  "ideal_context": [
+   "Install vLLM with uv (recommended) or pip : uv pip install vllm vllm download-kernels # precompiled kernels for faster startup Or build from source for development."
+  ],
+  "source_urls": [
+   "https://github.com/vllm-project/vllm"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f067",
+  "query": "What three ways does the React README suggest for getting started with React?",
+  "ideal_context": [
+   "Use Quick Start to get a taste of React. Add React to an Existing Project to use as little or as much React as you need. Create a New React App if you're looking for a powerful JavaScript toolchain."
+  ],
+  "source_urls": [
+   "https://github.com/facebook/react"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f068",
+  "query": "Who originally developed TensorFlow and which language APIs does it keep stable?",
+  "ideal_context": [
+   "TensorFlow was originally developed by researchers and engineers working within the Machine Intelligence team at Google Brain to conduct research in machine learning and neural networks.",
+   "TensorFlow provides stable Python and C++ APIs, as well as a non-guaranteed backward compatible API for other languages"
+  ],
+  "source_urls": [
+   "https://github.com/tensorflow/tensorflow"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f069",
+  "query": "Which features does the Requests README list as supported?",
+  "ideal_context": [
+   "Keep-Alive & Connection Pooling International Domains and URLs Sessions with Cookie Persistence Browser-style TLS/SSL Verification Basic & Digest Authentication Familiar dict –like Cookies Automatic Content Decompression and Decoding Multi-part File Uploads SOCKS Proxy Support Connection Timeouts Streaming Downloads Automatic honoring of .netrc Chunked HTTP Requests"
+  ],
+  "source_urls": [
+   "https://github.com/psf/requests"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f070",
+  "query": "What options does the llama.cpp README give for installing it?",
+  "ideal_context": [
+   "Quick start A few options to get llama.cpp installed on your machine:",
+   "Visit https://llama.app and follow the instructions Run with Docker - see our Docker documentation Download pre-built binaries from the releases page Build from source by cloning this repository - check out our build guide"
+  ],
+  "source_urls": [
+   "https://github.com/ggml-org/llama.cpp"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f071",
+  "query": "How does the notebook rotate the query pairs with position?",
+  "ideal_context": [
+   "each of those 64 pairs will be rotated by m*(theta) where m is the position of the token for which we are rotating the query!"
+  ],
+  "source_urls": [
+   "https://github.com/GURPREETKAURJETHRA/llama3-from-scratch"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f072",
+  "query": "What does the notebook do after computing the attention value of the first layer and first head?",
+  "ideal_context": [
+   "multi head attention WE NOW HAVE THE ATTENTION VALUE OF THE FIRST LAYER AND FIRST HEAD now im going to run a loop and perform the exact same math as the cells above but for every head in the first layer"
+  ],
+  "source_urls": [
+   "https://github.com/GURPREETKAURJETHRA/llama3-from-scratch"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f073",
+  "query": "What does Axolotl do, according to the Awesome-LLM list?",
+  "ideal_context": [
+   "Axolotl - Open-source framework for fine-tuning and evaluating LLMs."
+  ],
+  "source_urls": [
+   "https://github.com/Hannibal046/Awesome-LLM"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f074",
+  "query": "What does deploy-llms-with-ansible do?",
+  "ideal_context": [
+   "deploy-llms-with-ansible - Easily deploy any LLM on a VM with minimal configuration, using Ansible."
+  ],
+  "source_urls": [
+   "https://github.com/Hannibal046/Awesome-LLM"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f075",
+  "query": "How does the KV cache relate to the two phases of inference in the repository?",
+  "ideal_context": [
+   "We will also see how the KV cache connects the two phases and how we optimize each phase to make an LLM faster."
+  ],
+  "source_urls": [
+   "https://github.com/amitshekhariitbhu/llm-inference-engineering?utm_source=chatgpt.com"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f076",
+  "query": "What does the model-serving blog promise to explain?",
+  "ideal_context": [
+   "We will also see why we need it, what happens step by step when a request comes in, how batching and replicas make it fast and scalable, online serving vs batch serving, and how monitoring and versioning keep it reliable."
+  ],
+  "source_urls": [
+   "https://github.com/amitshekhariitbhu/llm-inference-engineering?utm_source=chatgpt.com"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f077",
+  "query": "How is the DQN agent rewarded in the cart-pole example?",
+  "ideal_context": [
+   "The longer the DQN agent is able to balance the pole on the moving cart, the more points it's rewarded."
+  ],
+  "source_urls": [
+   "https://github.com/khlaifiabilel/Deep-Reinforcement-Learning-in-Robotics"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f078",
+  "query": "How many outputs does each degree of freedom of the robot need in the arm example?",
+  "ideal_context": [
+   "This means that for each degree of freedom in the robot, 2 outputs are required - one to increase the variable by the delta and another to decrease it."
+  ],
+  "source_urls": [
+   "https://github.com/khlaifiabilel/Deep-Reinforcement-Learning-in-Robotics"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f079",
+  "query": "What is the multi-variate time series forecasting idea about?",
+  "ideal_context": [
+   "Multi-variate Time Series Forecasting How polluted will your town air be?"
+  ],
+  "source_urls": [
+   "https://github.com/LBSHall/awesome-project-ideas"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f080",
+  "query": "What does the satellite imagery project idea ask?",
+  "ideal_context": [
+   "Satellite Imagery Processing for Socioeconomic Analysis Can you estimate the standard of living or energy consumption of a place from night time satellite imagery?"
+  ],
+  "source_urls": [
+   "https://github.com/LBSHall/awesome-project-ideas"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f081",
+  "query": "What does the FastAPI recap say you declare once?",
+  "ideal_context": [
+   "Recap In summary, you declare once the types of parameters, body, etc."
+  ],
+  "source_urls": [
+   "https://github.com/fastapi/fastapi"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f082",
+  "query": "What is uvicorn used for with FastAPI?",
+  "ideal_context": [
+   "uvicorn - for the server that loads and serves your application."
+  ],
+  "source_urls": [
+   "https://github.com/fastapi/fastapi"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f083",
+  "query": "How does Rust ensure memory and thread safety, according to the README?",
+  "ideal_context": [
+   "Our rich type system and ownership model ensure memory and thread safety, reducing bugs at compile-time."
+  ],
+  "source_urls": [
+   "https://github.com/rust-lang/rust"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f084",
+  "query": "Who owns the Rust and Cargo trademarks?",
+  "ideal_context": [
+   "The Rust Foundation owns and protects the Rust and Cargo trademarks and logos (the \"Rust Trademarks\")."
+  ],
+  "source_urls": [
+   "https://github.com/rust-lang/rust"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f085",
+  "query": "What experience does Kubernetes build upon?",
+  "ideal_context": [
+   "Kubernetes builds upon a decade and a half of experience at Google running production workloads at scale using a system called Borg , combined with best-of-breed ideas and practices from the community."
+  ],
+  "source_urls": [
+   "https://github.com/kubernetes/kubernetes"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f086",
+  "query": "How can you build Kubernetes right away?",
+  "ideal_context": [
+   "If you want to build Kubernetes right away there are two options:",
+   "git clone https://github.com/kubernetes/kubernetes cd kubernetes make quick-release"
+  ],
+  "source_urls": [
+   "https://github.com/kubernetes/kubernetes"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f087",
+  "query": "What kinds of MCP servers does the list focus on?",
+  "ideal_context": [
+   "This list focuses on production-ready and experimental MCP servers that extend AI capabilities through file access, database connections, API integrations, and other contextual services."
+  ],
+  "source_urls": [
+   "https://github.com/punkpeye/awesome-mcp-servers"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f088",
+  "query": "Which community channels does the awesome-mcp-servers list point to?",
+  "ideal_context": [
+   "r/mcp Reddit",
+   "Discord Server"
+  ],
+  "source_urls": [
+   "https://github.com/punkpeye/awesome-mcp-servers"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f089",
+  "query": "What can you do with the Grafana MCP server?",
+  "ideal_context": [
+   "Search dashboards, investigate incidents and query datasources in your Grafana instance."
+  ],
+  "source_urls": [
+   "https://github.com/punkpeye/awesome-mcp-servers"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f090",
+  "query": "What actions does the WhatsApp MCP server support?",
+  "ideal_context": [
+   "Search personal WhatsApp messages and contacts, and send messages to individuals or groups."
+  ],
+  "source_urls": [
+   "https://github.com/punkpeye/awesome-mcp-servers"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "f091",
+  "query": "What does Builder.Grow do and when does it panic?",
+  "ideal_context": [
+   "// Grow grows b's capacity, if necessary, to guarantee space for\n// another n bytes. After Grow(n), at least n bytes can be written to b\n// without another allocation. If n is negative, Grow panics.",
+   "panic(\"strings.Builder.Grow: negative count\")"
+  ],
+  "source_urls": [
+   "https://github.com/golang/go/blob/master/src/strings/builder.go"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f092",
+  "query": "What do the from_json and to_json static members of adl_serializer convert?",
+  "ideal_context": [
+   "/// @brief convert a JSON value to any value type\n/// @sa https://json.nlohmann.me/api/adl_serializer/from_json/",
+   "/// @brief convert any value type to a JSON value\n/// @sa https://json.nlohmann.me/api/adl_serializer/to_json/"
+  ],
+  "source_urls": [
+   "https://github.com/nlohmann/json/blob/develop/include/nlohmann/adl_serializer.hpp"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f093",
+  "query": "How does Value.__mul__ compute the gradients for its two inputs in micrograd?",
+  "ideal_context": [
+   "def __mul__(self, other):\n        other = other if isinstance(other, Value) else Value(other)\n        out = Value(self.data * other.data, (self, other), '*')\n\n        def _backward():\n            self.grad += other.data * out.grad\n            other.grad += self.data * out.grad\n        out._backward = _backward\n\n        return out"
+  ],
+  "source_urls": [
+   "https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f094",
+  "query": "What do the comments in the frontend Service say about NodePort and LoadBalancer?",
+  "ideal_context": [
+   "# comment or delete the following line if you want to use a LoadBalancer\n  type: NodePort\n  # if your cluster supports it, uncomment the following to automatically create\n  # an external load-balanced IP for the frontend service.\n  # type: LoadBalancer"
+  ],
+  "source_urls": [
+   "https://github.com/kubernetes/examples/blob/master/web/guestbook/all-in-one/guestbook-all-in-one.yaml"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f095",
+  "query": "Which loss does the micrograd demo use and how does it add regularization?",
+  "ideal_context": [
+   "# svm \"max-margin\" loss\n    losses = [(1 + -yi*scorei).relu() for yi, scorei in zip(yb, scores)]\n    data_loss = sum(losses) * (1.0 / len(losses))\n    # L2 regularization\n    alpha = 1e-4\n    reg_loss = alpha * sum((p*p for p in model.parameters()))\n    total_loss = data_loss + reg_loss"
+  ],
+  "source_urls": [
+   "https://github.com/karpathy/micrograd/blob/master/demo.ipynb"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f096",
+  "query": "What is the difference between listEmpty and listRelease in adlist.c?",
+  "ideal_context": [
+   "/* Remove all the elements from the list without destroying the list itself. */",
+   "/* Free the whole list.\n *\n * This function can't fail. */"
+  ],
+  "source_urls": [
+   "https://github.com/redis/redis/blob/unstable/src/adlist.c"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f097",
+  "query": "Why does the Python Dockerfile template keep ENV LANG C.UTF-8?",
+  "ideal_context": [
+   "# cannot remove LANG even though https://bugs.python.org/issue19846 is fixed\n# - embedded interpreters (uWSGI, mod_wsgi, etc) skip locale coercion and UTF-8 mode before Python 3.15, so they fall back to ASCII\n# - musl (alpine) never gets LC_CTYPE set, so anything that reads locale environment variables (babel) finds none\n# last attempted removal of LANG broke many users:",
+   "ENV LANG C.UTF-8"
+  ],
+  "source_urls": [
+   "https://github.com/docker-library/python/blob/master/Dockerfile-linux.template"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f098",
+  "query": "How does the lecture notebook numerically estimate the derivative of f at x = 2/3?",
+  "ideal_context": [
+   "def f(x):\n  return 3*x**2 - 4*x + 5",
+   "h = 0.000001\nx = 2/3\n(f(x + h) - f(x))/h"
+  ],
+  "source_urls": [
+   "https://github.com/karpathy/nn-zero-to-hero/blob/master/lectures/micrograd/micrograd_lecture_first_half_roughly.ipynb"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f099",
+  "query": "What happens if you insert a floating-point value into an integer NumPy array?",
+  "ideal_context": [
+   "Keep in mind that, unlike Python lists, NumPy arrays have a fixed type.\nThis means, for example, that if you attempt to insert a floating-point value into an integer array, the value will be silently truncated. Don't be caught unaware by this behavior!",
+   "x1[0] = 3.14159  # this will be truncated!"
+  ],
+  "source_urls": [
+   "https://github.com/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.02-The-Basics-Of-NumPy-Arrays.ipynb"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f100",
+  "query": "Why is it useful to know how many tokens a text string has?",
+  "ideal_context": [
+   "Splitting text strings into tokens is useful because GPT models see text in the form of tokens. Knowing how many tokens are in a text string can tell you (a) whether the string is too long for a text model to process and (b) how much an OpenAI API call costs (as usage is priced by token)."
+  ],
+  "source_urls": [
+   "https://github.com/openai/openai-cookbook/blob/main/examples/How_to_count_tokens_with_tiktoken.ipynb"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f101",
+  "query": "How does the heapq API differ from textbook heap algorithms?",
+  "ideal_context": [
+   "Our API differs from textbook heap algorithms as follows: - We use 0-based indexing. This makes the relationship between the index for a node and the indexes for its children slightly less obvious, but is more suitable since Python uses 0-based indexing. - Our heappop() method returns the smallest item, not the largest."
+  ],
+  "source_urls": [
+   "https://github.com/python/cpython/blob/main/Lib/heapq.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f102",
+  "query": "Why does the heapq documentation describe its invariant as a tournament?",
+  "ideal_context": [
+   "The strange invariant above is meant to be an efficient memory representation for a tournament."
+  ],
+  "source_urls": [
+   "https://github.com/python/cpython/blob/main/Lib/heapq.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f103",
+  "query": "How do you read the smallest item on a heap without popping it?",
+  "ideal_context": [
+   "item = heap[0] # smallest item on the heap without popping it"
+  ],
+  "source_urls": [
+   "https://github.com/python/cpython/blob/main/Lib/heapq.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f104",
+  "query": "Why does CausalSelfAttention check for flash attention?",
+  "ideal_context": [
+   "# flash attention make GPU go brrrrr but support is only in PyTorch >= 2.0",
+   "self.flash = hasattr(torch.nn.functional, 'scaled_dot_product_attention')"
+  ],
+  "source_urls": [
+   "https://github.com/karpathy/nanoGPT/blob/master/model.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f105",
+  "query": "What does the nanoGPT model.py file define?",
+  "ideal_context": [
+   "Full definition of a GPT Language Model, all of it in this single file."
+  ],
+  "source_urls": [
+   "https://github.com/karpathy/nanoGPT/blob/master/model.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f106",
+  "query": "How does a nanoGPT block combine attention with its input?",
+  "ideal_context": [
+   "x = x + self.attn(self.ln_1(x))"
+  ],
+  "source_urls": [
+   "https://github.com/karpathy/nanoGPT/blob/master/model.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f107",
+  "query": "What does Strings.emptyToNull return?",
+  "ideal_context": [
+   "Returns the given string if it is nonempty; {@code null} otherwise."
+  ],
+  "source_urls": [
+   "https://github.com/google/guava/blob/master/guava/src/com/google/common/base/Strings.java"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f108",
+  "query": "What does padStart check at the start of the method?",
+  "ideal_context": [
+   "checkNotNull(string); // eager for GWT.",
+   "if (string.length() >= minLength) {"
+  ],
+  "source_urls": [
+   "https://github.com/google/guava/blob/master/guava/src/com/google/common/base/Strings.java"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f109",
+  "query": "What does the Strings class use for its null-or-empty check?",
+  "ideal_context": [
+   "return Platform.stringIsNullOrEmpty(string);"
+  ],
+  "source_urls": [
+   "https://github.com/google/guava/blob/master/guava/src/com/google/common/base/Strings.java"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f110",
+  "query": "Why does the Flask docstring say passing __name__ makes debugging more painful?",
+  "ideal_context": [
+   "Why is that? The application will work even with `__name__`, thanks to how resources are looked up. However it will make debugging more painful. Certain extensions can make assumptions based on the import name of your application."
+  ],
+  "source_urls": [
+   "https://github.com/pallets/flask/blob/main/src/flask/app.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f111",
+  "query": "What does the default max age for sending files return in Flask?",
+  "ideal_context": [
+   "By default, this returns :data:`SEND_FILE_MAX_AGE_DEFAULT` from the configuration of :data:`~flask.current_app`. This defaults to ``None``, which tells the browser to use conditional requests instead of a timed cache, which is usually preferable."
+  ],
+  "source_urls": [
+   "https://github.com/pallets/flask/blob/main/src/flask/app.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f112",
+  "query": "What does Option::is_some_and check?",
+  "ideal_context": [
+   "Returns `true` if the option is a [`Some`] and the value inside of it matches a predicate."
+  ],
+  "source_urls": [
+   "https://github.com/rust-lang/rust/blob/master/library/core/src/option.rs"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f113",
+  "query": "What does as_ref give in that example?",
+  "ideal_context": [
+   "consuming the original, so this technique uses `as_ref` to first take an `Option` to a",
+   "reference to the value inside the original."
+  ],
+  "source_urls": [
+   "https://github.com/rust-lang/rust/blob/master/library/core/src/option.rs"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f114",
+  "query": "What does exercise 19 ask?",
+  "ideal_context": [
+   "19. Create a 8x8 matrix and fill it with a checkerboard pattern (★☆☆)"
+  ],
+  "source_urls": [
+   "https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises.ipynb"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f115",
+  "query": "What does exercise 44 ask about polar coordinates?",
+  "ideal_context": [
+   "44. Consider a random 10x2 matrix representing cartesian coordinates, convert them to polar coordinates (★★☆)"
+  ],
+  "source_urls": [
+   "https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises.ipynb"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f116",
+  "query": "What does exercise 37 ask?",
+  "ideal_context": [
+   "37. Create a 5x5 matrix with row values ranging from 0 to 4 (★★☆)"
+  ],
+  "source_urls": [
+   "https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises.ipynb"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f117",
+  "query": "Which applications does the book list for recommendation systems?",
+  "ideal_context": [
+   "Recommendation systems:: Web search; product recommendations; home page layout"
+  ],
+  "source_urls": [
+   "https://github.com/fastai/fastbook/blob/master/01_intro.ipynb"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f118",
+  "query": "How do the authors say they have made complex topics simple?",
+  "ideal_context": [
+   "Simplifying as much as possible. We've spent years building tools and teaching methods that make previously complex topics very simple."
+  ],
+  "source_urls": [
+   "https://github.com/fastai/fastbook/blob/master/01_intro.ipynb"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f119",
+  "query": "What does the save_fig cell in the chapter 2 notebook do?",
+  "ideal_context": [
+   "It creates the `images/end_to_end_project` folder (if it doesn't already exist), and it defines the `save_fig()` function which is used through this notebook to save the figures in high-res for the"
+  ],
+  "source_urls": [
+   "https://github.com/ageron/handson-ml3/blob/main/02_end_to_end_machine_learning_project.ipynb"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f120",
+  "query": "How does option 1 for handling missing total_bedrooms values work?",
+  "ideal_context": [
+   "housing_option1.dropna(subset=[\"total_bedrooms\"], inplace=True) # option 1"
+  ],
+  "source_urls": [
+   "https://github.com/ageron/handson-ml3/blob/main/02_end_to_end_machine_learning_project.ipynb"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "f121",
+  "query": "Which three sources does the nominal GDP list use?",
+  "ideal_context": [
+   "The first list includes estimates compiled by the International Monetary Fund's World Economic Outlook, the second list shows the World Bank's data, and the third list includes data compiled by the United Nations Statistics Division.",
+   "| Country/Territory | IMF (2026)[1] | World Bank (2025)[6] | United Nations (2024)[7] |"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f122",
+  "query": "How many chemical elements have been identified and named officially by IUPAC?",
+  "ideal_context": [
+   "118 chemical elements have been identified and named officially by IUPAC."
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_chemical_elements"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f123",
+  "query": "In 1996 the Council on Vertical Urbanism ranked buildings in four categories. What were they?",
+  "ideal_context": [
+   "In 1996, as a response to the dispute as to whether the Petronas Towers or the Sears Tower was taller,[7] the council listed and ranked buildings in four categories:[8]\n- height to structural or architectural top;\n- height to highest occupied floor;\n- height to top of roof (removed as category in November 2009);[9] and\n- height to top of any part of the building."
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_tallest_buildings"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f124",
+  "query": "What do the five classes of HTTP status codes mean in the IANA registry?",
+  "ideal_context": [
+   "1xx: Informational - Request received, continuing process\n2xx: Success - The action was successfully received, understood, and accepted\n3xx: Redirection - Further action must be taken in order to complete the request\n4xx: Client Error - The request contains bad syntax or cannot be fulfilled\n5xx: Server Error - The server failed to fulfill an apparently valid request"
+  ],
+  "source_urls": [
+   "https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f125",
+  "query": "What do the first two and the last three characters of a PostgreSQL error code mean?",
+  "ideal_context": [
+   "According to the standard, the first two characters of an error code denote a class of errors, while the last three characters indicate a specific condition within that class."
+  ],
+  "source_urls": [
+   "https://www.postgresql.org/docs/current/errcodes-appendix.html"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f126",
+  "query": "What are the euro's rate and inverse rate against the US dollar in the table?",
+  "ideal_context": [
+   "| US Dollar | 1.00 USD | inv. 1.00 USD |",
+   "| Euro | 0.925081 | 1.080987 |"
+  ],
+  "source_urls": [
+   "https://www.x-rates.com/table/?from=USD&amount=1"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f127",
+  "query": "What is an HTTP status code?",
+  "ideal_context": [
+   "Every time a browser asks a server for something, the server sends back a short code that says how it went. This code is called an HTTP status code."
+  ],
+  "source_urls": [
+   "https://www.w3schools.com/tags/ref_httpmessages.asp"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f128",
+  "query": "What are the ISO 3166 country codes used for?",
+  "ideal_context": [
+   "These codes are used throughout the IT industry by computer systems and software to ease the identification of country names."
+  ],
+  "source_urls": [
+   "https://www.iban.com/country-codes"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f129",
+  "query": "Which function returns the system error codes 0 to 499?",
+  "ideal_context": [
+   "The following list describes system error codes (errors 0 to 499). They are returned by the GetLastError function when many functions fail."
+  ],
+  "source_urls": [
+   "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f130",
+  "query": "What does the general comparison table of programming languages compare?",
+  "ideal_context": [
+   "The following table compares general and technical information for a selection of commonly used programming languages."
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/Comparison_of_programming_languages"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f131",
+  "query": "What are Ethiopia's population figure, share and source in the population list?",
+  "ideal_context": [
+   "| Ethiopia | 111,652,998 | 1.3% | 1 Jul 2025 | National annual projection[18]"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f132",
+  "query": "What are Nepal's population figure and date?",
+  "ideal_context": [
+   "| Nepal | 30,034,040 | 0.4% | 1 Jul 2026 | National annual projection[62]"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f133",
+  "query": "From which source does Libya's population figure come?",
+  "ideal_context": [
+   "| Libya | 7,539,852 | 0.09% | 1 Jul 2026 | UN projection[115]"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f134",
+  "query": "What are Luxembourg's population, share and source in the list?",
+  "ideal_context": [
+   "| Luxembourg | 690,959 | 0.008% | 1 Jan 2026 | Official estimate[181]"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f135",
+  "query": "What are Japan's metro figures in the country table?",
+  "ideal_context": [
+   "| Japan | 21[R Nb 14] | 905.9 km (562.9 mi) | 55 | 749 | 8.19 (2019) | 1927"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_metro_systems"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f136",
+  "query": "What are France's metro figures in the country table?",
+  "ideal_context": [
+   "| France | 6 | 398.3 km (247.5 mi) | 28 | 517 | 3.70 (2019–20) | 1900"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_metro_systems"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f137",
+  "query": "What are Russia's metro figures in the country table?",
+  "ideal_context": [
+   "| Russia | 7 | 753.1 km (468.0 mi) | 30 | 376 | 4.62 (2022) | 1935"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_metro_systems"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f138",
+  "query": "How are stations counted in the metro network column?",
+  "ideal_context": [
+   "The number of stations in the metro network, with stations connected by transfer counted as one."
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_metro_systems"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f139",
+  "query": "What is HTTP status 418 and why does it exist?",
+  "ideal_context": [
+   "This code was defined in 1998 as one of the traditional April Fools' jokes by the IETF, in RFC 2324, Hyper Text Coffee Pot Control Protocol, and is not expected to be implemented by actual HTTP servers."
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f140",
+  "query": "What does HTTP 504 Gateway Timeout mean?",
+  "ideal_context": [
+   "The server was acting as a gateway or proxy and did not receive a timely response from the upstream server."
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f141",
+  "query": "What does HTTP 300 Multiple Choices indicate?",
+  "ideal_context": [
+   "Indicates multiple options for the resource from which the client may choose (via agent-driven content negotiation)."
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f142",
+  "query": "Who maintains SQLite and under which license is it released?",
+  "ideal_context": [
+   "| SQLite | D. Richard Hipp | 2000-09-12 | 3.55.0[40] | 2026-12-07; 4 days ago | Public domain"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/Comparison_of_relational_database_management_systems"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f143",
+  "query": "What fine-grained locking does PostgreSQL have in the feature table?",
+  "ideal_context": [
+   "| PostgreSQL | Yes | Yes | Yes | Yes (Row-level locking)[67] | Yes | Yes | API & GUI & SQL | No[68]"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/Comparison_of_relational_database_management_systems"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f144",
+  "query": "Who makes IBM Db2 and when did it first appear?",
+  "ideal_context": [
+   "| IBM Db2 | IBM | 1983 | 12.1[11] | 2024-11-14; 2 years ago | Proprietary"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/Comparison_of_relational_database_management_systems"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f145",
+  "query": "What does the operating system table of the RDBMS comparison show?",
+  "ideal_context": [
+   "The operating systems that the RDBMSes can run on."
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/Comparison_of_relational_database_management_systems"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f146",
+  "query": "What aliases and language coverage does the latin_1 codec have?",
+  "ideal_context": [
+   "| latin_1 | iso-8859-1, iso8859-1, 8859, cp819, latin, latin1, L1 | Western Europe"
+  ],
+  "source_urls": [
+   "https://docs.python.org/3/library/codecs.html"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f147",
+  "query": "What should a codec search function return if it cannot find an encoding?",
+  "ideal_context": [
+   "In case a search function cannot find a given encoding, it should return None."
+  ],
+  "source_urls": [
+   "https://docs.python.org/3/library/codecs.html"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f148",
+  "query": "Can a PNG have multiple IDAT chunks, and how must they be placed?",
+  "ideal_context": [
+   "| IDAT | Yes | Multiple IDAT chunks shall be consecutive"
+  ],
+  "source_urls": [
+   "https://www.w3.org/TR/PNG/"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f149",
+  "query": "What does the safe-to-copy bit mean in a PNG chunk name?",
+  "ideal_context": [
+   "Safe-to-copy bit: fourth byte | 0 (uppercase) = unsafe to copy, 1 (lowercase) = safe to copy."
+  ],
+  "source_urls": [
+   "https://www.w3.org/TR/PNG/"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f150",
+  "query": "What is the PLTE chunk in PNG?",
+  "ideal_context": [
+   "PLTE: palette table associated with indexed PNG images."
+  ],
+  "source_urls": [
+   "https://www.w3.org/TR/PNG/"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "f151",
+  "query": "What beam search settings does the Transformer use when decoding?",
+  "ideal_context": [
+   "We used beam search with a beam size of 4 and length penalty"
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/1706.03762"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f152",
+  "query": "What are the two BERT model sizes the paper reports, and what are their dimensions?",
+  "ideal_context": [
+   "We primarily report results on two model sizes: BERTBASE (L=12, H=768, A=12, Total Param- eters=110M) and BERTLARGE (L=24, H=1024, A=16, Total Parameters=340M)."
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/1810.04805"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f153",
+  "query": "Under what condition is the system secure?",
+  "ideal_context": [
+   "The system is secure as long as honest nodes collectively control more CPU power than any cooperating group of attacker nodes."
+  ],
+  "source_urls": [
+   "https://bitcoin.org/bitcoin.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f154",
+  "query": "What is a straggler in MapReduce?",
+  "ideal_context": [
+   "One of the common causes that lengthens the total time taken for a MapReduce operation is a",
+   "a ma- chine that takes an unusually long time to complete one of the last few map or reduce tasks in the computation."
+  ],
+  "source_urls": [
+   "https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f155",
+  "query": "How large are Bigtable tablets by default?",
+  "ideal_context": [
+   "As a table grows, it is auto- matically split into multiple tablets, each approximately 100-200 MB in size by default."
+  ],
+  "source_urls": [
+   "https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f156",
+  "query": "What does the Log Matching property of Raft guarantee?",
+  "ideal_context": [
+   "Log Matching: if two logs contain an entry with the same index and term, then the logs are identical in all entries up through the given index."
+  ],
+  "source_urls": [
+   "https://raft.github.io/raft.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f157",
+  "query": "What are the safety requirements for consensus?",
+  "ideal_context": [
+   "Only a value that has been proposed may be chosen,\n• Only a single value is chosen, and\n• A process never learns that a value has been chosen unless it actually\nhas been."
+  ],
+  "source_urls": [
+   "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f158",
+  "query": "What do R and W mean in Dynamo's consistency protocol?",
+  "ideal_context": [
+   "R is the minimum number of nodes that must participate in a successful read operation. W is the minimum number of nodes that must participate in a successful write operation."
+  ],
+  "source_urls": [
+   "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f159",
+  "query": "What happens to a Form W-4 that the employee does not sign?",
+  "ideal_context": [
+   "This form is not valid unless you sign it."
+  ],
+  "source_urls": [
+   "https://www.irs.gov/pub/irs-pdf/fw4.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f160",
+  "query": "What share of Berkshire's GAAP net worth does each of Coca-Cola and American Express account for?",
+  "ideal_context": [
+   "Each only accounts for 4-5% of Berkshire’s GAAP net worth."
+  ],
+  "source_urls": [
+   "https://www.berkshirehathaway.com/letters/2023ltr.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f161",
+  "query": "For how many tokens in total were the GPT-3 models trained?",
+  "ideal_context": [
+   "All models were trained for a total of 300 billion tokens."
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2005.14165"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f162",
+  "query": "What are the benefits and the difficulty of the zero-shot setting?",
+  "ideal_context": [
+   "This method provides maximum convenience, potential for robustness, and avoidance of spurious correlations (unless they occur very broadly across the large corpus of pre-training data), but is also the most challenging setting."
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2005.14165"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f163",
+  "query": "Why do the authors use the term meta-learning?",
+  "ideal_context": [
+   "demonstrations to the model, so is not truly learning from zero examples. To avoid this confusion, we use the term “meta-learning”"
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2005.14165"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f164",
+  "query": "What does Section 3 of the GPT-3 paper present?",
+  "ideal_context": [
+   "Section 3 presents results on the full range of tasks in the zero-, one- and few-shot settings."
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2005.14165"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f165",
+  "query": "By how much does LoRA reduce the checkpoint size on GPT-3 175B with r = 4?",
+  "ideal_context": [
+   "With r = 4 and only the query and value projection matrices being adapted, the checkpoint size is reduced by roughly 10,000× (from 350GB to 35MB)"
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2106.09685"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f166",
+  "query": "What does the earlier work cited in LoRA show about pre-trained language models?",
+  "ideal_context": [
+   "(2020) shows that the pre-trained language models have a low “instrisic dimension” and can still"
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2106.09685"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f167",
+  "query": "What does LoRA allow regarding customized models?",
+  "ideal_context": [
+   "parameters. This allows for the creation of many customized models that can be swapped in and out"
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2106.09685"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f168",
+  "query": "What does the baseline variant that updates only some layers do?",
+  "ideal_context": [
+   "variant is to update only some layers while freezing others."
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2106.09685"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f169",
+  "query": "How many bits per parameter do 32-bit quantization constants add with a blocksize of 64?",
+  "ideal_context": [
+   "using 32-bit constants and a blocksize of 64 for W, quantization constants add 32/64 = 0.5 bits per parameter on average."
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2305.14314"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f170",
+  "query": "How do QLoRA's Paged Optimizers use NVIDIA unified memory?",
+  "ideal_context": [
+   "Paged Optimizers use the NVIDIA unified memory 3 feature wich does automatic page-to-page transfers between the CPU and GPU for error-free GPU processing in the scenario where the GPU occasionally runs out-of-memory."
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2305.14314"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f171",
+  "query": "For which model sizes is LoRA dropout 0.05 useful in QLoRA?",
+  "ideal_context": [
+   "We find that LoRA dropout 0.05 is useful for small models (7B, 13B), but not for larger models (33B, 65B)."
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2305.14314"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f172",
+  "query": "What does QLoRA's efficiency enable the authors to do?",
+  "ideal_context": [
+   "QLORA’s efficiency enables us to perform an in-depth study of instruction finetuning and chatbot"
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2305.14314"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f173",
+  "query": "What does the MIXCOLUMNS transformation multiply, and which word gives the entries of the matrix?",
+  "ideal_context": [
+   "multiplies each of the four columns of the state by a single fxed matrix, as described in Section 4.3, with its entries taken from the following word: [a0,a1,a2,a3] = [{02},{01},{01},{03}]."
+  ],
+  "source_urls": [
+   "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f174",
+  "query": "What is CIPHER() in FIPS 197?",
+  "ideal_context": [
+   "CIPHER() The transformation of blocks that underlies AES-128, AES-192, and AES-256; the key schedule and the number of rounds are parameters of the transformation."
+  ],
+  "source_urls": [
+   "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f175",
+  "query": "Who is the approving authority for FIPS 197?",
+  "ideal_context": [
+   "4. Approving Authority. Secretary of Commerce."
+  ],
+  "source_urls": [
+   "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f176",
+  "query": "How does the bigram model approximate the probability of a word?",
+  "ideal_context": [
+   "The bigram model, for example, approximates the probability of a word givenbigram all the previous words P(wn|w1:n−1) by using only the conditional probability given the preceding word P(wn|wn−1)."
+  ],
+  "source_urls": [
+   "https://web.stanford.edu/~jurafsky/slp3/3.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f177",
+  "query": "Which smoothing algorithms does the chapter introduce?",
+  "ideal_context": [
+   "Here we’ll introduce some simple smoothing algo- rithms: Laplace (add-one) smoothing, add-k, n-gram interpolation, and stupid backoff."
+  ],
+  "source_urls": [
+   "https://web.stanford.edu/~jurafsky/slp3/3.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f178",
+  "query": "How is the perplexity of a unigram language model described?",
+  "ideal_context": [
+   "Here’s the perplexity of W with a unigram language model (just the geometric mean of the inverse of the unigram probabilities):"
+  ],
+  "source_urls": [
+   "https://web.stanford.edu/~jurafsky/slp3/3.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f179",
+  "query": "Since when has NCBI provided API keys for the E-utilities?",
+  "ideal_context": [
+   "Since December 1, 2018, NCBI has provided API keys that offer enhanced levels of supported access to the E- utilities."
+  ],
+  "source_urls": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK25501/pdf/Bookshelf_NBK25501.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "f180",
+  "query": "What is the maximum retmax for ESearch, and how many PubMed records can ESearch retrieve?",
+  "ideal_context": [
+   "Increasing retmax allows more of the retrieved UIDs to be included in the XML output, up to a maximum of 10,000 records.",
+   "For PubMed and PMC, ESearch can only retrieve the first 10,000 records matching the query."
+  ],
+  "source_urls": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK25501/pdf/Bookshelf_NBK25501.pdf"
+  ],
+  "category": "PDFs"
+ }
+]

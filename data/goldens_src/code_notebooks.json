@@ -1,0 +1,747 @@
+[
+ {
+  "page": "4_code_and_notebooks/05_github-com-golang-go-blob-master-src-strings-builder-go.txt",
+  "retriever": {
+   "query": "How does Go's strings.Builder detect that it was copied by value, and what happens when a non-zero Builder is copied?",
+   "ideal_answer": "Builder has an addr field pointing to the receiver, used to detect copies by value. The copyCheck method sets b.addr on first use, and if b.addr is later different from b it panics with \"strings: illegal use of non-zero Builder copied by value\". A noCopy field cannot be used for vet's copylocks check because copylocks cannot reliably discriminate the zero and nonzero cases.",
+   "evidence": [
+    "addr *Builder // of receiver, to detect copies by value",
+    "panic(\"strings: illegal use of non-zero Builder copied by value\")",
+    "We cannot add a noCopy field to Builder, to cause vet's copylocks"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does Builder.Grow do and when does it panic?",
+   "ideal_context": [
+    "// Grow grows b's capacity, if necessary, to guarantee space for\n// another n bytes. After Grow(n), at least n bytes can be written to b\n// without another allocation. If n is negative, Grow panics.",
+    "panic(\"strings.Builder.Grow: negative count\")"
+   ]
+  },
+  "correctness": {
+   "question": "What does strings.Builder's WriteRune append and return?",
+   "ideal_answer": "WriteRune appends the UTF-8 encoding of Unicode code point r to the builder's buffer, and returns the number of bytes written and a nil error.",
+   "evidence": [
+    "// WriteRune appends the UTF-8 encoding of Unicode code point r to b's buffer.",
+    "// It returns the number of bytes written and a nil error."
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/10_github-com-nlohmann-json-blob-develop-include-nlohmann-adl-serializer-.txt",
+  "retriever": {
+   "query": "Which library and version does the adl_serializer.hpp header belong to, and under what license?",
+   "ideal_answer": "It belongs to JSON for Modern C++, version 3.12.0, by Niels Lohmann (copyright 2013-2026). It is licensed under the MIT license.",
+   "evidence": [
+    "JSON for Modern C++",
+    "version 3.12.0",
+    "SPDX-FileCopyrightText: 2013-2026 Niels Lohmann",
+    "SPDX-License-Identifier: MIT"
+   ]
+  },
+  "faithfulness": {
+   "query": "What do the from_json and to_json static members of adl_serializer convert?",
+   "ideal_context": [
+    "/// @brief convert a JSON value to any value type\n/// @sa https://json.nlohmann.me/api/adl_serializer/from_json/",
+    "/// @brief convert any value type to a JSON value\n/// @sa https://json.nlohmann.me/api/adl_serializer/to_json/"
+   ]
+  },
+  "correctness": {
+   "question": "Which function does adl_serializer::to_json forward to?",
+   "ideal_answer": "adl_serializer::to_json forwards to ::nlohmann::to_json(j, std::forward<TargetType>(val)) and returns void.",
+   "evidence": [
+    "::nlohmann::to_json(j, std::forward<TargetType>(val));",
+    "/// @brief convert any value type to a JSON value"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/11_github-com-karpathy-micrograd-blob-master-micrograd-engine-py.txt",
+  "retriever": {
+   "query": "How does the micrograd Value class run the backward pass, and in what order are the nodes processed?",
+   "ideal_answer": "backward() first builds a topological order of all the children in the graph with build_topo, then sets self.grad = 1, and goes one variable at a time in reversed topological order calling v._backward() to apply the chain rule and get each gradient.",
+   "evidence": [
+    "# topological order all of the children in the graph",
+    "# go one variable at a time and apply the chain rule to get its gradient",
+    "self.grad = 1",
+    "for v in reversed(topo):"
+   ]
+  },
+  "faithfulness": {
+   "query": "How does Value.__mul__ compute the gradients for its two inputs in micrograd?",
+   "ideal_context": [
+    "def __mul__(self, other):\n        other = other if isinstance(other, Value) else Value(other)\n        out = Value(self.data * other.data, (self, other), '*')\n\n        def _backward():\n            self.grad += other.data * out.grad\n            other.grad += self.data * out.grad\n        out._backward = _backward\n\n        return out"
+   ]
+  },
+  "correctness": {
+   "question": "What does the micrograd Value.relu method return and how does its backward update the gradient?",
+   "ideal_answer": "relu returns a new Value with data 0 if self.data < 0, otherwise self.data, with op 'ReLU'. Its _backward adds (out.data > 0) * out.grad to self.grad.",
+   "evidence": [
+    "out = Value(0 if self.data < 0 else self.data, (self,), 'ReLU')",
+    "self.grad += (out.data > 0) * out.grad"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/14_github-com-kubernetes-examples-blob-master-web-guestbook-all-in-one-gu.txt",
+  "retriever": {
+   "query": "How many replicas does each of the three Deployments in the guestbook all-in-one YAML run?",
+   "ideal_answer": "The redis-leader Deployment runs 1 replica, the redis-follower Deployment runs 2 replicas and the frontend Deployment runs 3 replicas.",
+   "evidence": [
+    "name: redis-leader spec: selector: matchLabels: app: redis role: leader tier: backend replicas: 1",
+    "name: redis-follower spec: selector: matchLabels: app: redis role: follower tier: backend replicas: 2",
+    "name: frontend spec: selector: matchLabels: app: guestbook tier: frontend replicas: 3"
+   ]
+  },
+  "faithfulness": {
+   "query": "What do the comments in the frontend Service say about NodePort and LoadBalancer?",
+   "ideal_context": [
+    "# comment or delete the following line if you want to use a LoadBalancer\n  type: NodePort\n  # if your cluster supports it, uncomment the following to automatically create\n  # an external load-balanced IP for the frontend service.\n  # type: LoadBalancer"
+   ]
+  },
+  "correctness": {
+   "question": "What does the GET_HOSTS_FROM environment variable do in the redis-follower container, and what do the comments say to do without a dns service?",
+   "ideal_answer": "GET_HOSTS_FROM is set to dns. The comments say that if the cluster config does not include a dns service, you should comment out the 'value: dns' line and uncomment 'value: env' so that an environment variable is accessed instead to find the leader service's host.",
+   "evidence": [
+    "- name: GET_HOSTS_FROM\n          value: dns",
+    "# If your cluster config does not include a dns service, then to\n          # instead access an environment variable to find the leader\n          # service's host, comment out the 'value: dns' line above, and\n          # uncomment the line below:\n          # value: env"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/15_github-com-karpathy-micrograd-blob-master-demo-ipynb.txt",
+  "retriever": {
+   "query": "Which dataset and model does the micrograd demo notebook use?",
+   "ideal_answer": "The demo makes up a dataset with sklearn's make_moons (n_samples=100, noise=0.1) and converts y to -1 or 1. The model is MLP(2, [16, 16, 1]), described as a 2-layer neural network.",
+   "evidence": [
+    "X, y = make_moons(n_samples=100, noise=0.1)",
+    "y = y*2 - 1 # make y be -1 or 1",
+    "model = MLP(2, [16, 16, 1]) # 2-layer neural network"
+   ]
+  },
+  "faithfulness": {
+   "query": "Which loss does the micrograd demo use and how does it add regularization?",
+   "ideal_context": [
+    "# svm \"max-margin\" loss\n    losses = [(1 + -yi*scorei).relu() for yi, scorei in zip(yb, scores)]\n    data_loss = sum(losses) * (1.0 / len(losses))\n    # L2 regularization\n    alpha = 1e-4\n    reg_loss = alpha * sum((p*p for p in model.parameters()))\n    total_loss = data_loss + reg_loss"
+   ]
+  },
+  "correctness": {
+   "question": "How does the micrograd demo's optimization loop update the parameters and set the learning rate?",
+   "ideal_answer": "It loops for 100 steps: forward to get the loss, backward after model.zero_grad(), then an SGD update. The learning rate is learning_rate = 1.0 - 0.9*k/100 and each parameter is updated with p.data -= learning_rate * p.grad.",
+   "evidence": [
+    "for k in range(100):",
+    "learning_rate = 1.0 - 0.9*k/100",
+    "p.data -= learning_rate * p.grad"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/07_github-com-redis-redis-blob-unstable-src-adlist-c.txt",
+  "retriever": {
+   "query": "What does listCreate in Redis's adlist.c return on error, and which fields does it initialise?",
+   "ideal_answer": "On error, listCreate returns NULL; otherwise it returns the pointer to the new list. It sets head and tail to NULL, len to 0, and the dup, free and match methods to NULL.",
+   "evidence": [
+    "On error, NULL is returned. Otherwise the pointer to the new list.",
+    "list->head = list->tail = NULL;",
+    "list->len = 0;",
+    "list->match = NULL;"
+   ]
+  },
+  "faithfulness": {
+   "query": "What is the difference between listEmpty and listRelease in adlist.c?",
+   "ideal_context": [
+    "/* Remove all the elements from the list without destroying the list itself. */",
+    "/* Free the whole list.\n *\n * This function can't fail. */"
+   ]
+  },
+  "correctness": {
+   "question": "What does listLinkNodeHead do when the list is empty and when it is not?",
+   "ideal_answer": "If the list length is 0, the node becomes both head and tail and its prev and next pointers are NULL. Otherwise the node's prev is NULL, its next is the old head, the old head's prev points to the node and the node becomes the head. In both cases the list length is then incremented.",
+   "evidence": [
+    "list->head = list->tail = node;",
+    "node->next = list->head;",
+    "list->head->prev = node;",
+    "list->len++;"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/13_github-com-docker-library-python-blob-master-Dockerfile-linux-template.txt",
+  "retriever": {
+   "query": "Which base image does the Python Dockerfile template use for alpine, slim and the default variants?",
+   "ideal_answer": "Alpine variants use FROM alpine with the variant minus the \"alpine\" prefix; slim variants use FROM debian with the variant minus \"slim-\" followed by -slim; every other variant uses FROM buildpack-deps with the variant.",
+   "evidence": [
+    "FROM alpine:{{ env.variant | ltrimstr(\"alpine\") }}",
+    "FROM debian:{{ env.variant | ltrimstr(\"slim-\") }}-slim",
+    "FROM buildpack-deps:{{ env.variant }}"
+   ]
+  },
+  "faithfulness": {
+   "query": "Why does the Python Dockerfile template keep ENV LANG C.UTF-8?",
+   "ideal_context": [
+    "# cannot remove LANG even though https://bugs.python.org/issue19846 is fixed\n# - embedded interpreters (uWSGI, mod_wsgi, etc) skip locale coercion and UTF-8 mode before Python 3.15, so they fall back to ASCII\n# - musl (alpine) never gets LC_CTYPE set, so anything that reads locale environment variables (babel) finds none\n# last attempted removal of LANG broke many users:",
+    "ENV LANG C.UTF-8"
+   ]
+  },
+  "correctness": {
+   "question": "For which Python versions does the template set a GPG key, and why does it set ENV PATH to /usr/local/bin first?",
+   "ideal_answer": "should_pgp is true when the version without \"-rc\" is 3.11, 3.12 or 3.13, so GPG_KEY is set for those versions. ENV PATH /usr/local/bin:$PATH is set to ensure the local python is preferred over the distribution python.",
+   "evidence": [
+    "rcVersion | IN(\"3.11\", \"3.12\", \"3.13\")",
+    "# ensure local python is preferred over distribution python\nENV PATH /usr/local/bin:$PATH"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/16_github-com-karpathy-nn-zero-to-hero-blob-master-lectures-micrograd-mic.txt",
+  "retriever": {
+   "query": "How does the Value class in the micrograd lecture notebook implement tanh and its gradient?",
+   "ideal_answer": "tanh computes t = (math.exp(2*x) - 1)/(math.exp(2*x) + 1) and returns a new Value(t, (self, ), 'tanh'). Its _backward adds (1 - t**2) * out.grad to self.grad.",
+   "evidence": [
+    "t = (math.exp(2*x) - 1)/(math.exp(2*x) + 1)",
+    "out = Value(t, (self, ), 'tanh')",
+    "self.grad += (1 - t**2) * out.grad"
+   ]
+  },
+  "faithfulness": {
+   "query": "How does the lecture notebook numerically estimate the derivative of f at x = 2/3?",
+   "ideal_context": [
+    "def f(x):\n  return 3*x**2 - 4*x + 5",
+    "h = 0.000001\nx = 2/3\n(f(x + h) - f(x))/h"
+   ]
+  },
+  "correctness": {
+   "question": "What does the notebook's draw_dot function draw for each node in the graph?",
+   "ideal_answer": "For every value in the graph it creates a rectangular 'record' node showing the label, data and grad (formatted with %.4f). If the value is the result of an operation it also creates an op node and connects it to the value's node, and the edges connect each n1 to the op node of n2.",
+   "evidence": [
+    "# for any value in the graph, create a rectangular ('record') node for it",
+    "label = \"{ %s | data %.4f | grad %.4f }\" % (n.label, n.data, n.grad), shape='record'",
+    "# if this value is a result of some operation, create an op node for it"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/17_github-com-jakevdp-PythonDataScienceHandbook-blob-master-notebooks-02-.txt",
+  "retriever": {
+   "query": "Which NumPy array attributes does the notebook describe, and what does each one mean?",
+   "ideal_answer": "ndim is the number of dimensions, shape is the size of each dimension, size is the total size of the array, and dtype is the type of each element.",
+   "evidence": [
+    "Each array has attributes including `ndim` (the number of dimensions), `shape` (the size of each dimension), `size` (the total size of the array), and `dtype` (the type of each element):"
+   ]
+  },
+  "faithfulness": {
+   "query": "What happens if you insert a floating-point value into an integer NumPy array?",
+   "ideal_context": [
+    "Keep in mind that, unlike Python lists, NumPy arrays have a fixed type.\nThis means, for example, that if you attempt to insert a floating-point value into an integer array, the value will be silently truncated. Don't be caught unaware by this behavior!",
+    "x1[0] = 3.14159  # this will be truncated!"
+   ]
+  },
+  "correctness": {
+   "question": "How does a negative step change the default start and stop in NumPy slicing?",
+   "ideal_answer": "With a negative step the defaults for start and stop are swapped, which is a convenient way to reverse an array, for example x1[::-1] gives all elements reversed. When unspecified, the defaults are start=0, stop=<size of dimension> and step=1.",
+   "evidence": [
+    "In this case, the defaults for `start` and `stop` are swapped.",
+    "This becomes a convenient way to reverse an array:",
+    "they default to the values `start=0`, `stop=<size of dimension>`, `step=1`"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/18_github-com-openai-openai-cookbook-blob-main-examples-How-to-count-toke.txt",
+  "retriever": {
+   "query": "Which tiktoken encoding do gpt-4o and gpt-4o-mini use, and which models use cl100k_base?",
+   "ideal_answer": "gpt-4o and gpt-4o-mini use the o200k_base encoding. cl100k_base is used by gpt-4-turbo, gpt-4, gpt-3.5-turbo, text-embedding-ada-002, text-embedding-3-small and text-embedding-3-large.",
+   "evidence": [
+    "| `o200k_base` | `gpt-4o`, `gpt-4o-mini` |",
+    "| `cl100k_base` | `gpt-4-turbo`, `gpt-4`, `gpt-3.5-turbo`, `text-embedding-ada-002`, `text-embedding-3-small`, `text-embedding-3-large` |"
+   ]
+  },
+  "faithfulness": {
+   "query": "Why is it useful to know how many tokens a text string has?",
+   "ideal_context": [
+    "Splitting text strings into tokens is useful because GPT models see text in the form of tokens. Knowing how many tokens are in a text string can tell you (a) whether the string is too long for a text model to process and (b) how much an OpenAI API call costs (as usage is priced by token)."
+   ]
+  },
+  "correctness": {
+   "question": "How do you count the tokens in a string with tiktoken?",
+   "ideal_answer": "Load an encoding with tiktoken.get_encoding() (or tiktoken.encoding_for_model()), call encoding.encode() to convert the string into a list of token integers, and count the tokens by taking the length of that list, as num_tokens_from_string does.",
+   "evidence": [
+    "The `.encode()` method converts a text string into a list of token integers.",
+    "Count tokens by counting the length of the list returned by `.encode()`.",
+    "num_tokens = len(encoding.encode(string))"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/02_github-com-python-cpython-blob-main-Lib-heapq-py.txt",
+  "retriever": {
+   "query": "In Python's heapq module, how are heaps defined, and which element is always the smallest?",
+   "ideal_answer": "Heaps are arrays for which a[k] <= a[2*k+1] and a[k] <= a[2*k+2] for all k, counting from 0; a[0] is always the smallest element.",
+   "evidence": [
+    "Heaps are arrays for which a[k] <= a[2*k+1] and a[k] <= a[2*k+2] for all k, counting elements from 0.",
+    "The interesting property of a heap is that a[0] is always its smallest element."
+   ]
+  },
+  "faithfulness": {
+   "query": "How does the heapq API differ from textbook heap algorithms?",
+   "ideal_context": [
+    "Our API differs from textbook heap algorithms as follows: - We use 0-based indexing. This makes the relationship between the index for a node and the indexes for its children slightly less obvious, but is more suitable since Python uses 0-based indexing. - Our heappop() method returns the smallest item, not the largest."
+   ]
+  },
+  "correctness": {
+   "question": "What does heappushpop do in heapq?",
+   "ideal_answer": "It pushes a new item and then returns the smallest item; the heap size is unchanged.",
+   "evidence": [
+    "item = heappushpop(heap, item) # pushes a new item and then returns # the smallest item; the heap size is unchanged"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/02_github-com-python-cpython-blob-main-Lib-heapq-py.txt",
+  "retriever": {
+   "query": "What does heapify do in heapq, and how fast is it?",
+   "ideal_answer": "It transforms a list into a heap, in-place, in linear time.",
+   "evidence": [
+    "heapify(x) # transforms list into a heap, in-place, in linear time"
+   ]
+  },
+  "faithfulness": {
+   "query": "Why does the heapq documentation describe its invariant as a tournament?",
+   "ideal_context": [
+    "The strange invariant above is meant to be an efficient memory representation for a tournament."
+   ]
+  },
+  "correctness": {
+   "question": "What sort complexity do you get by iterating over all items of a heap, and what is the cost of removing the winner?",
+   "ideal_answer": "Iterating over all items gives an O(n ln n) sort; removing the winner is logarithmic in the total number of items in the tree.",
+   "evidence": [
+    "By iterating over all items, you get an O(n ln n) sort.",
+    "This is clearly logarithmic on the total number of items in the tree."
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/02_github-com-python-cpython-blob-main-Lib-heapq-py.txt",
+  "retriever": {
+   "query": "What does heapreplace do in heapq?",
+   "ideal_answer": "It pops and returns the smallest item and adds the new item; the heap size is unchanged.",
+   "evidence": [
+    "item = heapreplace(heap, item) # pops and returns smallest item, and adds # new item; the heap size is unchanged"
+   ]
+  },
+  "faithfulness": {
+   "query": "How do you read the smallest item on a heap without popping it?",
+   "ideal_context": [
+    "item = heap[0] # smallest item on the heap without popping it"
+   ]
+  },
+  "correctness": {
+   "question": "What does heappop do in heapq?",
+   "ideal_answer": "It pops the smallest item from the heap.",
+   "evidence": [
+    "item = heappop(heap) # pops the smallest item from the heap"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/12_github-com-karpathy-nanoGPT-blob-master-model-py.txt",
+  "retriever": {
+   "query": "How does nanoGPT's CausalSelfAttention compute the key, query and value projections?",
+   "ideal_answer": "It uses one linear layer c_attn from n_embd to 3 * n_embd for key, query and value projections for all heads, in a batch.",
+   "evidence": [
+    "# key, query, value projections for all heads, but in a batch",
+    "self.c_attn = nn.Linear(config.n_embd, 3 * config.n_embd, bias=config.bias)"
+   ]
+  },
+  "faithfulness": {
+   "query": "Why does CausalSelfAttention check for flash attention?",
+   "ideal_context": [
+    "# flash attention make GPU go brrrrr but support is only in PyTorch >= 2.0",
+    "self.flash = hasattr(torch.nn.functional, 'scaled_dot_product_attention')"
+   ]
+  },
+  "correctness": {
+   "question": "What does the LayerNorm class in nanoGPT add?",
+   "ideal_answer": "An optional bias; PyTorch doesn't support simply bias=False.",
+   "evidence": [
+    "LayerNorm but with an optional bias. PyTorch doesn't support simply bias=False"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/12_github-com-karpathy-nanoGPT-blob-master-model-py.txt",
+  "retriever": {
+   "query": "What is the causal mask in nanoGPT's manual attention for, and how is it applied?",
+   "ideal_answer": "It ensures attention is only applied to the left in the input sequence; positions where the mask is 0 are filled with -inf before the softmax.",
+   "evidence": [
+    "# causal mask to ensure that attention is only applied to the left in the input sequence",
+    "att = att.masked_fill(self.bias[:,:,:T,:T] == 0, float('-inf'))"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the nanoGPT model.py file define?",
+   "ideal_context": [
+    "Full definition of a GPT Language Model, all of it in this single file."
+   ]
+  },
+  "correctness": {
+   "question": "What do B, T and C stand for in the attention forward pass?",
+   "ideal_answer": "Batch size, sequence length, and embedding dimensionality (n_embd).",
+   "evidence": [
+    "B, T, C = x.size() # batch size, sequence length, embedding dimensionality (n_embd)"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/12_github-com-karpathy-nanoGPT-blob-master-model-py.txt",
+  "retriever": {
+   "query": "What are the layer sizes of the MLP in nanoGPT?",
+   "ideal_answer": "c_fc projects n_embd to 4 * n_embd and c_proj projects 4 * n_embd back to n_embd.",
+   "evidence": [
+    "self.c_fc = nn.Linear(config.n_embd, 4 * config.n_embd, bias=config.bias)",
+    "self.c_proj = nn.Linear(4 * config.n_embd, config.n_embd, bias=config.bias)"
+   ]
+  },
+  "faithfulness": {
+   "query": "How does a nanoGPT block combine attention with its input?",
+   "ideal_context": [
+    "x = x + self.attn(self.ln_1(x))"
+   ]
+  },
+  "correctness": {
+   "question": "Which two implementations does the nanoGPT file list as references?",
+   "ideal_answer": "The official GPT-2 TensorFlow implementation released by OpenAI, and the huggingface/transformers PyTorch implementation.",
+   "evidence": [
+    "1) the official GPT-2 TensorFlow implementation released by OpenAI:",
+    "2) huggingface/transformers PyTorch implementation:"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/08_github-com-google-guava-blob-master-guava-src-com-google-common-base-S.txt",
+  "retriever": {
+   "query": "What does Guava's Strings.nullToEmpty return?",
+   "ideal_answer": "The given string if it is non-null; the empty string otherwise.",
+   "evidence": [
+    "Returns the given string if it is non-null; the empty string otherwise."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does Strings.emptyToNull return?",
+   "ideal_context": [
+    "Returns the given string if it is nonempty; {@code null} otherwise."
+   ]
+  },
+  "correctness": {
+   "question": "What does the nullToEmpty documentation say it returns?",
+   "ideal_answer": "The string itself if it is non-null; the empty string if it is null.",
+   "evidence": [
+    "@return {@code string} itself if it is non-null; {@code \"\"} if it is null"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/08_github-com-google-guava-blob-master-guava-src-com-google-common-base-S.txt",
+  "retriever": {
+   "query": "What does Strings.padStart(\"7\", 3, '0') return in Guava?",
+   "ideal_answer": "\"007\"; and padStart(\"2010\", 3, '0') returns \"2010\", because the string is already long enough.",
+   "evidence": [
+    "{@code padStart(\"7\", 3, '0')} returns {@code \"007\"}",
+    "{@code padStart(\"2010\", 3, '0')} returns {@code \"2010\"}"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does padStart check at the start of the method?",
+   "ideal_context": [
+    "checkNotNull(string); // eager for GWT.",
+    "if (string.length() >= minLength) {"
+   ]
+  },
+  "correctness": {
+   "question": "What is the Guava Strings class for?",
+   "ideal_answer": "Static utility methods pertaining to String or CharSequence instances.",
+   "evidence": [
+    "Static utility methods pertaining to {@code String} or {@code CharSequence} instances."
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/08_github-com-google-guava-blob-master-guava-src-com-google-common-base-S.txt",
+  "retriever": {
+   "query": "What does Guava's Strings.isNullOrEmpty return, and what normalization does it suggest?",
+   "ideal_answer": "true if the given string is null or is the empty string; it suggests normalizing string references with nullToEmpty.",
+   "evidence": [
+    "Returns {@code true} if the given string is null or is the empty string.",
+    "Consider normalizing your string references with {@link #nullToEmpty}."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the Strings class use for its null-or-empty check?",
+   "ideal_context": [
+    "return Platform.stringIsNullOrEmpty(string);"
+   ]
+  },
+  "correctness": {
+   "question": "Under which license and copyright is Guava's Strings.java?",
+   "ideal_answer": "Copyright (C) 2010 The Guava Authors, licensed under the Apache License, Version 2.0.",
+   "evidence": [
+    "Copyright (C) 2010 The Guava Authors",
+    "Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/03_github-com-pallets-flask-blob-main-src-flask-app-py.txt",
+  "retriever": {
+   "query": "What is the idea of the first parameter of the Flask class, and what is the name used for?",
+   "ideal_answer": "It gives Flask an idea of what belongs to your application; the name is used to find resources on the filesystem and can be used by extensions to improve debugging information.",
+   "evidence": [
+    "The idea of the first parameter is to give Flask an idea of what belongs to your application. This name is used to find resources on the filesystem, can be used by extensions to improve debugging information and a lot more."
+   ]
+  },
+  "faithfulness": {
+   "query": "Why does the Flask docstring say passing __name__ makes debugging more painful?",
+   "ideal_context": [
+    "Why is that? The application will work even with `__name__`, thanks to how resources are looked up. However it will make debugging more painful. Certain extensions can make assumptions based on the import name of your application."
+   ]
+  },
+  "correctness": {
+   "question": "What is the default instance path in Flask?",
+   "ideal_answer": "The folder 'instance' next to the package or module.",
+   "evidence": [
+    "By default the folder ``'instance'`` next to the package or module is assumed to be the instance path."
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/03_github-com-pallets-flask-blob-main-src-flask-app-py.txt",
+  "retriever": {
+   "query": "Which session interface does Flask use by default?",
+   "ideal_answer": "An instance of SecureCookieSessionInterface.",
+   "evidence": [
+    "#: the session interface to use. By default an instance of #: :class:`~flask.sessions.SecureCookieSessionInterface` is used here."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the default max age for sending files return in Flask?",
+   "ideal_context": [
+    "By default, this returns :data:`SEND_FILE_MAX_AGE_DEFAULT` from the configuration of :data:`~flask.current_app`. This defaults to ``None``, which tells the browser to use conditional requests instead of a timed cache, which is usually preferable."
+   ]
+  },
+  "correctness": {
+   "question": "What does the versionchanged note say about host_matching and static_host?",
+   "ideal_answer": "The host_matching and static_host parameters were added.",
+   "evidence": [
+    "The ``host_matching`` and ``static_host`` parameters were added."
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/06_github-com-rust-lang-rust-blob-master-library-core-src-option-rs.txt",
+  "retriever": {
+   "query": "What does Option::is_some return in Rust's core library?",
+   "ideal_answer": "true if the option is a Some value.",
+   "evidence": [
+    "Returns `true` if the option is a [`Some`] value."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does Option::is_some_and check?",
+   "ideal_context": [
+    "Returns `true` if the option is a [`Some`] and the value inside of it matches a predicate."
+   ]
+  },
+  "correctness": {
+   "question": "What does Option::is_none_or return true for?",
+   "ideal_answer": "When the option is None or the value inside of it matches a predicate.",
+   "evidence": [
+    "Returns `true` if the option is a [`None`] or the value inside of it matches a predicate."
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/06_github-com-rust-lang-rust-blob-master-library-core-src-option-rs.txt",
+  "retriever": {
+   "query": "In the Rust Option docs, why does the length example use as_ref?",
+   "ideal_answer": "map takes self by value and consumes the original, so the technique uses as_ref to first take an Option to a reference to the value inside the original.",
+   "evidence": [
+    "without moving the [`String`]. The [`map`] method takes the `self` argument by value,",
+    "consuming the original, so this technique uses `as_ref` to first take an `Option` to a"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does as_ref give in that example?",
+   "ideal_context": [
+    "consuming the original, so this technique uses `as_ref` to first take an `Option` to a",
+    "reference to the value inside the original."
+   ]
+  },
+  "correctness": {
+   "question": "What does the must_use message on Option's is_some suggest?",
+   "ideal_answer": "That if you intended to assert that this has a value, consider `.unwrap()` instead.",
+   "evidence": [
+    "#[must_use = \"if you intended to assert that this has a value, consider `.unwrap()` instead\"]"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/01_github-com-rougier-numpy-100-blob-master-100-Numpy-exercises-ipynb.txt",
+  "retriever": {
+   "query": "What does exercise 6 of the 100 numpy exercises ask?",
+   "ideal_answer": "Create a null vector of size 10 but the fifth value which is 1.",
+   "evidence": [
+    "6. Create a null vector of size 10 but the fifth value which is 1 (★☆☆)"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does exercise 19 ask?",
+   "ideal_context": [
+    "19. Create a 8x8 matrix and fill it with a checkerboard pattern (★☆☆)"
+   ]
+  },
+  "correctness": {
+   "question": "What does exercise 24 ask?",
+   "ideal_answer": "Multiply a 5x3 matrix by a 3x2 matrix (real matrix product).",
+   "evidence": [
+    "24. Multiply a 5x3 matrix by a 3x2 matrix (real matrix product) (★☆☆)"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/01_github-com-rougier-numpy-100-blob-master-100-Numpy-exercises-ipynb.txt",
+  "retriever": {
+   "query": "Where does the collection of 100 numpy exercises come from?",
+   "ideal_answer": "It is a collection of exercises collected in the numpy mailing list, on stack overflow and in the numpy documentation.",
+   "evidence": [
+    "This is a collection of exercises that have been collected in the numpy mailing list, on stack overflow"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does exercise 44 ask about polar coordinates?",
+   "ideal_context": [
+    "44. Consider a random 10x2 matrix representing cartesian coordinates, convert them to polar coordinates (★★☆)"
+   ]
+  },
+  "correctness": {
+   "question": "What does exercise 53 ask?",
+   "ideal_answer": "How to convert a float (32 bits) array into an integer (32 bits) array in place.",
+   "evidence": [
+    "53. How to convert a float (32 bits) array into an integer (32 bits) array in place?"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/01_github-com-rougier-numpy-100-blob-master-100-Numpy-exercises-ipynb.txt",
+  "retriever": {
+   "query": "What does exercise 33 of the numpy exercises ask?",
+   "ideal_answer": "How to get the dates of yesterday, today and tomorrow.",
+   "evidence": [
+    "33. How to get the dates of yesterday, today and tomorrow? (★☆☆)"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does exercise 37 ask?",
+   "ideal_context": [
+    "37. Create a 5x5 matrix with row values ranging from 0 to 4 (★★☆)"
+   ]
+  },
+  "correctness": {
+   "question": "What does exercise 14 ask?",
+   "ideal_answer": "Create a random vector of size 30 and find the mean value.",
+   "evidence": [
+    "14. Create a random vector of size 30 and find the mean value (★☆☆)"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/19_github-com-fastai-fastbook-blob-master-01-intro-ipynb.txt",
+  "retriever": {
+   "query": "What does the fastbook introduction say is remarkable about deep learning's applications?",
+   "ideal_answer": "Deep learning has such varied application, yet nearly all of it is based on a single type of model, the neural network.",
+   "evidence": [
+    "What is remarkable is that deep learning has such varied application yet nearly all of deep learning is based on a single type of model, the neural network."
+   ]
+  },
+  "faithfulness": {
+   "query": "Which applications does the book list for recommendation systems?",
+   "ideal_context": [
+    "Recommendation systems:: Web search; product recommendations; home page layout"
+   ]
+  },
+  "correctness": {
+   "question": "What is done with the pretrained model in the dogs and cats example?",
+   "ideal_answer": "It is fine-tuned using the latest advances in transfer learning, to create a model specially customized for recognizing dogs and cats.",
+   "evidence": [
+    "The pretrained model will be *fine-tuned* using the latest advances in transfer learning, to create a model that is specially customized for recognizing dogs and cats."
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/19_github-com-fastai-fastbook-blob-master-01-intro-ipynb.txt",
+  "retriever": {
+   "query": "What kinds of cells does the fastbook introduction describe in a Jupyter notebook?",
+   "ideal_answer": "Among others, cells containing formatted text and images, which use a format called markdown.",
+   "evidence": [
+    "Cells containing formatted text, images, and so forth. These use a format called *markdown*, which you will learn about soon."
+   ]
+  },
+  "faithfulness": {
+   "query": "How do the authors say they have made complex topics simple?",
+   "ideal_context": [
+    "Simplifying as much as possible. We've spent years building tools and teaching methods that make previously complex topics very simple."
+   ]
+  },
+  "correctness": {
+   "question": "What will the machine learning section of the book describe?",
+   "ideal_answer": "What machine learning is: its key concepts, traced back to the original essay that introduced them.",
+   "evidence": [
+    "So in this section, we will describe what machine learning is. We will look at the key concepts, and show how they can be traced back to the original essay that introduced them."
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/20_github-com-ageron-handson-ml3-blob-main-02-end-to-end-machine-learning.txt",
+  "retriever": {
+   "query": "What does the Hands-On ML chapter 2 notebook contain?",
+   "ideal_answer": "All the sample code and solutions to the exercises in chapter 2.",
+   "evidence": [
+    "This notebook contains all the sample code and solutions to the exercises in chapter 2."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the save_fig cell in the chapter 2 notebook do?",
+   "ideal_context": [
+    "It creates the `images/end_to_end_project` folder (if it doesn't already exist), and it defines the `save_fig()` function which is used through this notebook to save the figures in high-res for the"
+   ]
+  },
+  "correctness": {
+   "question": "How does the notebook create a stratified test set?",
+   "ideal_answer": "With a train/test split with test_size=0.2, stratified on income_cat, with random_state=42.",
+   "evidence": [
+    "housing, test_size=0.2, stratify=housing[\"income_cat\"], random_state=42)"
+   ]
+  }
+ },
+ {
+  "page": "4_code_and_notebooks/20_github-com-ageron-handson-ml3-blob-main-02-end-to-end-machine-learning.txt",
+  "retriever": {
+   "query": "How does the notebook compute the bedrooms ratio attribute?",
+   "ideal_answer": "As total_bedrooms divided by total_rooms.",
+   "evidence": [
+    "housing[\"bedrooms_ratio\"] = housing[\"total_bedrooms\"] / housing[\"total_rooms\"]"
+   ]
+  },
+  "faithfulness": {
+   "query": "How does option 1 for handling missing total_bedrooms values work?",
+   "ideal_context": [
+    "housing_option1.dropna(subset=[\"total_bedrooms\"], inplace=True) # option 1"
+   ]
+  },
+  "correctness": {
+   "question": "What does the cell after the previous figure generate in the chapter 2 notebook?",
+   "ideal_answer": "The first figure in the chapter, a beautified version of the previous figure with an image of California in the background, nicer label names and no grid.",
+   "evidence": [
+    "The next cell generates the first figure in the chapter (this code is not in the book). It's just a beautified version of the previous figure, with an image of California added in the background, nicer label names and no grid."
+   ]
+  }
+ }
+]

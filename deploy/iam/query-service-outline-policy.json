@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadTheBookmarkOutline",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::bookmark-qa-staging-579432667635/outline/*"
+    },
+    {
+      "Sid": "ListTheOutlinePrefix",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::bookmark-qa-staging-579432667635",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": "outline/*"
+        }
+      }
+    }
+  ]
+}

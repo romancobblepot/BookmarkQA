@@ -1,0 +1,49 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Bookmark app: the page status table bookmark-page-status (crawler_architecture.md 11.197). Written from indexer.page_status.TABLE_SPEC.",
+  "Resources": {
+    "PageStatusTable": {
+      "Type": "AWS::DynamoDB::Table",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "TableName": "bookmark-page-status",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "tenant_id",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "page",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "tenant_id",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "page",
+            "KeyType": "RANGE"
+          }
+        ],
+        "BillingMode": "PAY_PER_REQUEST",
+        "DeletionProtectionEnabled": true,
+        "PointInTimeRecoverySpecification": {
+          "PointInTimeRecoveryEnabled": false
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "TableArn": {
+      "Value": {
+        "Fn::GetAtt": [
+          "PageStatusTable",
+          "Arn"
+        ]
+      }
+    }
+  }
+}

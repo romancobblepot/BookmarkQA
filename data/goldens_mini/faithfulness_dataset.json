@@ -1,0 +1,971 @@
+[
+ {
+  "id": "nf001",
+  "query": "Some of the machines in my pool are much stronger than others. Is there a way to hand them a bigger share of the visitors?",
+  "ideal_context": [
+   "In weighted round-robin load balancing, you can assign different weights to each server based on their priority or capacity. Servers with higher weights will receive more incoming application traffic from the name server."
+  ],
+  "source_urls": [
+   "https://aws.amazon.com/what-is/load-balancing/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf002",
+  "query": "We only see a massive rush of visitors a couple of days a year. Is buying a physical box to cope with that a sensible idea?",
+  "ideal_context": [
+   "Hardware load balancers require an initial investment, configuration, and ongoing maintenance. You might also not use them to full capacity, especially if you purchase one only to handle peak-time traffic spikes.",
+   "If traffic volume increases suddenly beyond its current capacity, this will affect users until you can purchase and set up another load balancer."
+  ],
+  "source_urls": [
+   "https://aws.amazon.com/what-is/load-balancing/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf003",
+  "query": "If a screening layer catches nearly everything hostile sent to a chatbot-based app, why does the author still say that isn't enough?",
+  "ideal_context": [
+   "There are plenty of 95% effective solutions, usually based around filtering the input and output from the models.",
+   "That 5% is the problem though: in security terms, if you only have a tiny window for attacks that work an adversarial attacker will find them. And probably share them on Reddit."
+  ],
+  "source_urls": [
+   "https://simonwillison.net/2023/Apr/14/worst-that-can-happen/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf004",
+  "query": "What easy-to-build precaution does the writer suggest when an AI assistant is about to do something that could go wrong on my behalf, like contacting someone?",
+  "ideal_context": [
+   "One level of protection that’s pretty simple to implement is to keep the user in the loop when an assistant is about to take an action that might be dangerous.",
+   "Don’t just send an email: show them the email you want to send and let them review it first."
+  ],
+  "source_urls": [
+   "https://simonwillison.net/2023/Apr/14/worst-that-can-happen/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf005",
+  "query": "Why did growing the number of parallel processes make web requests to customers' servers start slower rather than faster for Cloudflare?",
+  "ideal_context": [
+   "However, the NGINX connection pool is per worker.",
+   "When we add more NGINX workers to scale up, our connection reuse ratio gets worse because the connections are scattered across more isolated pools of all the processes. This results in slower TTFB and more connections to maintain"
+  ],
+  "source_urls": [
+   "https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf006",
+  "query": "Our team's dashboards all look healthy even though AI writes most of our code. Why can't those numbers show that people no longer understand the system?",
+  "ideal_context": [
+   "The reason comprehension debt is so dangerous is that nothing in your current measurement system captures it.",
+   "Velocity metrics look immaculate. DORA metrics hold steady. PR counts are up. Code coverage is green."
+  ],
+  "source_urls": [
+   "https://medium.com/@addyosmani/comprehension-debt-the-hidden-cost-of-ai-generated-code-285a25dac57e"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf007",
+  "query": "Why does Joel Spolsky say the procedure for creating a shippable version of the software should be a single action rather than a long routine?",
+  "ideal_context": [
+   "If the process takes any more than one step, it is prone to errors.",
+   "If it takes 20 steps to compile the code, run the installation builder, etc., you’re going to go crazy and you’re going to make silly mistakes."
+  ],
+  "source_urls": [
+   "https://www.joelonsoftware.com/2000/08/09/the-joel-test-12-steps-to-better-code/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf008",
+  "query": "What chore did the Excel team give to whoever wrecked the nightly compile, and what upside did Joel see in that?",
+  "ideal_context": [
+   "On the Excel team we had a rule that whoever broke the build, as their “punishment”, was responsible for babysitting the builds until someone else broke it. This was a good incentive not to break the build, and a good way to rotate everyone through the build process so that everyone learned how it worked."
+  ],
+  "source_urls": [
+   "https://www.joelonsoftware.com/2000/08/09/the-joel-test-12-steps-to-better-code/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf009",
+  "query": "What everyday habit does the Joel Test article liken writing design documents to, and why do programmers skip it?",
+  "ideal_context": [
+   "Writing specs is like flossing: everybody agrees that it’s a good thing, but nobody does it.",
+   "I’m not sure why this is, but it’s probably because most programmers hate writing documents."
+  ],
+  "source_urls": [
+   "https://www.joelonsoftware.com/2000/08/09/the-joel-test-12-steps-to-better-code/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf010",
+  "query": "In the input lag article, how do everyday new computers stack up against decades-old ones for responsiveness?",
+  "ideal_context": [
+   "If we look at overall results, the fastest machines are ancient. Newer machines are all over the place. Fancy gaming rigs with unusually high refresh-rate displays are almost competitive with machines from the late 70s and early 80s, but “normal” modern computers can’t compete with thirty to forty year old machines."
+  ],
+  "source_urls": [
+   "https://danluu.com/input-lag/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf011",
+  "query": "How often does the Apple 2e check its keys compared with a typical modern keyboard, per Dan Luu's input lag article?",
+  "ideal_context": [
+   "On the input, if we look at modern keyboards, it’s common to see them scan their inputs at 100 Hz to 200 Hz (e.g., the ergodox claims to scan at 167 Hz). By comparison, the apple 2e effectively scans at 556 Hz."
+  ],
+  "source_urls": [
+   "https://danluu.com/input-lag/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf012",
+  "query": "What extra delay does a fast-refresh gaming monitor add in the input lag article, including the time the panel takes to actually change color?",
+  "ideal_context": [
+   "At 144 Hz, each frame takes 7 ms.",
+   "When we add up the latency from waiting for the next frame to the latency of an actual color change, we get an expected latency of 7/2 + 10 = 13.5ms"
+  ],
+  "source_urls": [
+   "https://danluu.com/input-lag/"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf013",
+  "query": "In Fowler's microservices article, why is shipping a change easier when parts run as independent services than when they are libraries inside one program?",
+  "ideal_context": [
+   "One main reason for using services as components (rather than libraries) is that services are independently deployable. If you have an application 4 that consists of a multiple libraries in a single process, a change to any single component results in having to redeploy the entire application."
+  ],
+  "source_urls": [
+   "https://martinfowler.com/articles/microservices.html"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf014",
+  "query": "What drawbacks does the microservices article name for splitting an application into separately running parts that talk over a network?",
+  "ideal_context": [
+   "Remote calls are more expensive than in-process calls, and thus remote APIs need to be coarser-grained, which is often more awkward to use.",
+   "If you need to change the allocation of responsibilities between components, such movements of behavior are harder to do when you're crossing process boundaries."
+  ],
+  "source_urls": [
+   "https://martinfowler.com/articles/microservices.html"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf015",
+  "query": "Which Amazon-inspired idea makes the team that writes a service also answerable for it once it is live, per Fowler's microservices article?",
+  "ideal_context": [
+   "A common inspiration for this is Amazon's notion of “you build, you run it” where a development team takes full responsibility for the software in production."
+  ],
+  "source_urls": [
+   "https://martinfowler.com/articles/microservices.html"
+  ],
+  "category": "Articles"
+ },
+ {
+  "id": "nf016",
+  "query": "In PostgreSQL, what kind of lookup can't be served by the index type that stores a short fingerprint of each column value?",
+  "ideal_context": [
+   "Hash indexes store a 32-bit hash code derived from the value of the indexed column. Hence, such indexes can only handle simple equality comparisons."
+  ],
+  "source_urls": [
+   "https://www.postgresql.org/docs/current/indexes-types.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf017",
+  "query": "I keep a list of tags in one database column and want to quickly find the rows containing a given tag. Which PostgreSQL index style is meant for that?",
+  "ideal_context": [
+   "GIN indexes are “inverted indexes” which are appropriate for data values that contain multiple component values, such as arrays. An inverted index contains a separate entry for each component value, and can efficiently handle queries that test for the presence of specific component values."
+  ],
+  "source_urls": [
+   "https://www.postgresql.org/docs/current/indexes-types.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf018",
+  "query": "Why is spinning up an isolated app environment with Docker so much quicker than launching a full guest computer?",
+  "ideal_context": [
+   "Every VM boots its own complete operating system, including its own kernel",
+   "A container doesn’t. It’s still a process, so every container on a machine shares that machine’s kernel. There is no operating system to boot, which is why a container starts in about a second and why one machine can run many of them."
+  ],
+  "source_urls": [
+   "https://docs.docker.com/get-started/docker-overview/"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf019",
+  "query": "I added some entries inside a running Docker-based app, then removed it and started a fresh one, and my entries were gone. Why, and how do I avoid that?",
+  "ideal_context": [
+   "Removing a container removes what it wrote. The writable layer belongs to the container. Delete the container and the to-dos you added go with it. To keep data, you store it outside the container"
+  ],
+  "source_urls": [
+   "https://docs.docker.com/get-started/docker-overview/"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf020",
+  "query": "In Kubernetes, under what circumstances does a placed workload stop running on its host machine?",
+  "ideal_context": [
+   "The Pod remains on that node until the Pod finishes execution, the Pod object is deleted, the Pod is evicted for lack of resources, or the node fails."
+  ],
+  "source_urls": [
+   "https://kubernetes.io/docs/concepts/workloads/pods/"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf021",
+  "query": "Can I rename a Pod that's already running by editing it in place?",
+  "ideal_context": [
+   "Most of the metadata about a Pod is immutable. For example, you cannot change the namespace, name, uid, or creationTimestamp fields."
+  ],
+  "source_urls": [
+   "https://kubernetes.io/docs/concepts/workloads/pods/"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf022",
+  "query": "When using the browser's built-in way of making web requests, does it throw an error if the server answers with a page-not-found reply?",
+  "ideal_context": [
+   "The fetch() function will reject the promise on some errors, but not if the server responds with an error status like 404: so we also check the response status and throw if it is not OK."
+  ],
+  "source_urls": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf023",
+  "query": "In the MDN guide to using fetch, which cross-site security mechanism applies when I call another website and leave the mode setting alone?",
+  "ideal_context": [
+   "For fetch requests the default value of mode is cors, meaning that if the request is cross-origin then it will use the Cross-Origin Resource Sharing (CORS) mechanism."
+  ],
+  "source_urls": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf024",
+  "query": "In MDN's guide to using fetch, which HTTP verb goes out when no options are passed, and how do I choose another?",
+  "ideal_context": [
+   "By default, fetch() makes a GET request, but you can use the method option to use a different request method"
+  ],
+  "source_urls": [
+   "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf025",
+  "query": "Why does the Rust book say putting values in the last-in-first-out region of memory is quicker than reserving space in the other region?",
+  "ideal_context": [
+   "Pushing to the stack is faster than allocating on the heap because the allocator never has to search for a place to store new data; that location is always at the top of the stack."
+  ],
+  "source_urls": [
+   "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf026",
+  "query": "Does Rust ever silently duplicate big chunks of my data on assignment, and what can I assume about the cost of automatic copying?",
+  "ideal_context": [
+   "Rust will never automatically create “deep” copies of your data. Therefore, any automatic copying can be assumed to be inexpensive in terms of runtime performance."
+  ],
+  "source_urls": [
+   "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf027",
+  "query": "In the Rust book's chapter on ownership, what is offered so a function can use a value without taking charge of it?",
+  "ideal_context": [
+   "Luckily for us, Rust has a feature for using a value without transferring ownership: references."
+  ],
+  "source_urls": [
+   "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf028",
+  "query": "How do I get git to print a summary of what came in from upstream since my previous rebase, and which setting also controls it?",
+  "ideal_context": [
+   "Show a diffstat of what changed upstream since the last rebase. The diffstat is also controlled by the configuration option rebase.stat."
+  ],
+  "source_urls": [
+   "https://git-scm.com/docs/git-rebase"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf029",
+  "query": "After undoing the merge of a feature branch, how can git rebase recreate the branch's commits so it can be merged again?",
+  "ideal_context": [
+   "Individually replay all rebased commits instead of fast-forwarding over the unchanged ones. This ensures that the entire history of the rebased branch is composed of new commits.",
+   "You may find this helpful after reverting a topic branch merge, as this option recreates the topic branch with fresh commits so it can be remerged successfully without needing to \"revert the reversion\""
+  ],
+  "source_urls": [
+   "https://git-scm.com/docs/git-rebase"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf030",
+  "query": "During a git rebase conflict, why do the 'ours' and 'theirs' labels seem to be the wrong way round?",
+  "ideal_context": [
+   "when a merge conflict happens, the side reported as ours is the so-far rebased series, starting with <upstream>, and theirs is the working branch. In other words, the sides are swapped."
+  ],
+  "source_urls": [
+   "https://git-scm.com/docs/git-rebase"
+  ],
+  "category": "Docs"
+ },
+ {
+  "id": "nf031",
+  "query": "Is the old advice about manually encoding my form data before posting still needed with this Python web-calling package?",
+  "ideal_context": [
+   "There’s no need to manually add query strings to your URLs, or to form-encode your PUT & POST data — but nowadays, just use the json method!"
+  ],
+  "source_urls": [
+   "https://github.com/psf/requests"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "nf032",
+  "query": "When downloading the source of this Python HTTP package with git, I get a complaint about a strange commit date. What do I do?",
+  "ideal_context": [
+   "When cloning the Requests repository, you may need to add the -c fetch.fsck.badTimezone=ignore flag to avoid an error about a bad commit timestamp"
+  ],
+  "source_urls": [
+   "https://github.com/psf/requests"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "nf033",
+  "query": "How does vLLM avoid wasting graphics-card RAM on the stored per-token state of running generations?",
+  "ideal_context": [
+   "Efficient management of attention key and value memory with PagedAttention"
+  ],
+  "source_urls": [
+   "https://github.com/vllm-project/vllm"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "nf034",
+  "query": "Does vLLM expose an interface that apps written for a commercial chatbot vendor's cloud API can connect to?",
+  "ideal_context": [
+   "OpenAI-compatible API server, plus Anthropic Messages API and gRPC support"
+  ],
+  "source_urls": [
+   "https://github.com/vllm-project/vllm"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "nf035",
+  "query": "How do I quickly pull a tiny checkpoint from the Hub and chat with it using llama.cpp, and also expose it over HTTP?",
+  "ideal_context": [
+   "Download and run a model directly from Hugging Face llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF",
+   "Launch OpenAI-compatible API server llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF"
+  ],
+  "source_urls": [
+   "https://github.com/ggml-org/llama.cpp"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "nf036",
+  "query": "Does the Python requests package reuse sockets for repeated calls to the same host and keep login state between them?",
+  "ideal_context": [
+   "Keep-Alive & Connection Pooling",
+   "Sessions with Cookie Persistence"
+  ],
+  "source_urls": [
+   "https://github.com/psf/requests"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "nf037",
+  "query": "How can I install a smaller TensorFlow build without GPU support, and how do I update it later?",
+  "ideal_context": [
+   "A smaller CPU-only TensorFlow package is also available: pip install tensorflow-cpu To update TensorFlow to the latest version, add the --upgrade flag to the commands above."
+  ],
+  "source_urls": [
+   "https://github.com/tensorflow/tensorflow"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "nf038",
+  "query": "Which group inside Google first built TensorFlow, and for what purpose?",
+  "ideal_context": [
+   "TensorFlow was originally developed by researchers and engineers working within the Machine Intelligence team at Google Brain to conduct research in machine learning and neural networks."
+  ],
+  "source_urls": [
+   "https://github.com/tensorflow/tensorflow"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "nf039",
+  "query": "Where do I get the latest unreleased TensorFlow builds for testing, and what are the packages called?",
+  "ideal_context": [
+   "Nightly binaries are available for testing using the tf-nightly and tf-nightly-cpu packages on PyPI."
+  ],
+  "source_urls": [
+   "https://github.com/tensorflow/tensorflow"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "nf040",
+  "query": "Can I adopt React in a project that already exists without rewriting it, and where else besides the browser can it run?",
+  "ideal_context": [
+   "We don't make assumptions about the rest of your technology stack, so you can develop new features in React without rewriting existing code. React can also render on the server using Node and power mobile apps using React Native"
+  ],
+  "source_urls": [
+   "https://github.com/facebook/react"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "nf041",
+  "query": "What benefit does the React README claim for describing views for each state rather than updating the screen step by step?",
+  "ideal_context": [
+   "Declarative views make your code more predictable, simpler to understand, and easier to debug."
+  ],
+  "source_urls": [
+   "https://github.com/facebook/react"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "nf042",
+  "query": "If I pick the lightweight Python framework from Pallets, am I told which folders and add-on packages to use?",
+  "ideal_context": [
+   "Flask offers suggestions, but doesn't enforce any dependencies or project layout. It is up to the developer to choose the tools and libraries they want to use."
+  ],
+  "source_urls": [
+   "https://github.com/pallets/flask"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "nf043",
+  "query": "Which two existing libraries did Flask start out as a thin layer over?",
+  "ideal_context": [
+   "It began as a simple wrapper around Werkzeug and Jinja"
+  ],
+  "source_urls": [
+   "https://github.com/pallets/flask"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "nf044",
+  "query": "Why does the main Rust repository say people should choose the language, apart from its tooling?",
+  "ideal_context": [
+   "Performance: Fast and memory-efficient, suitable for critical services, embedded devices, and easily integrated with other languages. Reliability: Our rich type system and ownership model ensure memory and thread safety, reducing bugs at compile-time."
+  ],
+  "source_urls": [
+   "https://github.com/rust-lang/rust"
+  ],
+  "category": "GitHub README"
+ },
+ {
+  "id": "nf045",
+  "query": "In micrograd's engine, how does the program decide the order in which to push derivatives back through the computation when I call the final step?",
+  "ideal_context": [
+   "# topological order all of the children in the graph topo = [] visited = set() def build_topo(v): if v not in visited: visited.add(v) for child in v._prev: build_topo(child) topo.append(v) build_topo(self)",
+   "go one variable at a time and apply the chain rule to get its gradient self.grad = 1 for v in reversed(topo): v._backward()"
+  ],
+  "source_urls": [
+   "https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "nf046",
+  "query": "In micrograd, why do units whose activation was negative receive no gradient flowing back through the rectifier?",
+  "ideal_context": [
+   "def relu(self): out = Value(0 if self.data < 0 else self.data, (self,), 'ReLU') def _backward(): self.grad += (out.data > 0) * out.grad"
+  ],
+  "source_urls": [
+   "https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "nf047",
+  "query": "In Go, what happens if I accidentally duplicate a string-building helper after it already holds content and keep using the copy?",
+  "ideal_context": [
+   "// Do not copy a non-zero Builder.",
+   "panic(\"strings: illegal use of non-zero Builder copied by value\")"
+  ],
+  "source_urls": [
+   "https://github.com/golang/go/blob/master/src/strings/builder.go"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "nf048",
+  "query": "How can I reserve room ahead of time so that appending a known amount of text doesn't cause repeated reallocations, and what if I pass a negative size?",
+  "ideal_context": [
+   "// Grow grows b's capacity, if necessary, to guarantee space for // another n bytes. After Grow(n), at least n bytes can be written to b // without another allocation. If n is negative, Grow panics."
+  ],
+  "source_urls": [
+   "https://github.com/golang/go/blob/master/src/strings/builder.go"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "nf049",
+  "query": "In the Kubernetes guestbook demo, how many instances of the read-only copies of the data store run compared with the writable primary?",
+  "ideal_context": [
+   "name: redis-leader spec: selector: matchLabels: app: redis role: leader tier: backend replicas: 1",
+   "name: redis-follower spec: selector: matchLabels: app: redis role: follower tier: backend replicas: 2"
+  ],
+  "source_urls": [
+   "https://github.com/kubernetes/examples/blob/master/web/guestbook/all-in-one/guestbook-all-in-one.yaml"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "nf050",
+  "query": "Why does Python's priority-queue module avoid exiting early from the sift loop, as many textbooks do, when moving the displaced element into place?",
+  "ideal_context": [
+   "# We *could* break out of the loop as soon as we find a pos where newitem <= # both its children, but turns out that's not a good idea, and despite that # many books write the algorithm that way. During a heap pop, the last array # element is sifted in, and that tends to be large, so that comparing it # against values starting from the root usually doesn't pay (= usually doesn't # get us out of the loop early). See Knuth, Volume 3, where this is # explained and quantified in an exercise."
+  ],
+  "source_urls": [
+   "https://github.com/python/cpython/blob/main/Lib/heapq.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "nf051",
+  "query": "In nanoGPT's optimizer setup, which parameters get weight decay and which don't?",
+  "ideal_context": [
+   "# create optim groups. Any parameters that is 2D will be weight decayed, otherwise no. # i.e. all weight tensors in matmuls + embeddings decay, all biases and layernorms don't."
+  ],
+  "source_urls": [
+   "https://github.com/karpathy/nanoGPT/blob/master/model.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "nf052",
+  "query": "During generation in nanoGPT, what shortcut avoids running the output layer on every position?",
+  "ideal_context": [
+   "# inference-time mini-optimization: only forward the lm_head on the very last position"
+  ],
+  "source_urls": [
+   "https://github.com/karpathy/nanoGPT/blob/master/model.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "nf053",
+  "query": "How does nanoGPT shrink the context window of a pretrained GPT-2 checkpoint so a smaller model can use it?",
+  "ideal_context": [
+   "# model surgery to decrease the block size if necessary # e.g. we may load the GPT2 pretrained model checkpoint (block size 1024) # but want to use a smaller block size for some smaller, simpler model"
+  ],
+  "source_urls": [
+   "https://github.com/karpathy/nanoGPT/blob/master/model.py"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "nf054",
+  "query": "Which Guava string utility hands back an empty text when it is given a missing one?",
+  "ideal_context": [
+   "Returns the given string if it is non-null; the empty string otherwise."
+  ],
+  "source_urls": [
+   "https://github.com/google/guava/blob/master/guava/src/com/google/common/base/Strings.java"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "nf055",
+  "query": "In Guava, how do I left-pad text so that it reaches a minimum width?",
+  "ideal_context": [
+   "Returns a string, of length at least {@code minLength}, consisting of {@code string} prepended"
+  ],
+  "source_urls": [
+   "https://github.com/google/guava/blob/master/guava/src/com/google/common/base/Strings.java"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "nf056",
+  "query": "Which Guava utility builds a text by chaining a given number of copies of another text?",
+  "ideal_context": [
+   "Returns a string consisting of a specific number of concatenated copies of an input string."
+  ],
+  "source_urls": [
+   "https://github.com/google/guava/blob/master/guava/src/com/google/common/base/Strings.java"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "nf057",
+  "query": "In Redis's linked-list code, what does the function that turns the last element into the first do when the list holds a single item?",
+  "ideal_context": [
+   "/* Rotate the list removing the tail node and inserting it to the head. */ void listRotateTailToHead(list *list) { if (listLength(list) <= 1) return;"
+  ],
+  "source_urls": [
+   "https://github.com/redis/redis/blob/unstable/src/adlist.c"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "nf058",
+  "query": "In Redis's generic list code, how does emptying a list differ from releasing it?",
+  "ideal_context": [
+   "/* Remove all the elements from the list without destroying the list itself. */",
+   "/* Free the whole list. * * This function can't fail. */"
+  ],
+  "source_urls": [
+   "https://github.com/redis/redis/blob/unstable/src/adlist.c"
+  ],
+  "category": "Code and notebooks"
+ },
+ {
+  "id": "nf059",
+  "query": "Which numeric reply tells a client that its submission was taken on board but the work is still pending?",
+  "ideal_context": [
+   "202 Accepted The request has been accepted for processing, but the processing has not been completed."
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "nf060",
+  "query": "Which reply code is meant for when a client hammers an API faster than it is allowed to?",
+  "ideal_context": [
+   "429 Too Many Requests (RFC 6585) The user has sent too many requests in a given amount of time. Intended for use with rate-limiting schemes."
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "nf061",
+  "query": "According to the list of elements, how heavy is carbon and which block of the periodic table does it sit in?",
+  "ideal_context": [
+   "6 | C | Carbon | [q] | 14 | 2 | p-block | 12.011"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_chemical_elements"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "nf062",
+  "query": "At what temperature in kelvin does the main metal in steel melt and then boil, per the table of elements?",
+  "ideal_context": [
+   "26 | Fe | Iron | [ak] | 8 | 4 | d-block | 55.845 | 7.874 | 1811 | 3134"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_chemical_elements"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "nf063",
+  "query": "What five-character code does the database send back when I try to insert a duplicate into a column that must stay distinct?",
+  "ideal_context": [
+   "23505 | unique_violation"
+  ],
+  "source_urls": [
+   "https://www.postgresql.org/docs/current/errcodes-appendix.html"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "nf064",
+  "query": "Which skyscraper is the loftiest on the list, how many floors does it have, and where does it stand?",
+  "ideal_context": [
+   "1 | Burj Khalifa | 828 | 2,717 | 163 (+ 2 below ground) | | Dubai | United Arab Emirates | 2010"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_tallest_buildings"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "nf065",
+  "query": "On the ISO country code list, what two-letter, three-letter and numeric codes does Germany have?",
+  "ideal_context": [
+   "Germany | DE | DEU | 276"
+  ],
+  "source_urls": [
+   "https://www.iban.com/country-codes"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "nf066",
+  "query": "What codes does the ISO 3166 table give for Japan, in the two-letter, three-letter and number forms?",
+  "ideal_context": [
+   "Japan | JP | JPN | 392"
+  ],
+  "source_urls": [
+   "https://www.iban.com/country-codes"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "nf067",
+  "query": "In the Windows system error code list, which constant and number does the system report when a file can't be located?",
+  "ideal_context": [
+   "ERROR_FILE_NOT_FOUND 2 (0x2) The system cannot find the file specified."
+  ],
+  "source_urls": [
+   "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "nf068",
+  "query": "Which Windows error constant and number corresponds to being refused permission to open something?",
+  "ideal_context": [
+   "ERROR_ACCESS_DENIED 5 (0x5) Access is denied."
+  ],
+  "source_urls": [
+   "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "nf069",
+  "query": "On the list of countries by nominal GDP, what are the American economy's figures from the IMF, World Bank and UN, in millions of US dollars?",
+  "ideal_context": [
+   "United States | 32,642,373 | 30,769,700 | 29,298,000"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "nf070",
+  "query": "Which HTTP message tells a visitor that the server won't answer because they haven't logged in successfully yet?",
+  "ideal_context": [
+   "401 Unauthorized | The request was a legal request, but the server is refusing to respond to it. For use when authentication is possible but has failed or not yet been provided"
+  ],
+  "source_urls": [
+   "https://www.w3schools.com/tags/ref_httpmessages.asp"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "nf071",
+  "query": "On the list of tallest buildings, how high is Shanghai's twisted tower and how many floors does it have?",
+  "ideal_context": [
+   "3 | Shanghai Tower | 632 | 2,073 | 128 (+ 5 below ground) | | Shanghai | China | 2015 | Tallest building in East Asia, tallest twisted building in the world; second tallest by floor count"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_tallest_buildings"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "nf072",
+  "query": "Which tower in Kuala Lumpur is the tallest in Southeast Asia, how high is it and when was it completed?",
+  "ideal_context": [
+   "2 | Merdeka Maybank Tower | 678.9 | 2,227 | 118 (+ 5 below ground) | | Kuala Lumpur | Malaysia | 2024 | Tallest building in Southeast Asia"
+  ],
+  "source_urls": [
+   "https://en.wikipedia.org/wiki/List_of_tallest_buildings"
+  ],
+  "category": "Table-heavy"
+ },
+ {
+  "id": "nf073",
+  "query": "If every payment is published for the world to see, how can the system still keep users' identities hidden?",
+  "ideal_context": [
+   "privacy can still be maintained by breaking the flow of information in another place: by keeping public keys anonymous. The public can see that someone is sending an amount to someone else, but without information linking the transaction to anyone."
+  ],
+  "source_urls": [
+   "https://bitcoin.org/bitcoin.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "nf074",
+  "query": "Why does the conglomerate keep a huge pile of liquid reserves rather than investing everything, according to the owners' letter?",
+  "ideal_context": [
+   "Your company also holds a cash and U.S. Treasury bill position far in excess of what conventional wisdom deems necessary. During the 2008 panic, Berkshire generated cash from operations and did not rely in any manner on commercial paper, bank lines or debt markets.",
+   "Extreme fiscal conservatism is a corporate pledge we make to those who have joined us in ownership of Berkshire."
+  ],
+  "source_urls": [
+   "https://www.berkshirehathaway.com/letters/2023ltr.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "nf075",
+  "query": "When scoring a long sentence with a counting-based word predictor, why do implementations work with logs of the numbers, combining them by addition?",
+  "ideal_context": [
+   "Multiplying enough n-grams together would result in numerical underflow. Adding in log space is equivalent to multiplying in linear space, so we combine log probabilities by adding them."
+  ],
+  "source_urls": [
+   "https://web.stanford.edu/~jurafsky/slp3/3.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "nf076",
+  "query": "What does the key-value store do with a copy of data meant for a machine that is briefly offline, and what happens once that machine is back?",
+  "ideal_context": [
+   "if node A is temporarily down or unreachable during a write operation then a replica that would normally have lived on A will now be sent to node D.",
+   "Upon detecting that A has recovered, D will attempt to deliver the replica to A."
+  ],
+  "source_urls": [
+   "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "nf077",
+  "query": "What should someone with a second job do on their withholding paperwork, and when is the shortcut checkbox accurate?",
+  "ideal_context": [
+   "Step 2. Use this step if you (1) have more than one job at the same time, or (2) are married filing jointly and you and your spouse both work. Submit a separate Form W-4 for each job.",
+   "This option is accurate for jobs with similar pay; otherwise, more tax than necessary may be withheld"
+  ],
+  "source_urls": [
+   "https://www.irs.gov/pub/irs-pdf/fw4.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "nf078",
+  "query": "Why does requiring more than half of the participants to accept guarantee that only one outcome can ever be settled on?",
+  "ideal_context": [
+   "To ensure that only a single value is chosen, we can let a large enough set consist of any majority of the agents. Because any two majorities have at least one acceptor in common, this works if an acceptor can accept at most one value."
+  ],
+  "source_urls": [
+   "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "nf079",
+  "query": "How does BERT get around the limitation that ordinary language models only read in one direction?",
+  "ideal_context": [
+   "The masked language model randomly masks some of the tokens from the input, and the objective is to predict the original vocabulary id of the masked",
+   "the MLM ob- jective enables the representation to fuse the left and the right context"
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/1810.04805"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "nf080",
+  "query": "In the original Transformer paper, why use several attention heads side by side rather than a single one?",
+  "ideal_context": [
+   "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this."
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/1706.03762"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "nf081",
+  "query": "Why doesn't adapting a big model with low-rank update matrices slow down serving, according to the LoRA paper?",
+  "ideal_context": [
+   "Our simple linear design allows us to merge the trainable matrices with the frozen weights when deployed, introducing no inference latency compared to a fully"
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2106.09685"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "nf082",
+  "query": "In QLoRA, how much memory does squeezing the scaling constants save per weight?",
+  "ideal_context": [
+   "(2) Double Quantization, a method that quantizes the quantization constants, saving an average of about 0.37 bits per parameter (approximately 3 GB for a 65B model)."
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2305.14314"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "nf083",
+  "query": "What problem does QLoRA's third innovation solve when training on very long inputs?",
+  "ideal_context": [
+   "(3) Paged Optimizers, using NVIDIA unified memory to avoid the gradient checkpointing memory spikes that occur when processing a mini-batch with a long sequence length."
+  ],
+  "source_urls": [
+   "https://arxiv.org/pdf/2305.14314"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "nf084",
+  "query": "What slows down the final stretch of a MapReduce job, and why might a single computer be the cause?",
+  "ideal_context": [
+   "One of the common causes that lengthens the total time taken for a MapReduce operation is a",
+   "a ma- chine that takes an unusually long time to complete one of the last few map or reduce tasks in the computation.",
+   "a machine with a bad disk may experience fre- quent correctable errors that slow its read performance from 30 MB/s to 1 MB/s."
+  ],
+  "source_urls": [
+   "https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "nf085",
+  "query": "In the Raft paper, when does a log record count as final?",
+  "ideal_context": [
+   "An entry is considered committed if it is safe for that entry to be applied to state machines."
+  ],
+  "source_urls": [
+   "https://raft.github.io/raft.pdf"
+  ],
+  "category": "PDFs"
+ },
+ {
+  "id": "nf086",
+  "query": "In the AES standard, how many pieces of four-word key material come out of the key expansion, and where is each one used?",
+  "ideal_context": [
+   "Round key One of the Nr + 1 arrays of four words that are derived from the block cipher key using the key expansion routine; each round key is an input to an instance of ADDROUNDKEY() in the AES block cipher."
+  ],
+  "source_urls": [
+   "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf"
+  ],
+  "category": "PDFs"
+ }
+]

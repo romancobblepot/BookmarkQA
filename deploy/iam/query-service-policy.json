@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SendSpansToXRay",
+      "Effect": "Allow",
+      "Action": "xray:PutTraceSegments",
+      "Resource": "*"
+    },
+    {
+      "Sid": "WriteTheSpansLogGroup",
+      "Effect": "Allow",
+      "Action": [
+        "logs:PutLogEvents",
+        "logs:CreateLogStream"
+      ],
+      "Resource": "arn:aws:logs:us-east-1:579432667635:log-group:/bookmark/spans:*"
+    }
+  ]
+}

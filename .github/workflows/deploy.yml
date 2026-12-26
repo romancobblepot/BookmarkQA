@@ -1,0 +1,163 @@
+# CI/CD phase 2 (crawler_architecture.md 11.259, 11.260): a button on the Actions tab. Runs only on main. Tests first, then build the ARM64 images, push them to
+# ECR, register the task definitions with the new image tag, update the services, wait until they are stable, check /health. No key is stored in GitHub:
+# the job asks AWS for a short-lived login (OIDC) for the role bookmark-github-deployer, which only this repo's main branch may take (deploy/iam/).
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      images:
+        description: "Which images to build and deploy"
+        type: choice
+        options: [all, ingest-api, query, worker]
+        default: all
+      existing_tag:
+        description: "Rollback: deploy this image tag that is already in ECR (no tests, no build). Leave empty to build from this commit."
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  REGISTRY: 579432667635.dkr.ecr.us-east-1.amazonaws.com
+  ROLE_ARN: arn:aws:iam::579432667635:role/bookmark-github-deployer
+  CLUSTER: bookmark-cluster
+
+jobs:
+  tests:
+    if: ${{ inputs.existing_tag == '' && github.ref == 'refs/heads/main' }}
+    uses: ./.github/workflows/tests.yml
+
+  plan:
+    needs: tests
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.tests.result == 'success' || needs.tests.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      build: ${{ steps.plan.outputs.build }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      services: ${{ steps.plan.outputs.services }}
+    steps:
+      - id: plan
+        env:
+          IMAGES: ${{ inputs.images }}
+          EXISTING_TAG: ${{ inputs.existing_tag }}
+        run: |
+          set -euo pipefail
+          if [ -n "$EXISTING_TAG" ]; then
+            [[ "$EXISTING_TAG" =~ ^[A-Za-z0-9._-]{1,128}$ ]] || { echo "not an image tag: $EXISTING_TAG"; exit 1; }
+            tag="$EXISTING_TAG"; build=false
+          else
+            tag="$(date -u +%F)-${GITHUB_SHA::7}"; build=true
+          fi
+          ingest='{"name":"ingest-api","repo":"webpage-ingest-api","file":"docker/ingest-api.Dockerfile"}'
+          query='{"name":"query","repo":"webpage-query","file":"docker/query.Dockerfile"}'
+          worker='{"name":"worker","repo":"webpage-worker","file":"docker/worker.Dockerfile"}'
+          case "$IMAGES" in
+            all)        matrix="[$ingest,$query,$worker]"; services='["ingest-api","query-service","url-worker","file-worker"]' ;;
+            ingest-api) matrix="[$ingest]";                services='["ingest-api"]' ;;
+            query)      matrix="[$query]";                 services='["query-service"]' ;;
+            worker)     matrix="[$worker]";                services='["url-worker","file-worker"]' ;;
+            *) echo "unknown choice: $IMAGES"; exit 1 ;;
+          esac
+          {
+            echo "tag=$tag"; echo "build=$build"; echo "matrix=$matrix"; echo "services=$services"
+          } >> "$GITHUB_OUTPUT"
+          echo "image tag: $tag | build: $build | services: $services" >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    needs: plan
+    if: ${{ needs.plan.outputs.build == 'true' }}
+    runs-on: ubuntu-24.04-arm  # the images are ARM64 (Fargate on Graviton): built natively, not emulated
+    timeout-minutes: 60
+    permissions:
+      id-token: write
+      contents: read
+    strategy:
+      fail-fast: true
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - uses: aws-actions/amazon-ecr-login@v2
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.file }}
+          platforms: linux/arm64
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ matrix.repo }}:${{ needs.plan.outputs.tag }}
+          provenance: false  # a plain image manifest: ECR can scan it (11.217)
+          sbom: false
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,scope=${{ matrix.name }},mode=max
+
+  deploy:
+    needs: [plan, build]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      id-token: write
+      contents: write  # only to make the git tag deploy-<image tag>
+    env:
+      TAG: ${{ needs.plan.outputs.tag }}
+      SERVICES: ${{ needs.plan.outputs.services }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: The images are in ECR
+        run: |
+          set -euo pipefail
+          declare -A REPO=( [ingest-api]=webpage-ingest-api [query-service]=webpage-query [url-worker]=webpage-worker [file-worker]=webpage-worker )
+          for svc in $(echo "$SERVICES" | jq -r '.[]'); do
+            aws ecr describe-images --repository-name "${REPO[$svc]}" --image-ids "imageTag=$TAG" --query 'imageDetails[0].imageTags' --output text > /dev/null \
+              || { echo "image ${REPO[$svc]}:$TAG is not in ECR"; exit 1; }
+          done
+
+      - name: Register the task definitions and update the services
+        run: |
+          set -euo pipefail
+          declare -A REPO=( [ingest-api]=webpage-ingest-api [query-service]=webpage-query [url-worker]=webpage-worker [file-worker]=webpage-worker )
+          for svc in $(echo "$SERVICES" | jq -r '.[]'); do
+            # only the image is changed, in memory: the files in git keep the last tag set by hand
+            jq --arg image "$REGISTRY/${REPO[$svc]}:$TAG" '.containerDefinitions |= map(.image = $image)' "deploy/$svc.json" > "$RUNNER_TEMP/$svc.json"
+            arn="$(aws ecs register-task-definition --cli-input-json "file://$RUNNER_TEMP/$svc.json" --query 'taskDefinition.taskDefinitionArn' --output text)"
+            aws ecs update-service --cluster "$CLUSTER" --service "$svc" --task-definition "$arn" --query 'service.serviceName' --output text > /dev/null  # the desired count is not touched
+            echo "$svc: $arn" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Wait until the services are stable
+        run: aws ecs wait services-stable --cluster "$CLUSTER" --services $(echo "$SERVICES" | jq -r '.[]')
+
+      - name: The API answers (/health, and the Server header says nothing about the software)
+        run: |
+          set -uo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            code="$(curl -sS -o /dev/null -D "$RUNNER_TEMP/headers.txt" -w '%{http_code}' https://api.bookmarkqa.com/health || true)"
+            if [ "$code" = "200" ] && grep -qi '^server: server' "$RUNNER_TEMP/headers.txt"; then echo "health ok (attempt $attempt)"; exit 0; fi
+            echo "attempt $attempt: status $code"; sleep 10
+          done
+          echo "the API did not answer as expected"; cat "$RUNNER_TEMP/headers.txt" || true; exit 1
+
+      - name: Tag this commit as deployed
+        if: ${{ needs.plan.outputs.build == 'true' }}
+        run: |
+          git tag "deploy-$TAG" "$GITHUB_SHA"
+          git push origin "deploy-$TAG"

@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadImageScanResultsOfOurThreeImages",
+      "Effect": "Allow",
+      "Action": [
+        "ecr:DescribeImageScanFindings",
+        "ecr:DescribeImages"
+      ],
+      "Resource": [
+        "arn:aws:ecr:us-east-1:579432667635:repository/webpage-worker",
+        "arn:aws:ecr:us-east-1:579432667635:repository/webpage-ingest-api",
+        "arn:aws:ecr:us-east-1:579432667635:repository/webpage-query"
+      ]
+    }
+  ]
+}

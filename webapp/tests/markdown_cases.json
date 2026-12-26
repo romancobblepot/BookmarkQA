@@ -1,0 +1,2302 @@
+[
+ {
+  "group": "basics",
+  "input": "plain text",
+  "html": "<p>plain text</p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "Hello **bold** and *italic* and ***both***",
+  "html": "<p>Hello <strong>bold</strong> and <em>italic</em> and <em><strong>both</strong></em></p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "__bold__ and _italic_ and ___both___",
+  "html": "<p><strong>bold</strong> and <em>italic</em> and <em><strong>both</strong></em></p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "~~strike~~ and `code`",
+  "html": "<p><del>strike</del> and <code>code</code></p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "line one\nline two",
+  "html": "<p>line one<br>line two</p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "para one\n\npara two",
+  "html": "<p>para one</p><p>para two</p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "trailing two spaces  \nnext",
+  "html": "<p>trailing two spaces<br>next</p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "backslash break\\\nnext",
+  "html": "<p>backslash break<br>next</p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "**bold**text and text**bold**",
+  "html": "<p><strong>bold</strong>text and text<strong>bold</strong></p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "*a* *b* *c*",
+  "html": "<p><em>a</em> <em>b</em> <em>c</em></p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "**a** **b**",
+  "html": "<p><strong>a</strong> <strong>b</strong></p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "***bold italic***",
+  "html": "<p><em><strong>bold italic</strong></em></p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "**bold *nested italic* bold**",
+  "html": "<p><strong>bold <em>nested italic</em> bold</strong></p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "*italic **nested bold** italic*",
+  "html": "<p><em>italic <strong>nested bold</strong> italic</em></p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "unclosed **bold",
+  "html": "<p>unclosed **bold</p>",
+  "allow": [
+   "bold-marker"
+  ]
+ },
+ {
+  "group": "basics",
+  "input": "unclosed *italic",
+  "html": "<p>unclosed *italic</p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "unclosed `code",
+  "html": "<p>unclosed `code</p>",
+  "allow": [
+   "backtick"
+  ]
+ },
+ {
+  "group": "basics",
+  "input": "unclosed ~~strike",
+  "html": "<p>unclosed ~~strike</p>",
+  "allow": [
+   "strike-marker"
+  ]
+ },
+ {
+  "group": "basics",
+  "input": "****",
+  "html": "<hr>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "** **",
+  "html": "<hr>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "* *",
+  "html": "<ul><li><ul><li></li></ul></li></ul>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "_ _",
+  "html": "<p>_ _</p>",
+  "allow": []
+ },
+ {
+  "group": "basics",
+  "input": "a ** b ** c",
+  "html": "<p>a ** b ** c</p>",
+  "allow": [
+   "bold-marker"
+  ]
+ },
+ {
+  "group": "escapes",
+  "input": "\\*not italic\\*",
+  "html": "<p>*not italic*</p>",
+  "allow": [
+   "emphasis-marker"
+  ]
+ },
+ {
+  "group": "escapes",
+  "input": "\\*\\*not bold\\*\\*",
+  "html": "<p>**not bold**</p>",
+  "allow": [
+   "bold-marker"
+  ]
+ },
+ {
+  "group": "escapes",
+  "input": "\\`not code\\`",
+  "html": "<p>`not code`</p>",
+  "allow": [
+   "backtick"
+  ]
+ },
+ {
+  "group": "escapes",
+  "input": "\\# not heading",
+  "html": "<p># not heading</p>",
+  "allow": [
+   "heading-marker"
+  ]
+ },
+ {
+  "group": "escapes",
+  "input": "\\- not a list",
+  "html": "<p>- not a list</p>",
+  "allow": [
+   "bullet-marker"
+  ]
+ },
+ {
+  "group": "escapes",
+  "input": "1\\. not a list",
+  "html": "<p>1. not a list</p>",
+  "allow": [
+   "number-marker"
+  ]
+ },
+ {
+  "group": "escapes",
+  "input": "\\[not](a link)",
+  "html": "<p>[not](a link)</p>",
+  "allow": [
+   "link-syntax"
+  ]
+ },
+ {
+  "group": "escapes",
+  "input": "\\\\ backslash",
+  "html": "<p>\\ backslash</p>",
+  "allow": []
+ },
+ {
+  "group": "escapes",
+  "input": "\\a stays",
+  "html": "<p>\\a stays</p>",
+  "allow": []
+ },
+ {
+  "group": "escapes",
+  "input": "a \\_b\\_ c",
+  "html": "<p>a _b_ c</p>",
+  "allow": [
+   "emphasis-marker"
+  ]
+ },
+ {
+  "group": "escapes",
+  "input": "price \\$5",
+  "html": "<p>price $5</p>",
+  "allow": []
+ },
+ {
+  "group": "escapes",
+  "input": "\\<b\\>",
+  "html": "<p>&lt;b&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "escapes",
+  "input": "100\\% sure",
+  "html": "<p>100% sure</p>",
+  "allow": []
+ },
+ {
+  "group": "escapes",
+  "input": "tilde \\~\\~x\\~\\~",
+  "html": "<p>tilde ~~x~~</p>",
+  "allow": [
+   "strike-marker"
+  ]
+ },
+ {
+  "group": "specials",
+  "input": "a < b and c > d",
+  "html": "<p>a &lt; b and c &gt; d</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "5 > 3 && 2 < 4",
+  "html": "<p>5 &gt; 3 &amp;&amp; 2 &lt; 4</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "Tom & Jerry",
+  "html": "<p>Tom &amp; Jerry</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "AT&T and R&D",
+  "html": "<p>AT&amp;T and R&amp;D</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "&amp; &lt; &gt; &quot; &#39; &copy; &nbsp;|",
+  "html": "<p>&amp; &lt; &gt; \" ' ©  |</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "&#65;&#x42;&#67;",
+  "html": "<p>ABC</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "&unknown; &",
+  "html": "<p>&amp;unknown; &amp;</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "&#0; &#xD800; &#99999999;",
+  "html": "<p>� � &amp;#99999999;</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "<script>alert(1)</script>",
+  "html": "<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "specials",
+  "input": "<img src=x onerror=alert(1)>",
+  "html": "<p>&lt;img src=x onerror=alert(1)&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "specials",
+  "input": "<b>bold</b> <i>i</i>",
+  "html": "<p>&lt;b&gt;bold&lt;/b&gt; &lt;i&gt;i&lt;/i&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "specials",
+  "input": "<div class=\"x\">hi</div>",
+  "html": "<p>&lt;div class=\"x\"&gt;hi&lt;/div&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "specials",
+  "input": "<!-- comment -->",
+  "html": "<p>&lt;!-- comment --&gt;</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "<br> and <br/> and <BR />",
+  "html": "<p><br> and <br> and <br></p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "a<br>b",
+  "html": "<p>a<br>b</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "say \"quotes\" and 'single' and “curly” and ‘curly’",
+  "html": "<p>say \"quotes\" and 'single' and “curly” and ‘curly’</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "path C:\\Users\\me\\file.txt",
+  "html": "<p>path C:\\Users\\me\\file.txt</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "a/b/c and a\\b\\c",
+  "html": "<p>a/b/c and a\\b\\c</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "100% sure, 50% off",
+  "html": "<p>100% sure, 50% off</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "@mention #hashtag $var ^caret",
+  "html": "<p>@mention #hashtag $var ^caret</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "a | b | c",
+  "html": "<p>a | b | c</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "pipes || double",
+  "html": "<p>pipes || double</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "{ \"json\": [1, 2, {\"a\": null}] }",
+  "html": "<p>{ \"json\": [1, 2, {\"a\": null}] }</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "$$ x^2 + y^2 = z^2 $$",
+  "html": "<p>$$ x^2 + y^2 = z^2 $$</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "$5 and $10 total",
+  "html": "<p>$5 and $10 total</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "~5 items ~ 6",
+  "html": "<p>~5 items ~ 6</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "a ~ b ~ c",
+  "html": "<p>a ~ b ~ c</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "tilde ~~~ three",
+  "html": "<p>tilde ~~~ three</p>",
+  "allow": [
+   "strike-marker"
+  ]
+ },
+ {
+  "group": "specials",
+  "input": "email <me@example.com>",
+  "html": "<p>email me@example.com</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "email me@example.com plain",
+  "html": "<p>email me@example.com plain</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "null\u0000byte",
+  "html": "<p>nullbyte</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "tab\there",
+  "html": "<p>tab    here</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "bell\u0007char",
+  "html": "<p>bellchar</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "form\ffeed",
+  "html": "<p>formfeed</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "bidi ‮evil‬ text",
+  "html": "<p>bidi evil text</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "zero​width‍joiner",
+  "html": "<p>zero​width‍joiner</p>",
+  "allow": []
+ },
+ {
+  "group": "specials",
+  "input": "line separator",
+  "html": "<p>line separator</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "café résumé naïve façade",
+  "html": "<p>café résumé naïve façade</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "Ünïcödé ñ ß ø å æ œ",
+  "html": "<p>Ünïcödé ñ ß ø å æ œ</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "日本語のテキスト **太字** と *斜体*",
+  "html": "<p>日本語のテキスト <strong>太字</strong> と <em>斜体</em></p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "中文，**加粗**，和_斜体_。",
+  "html": "<p>中文，<strong>加粗</strong>，和<em>斜体</em>。</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "**「中文」**很好",
+  "html": "<p><strong>「中文」</strong>很好</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "*“引用”*后面",
+  "html": "<p><em>“引用”</em>后面</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "한국어 **굵게** 텍스트",
+  "html": "<p>한국어 <strong>굵게</strong> 텍스트</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "مرحبا **بالعالم** هذا نص عربي",
+  "html": "<p>مرحبا <strong>بالعالم</strong> هذا نص عربي</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "שלום **עולם** זה טקסט עברי",
+  "html": "<p>שלום <strong>עולם</strong> זה טקסט עברי</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "Mixed English and עברית and العربية together",
+  "html": "<p>Mixed English and עברית and العربية together</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "हिन्दी **पाठ** यहाँ",
+  "html": "<p>हिन्दी <strong>पाठ</strong> यहाँ</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "ไทย **ตัวหนา** ข้อความ",
+  "html": "<p>ไทย <strong>ตัวหนา</strong> ข้อความ</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "Ελληνικά **έντονα** κείμενο",
+  "html": "<p>Ελληνικά <strong>έντονα</strong> κείμενο</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "Русский **жирный** текст",
+  "html": "<p>Русский <strong>жирный</strong> текст</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "emoji 😀 **😀 bold** 🎉",
+  "html": "<p>emoji 😀 <strong>😀 bold</strong> 🎉</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "family 👨‍👩‍👧‍👦 and flag 🇮🇳 and skin 👍🏽",
+  "html": "<p>family 👨‍👩‍👧‍👦 and flag 🇮🇳 and skin 👍🏽</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "keycap 1️⃣ 2️⃣ #️⃣",
+  "html": "<p>keycap 1️⃣ 2️⃣ #️⃣</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "**🎉**party",
+  "html": "<p><strong>🎉</strong>party</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "a**🎉**b",
+  "html": "<p>a<strong>🎉</strong>b</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "combining é and ä and ñ",
+  "html": "<p>combining é and ä and ñ</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "**é**",
+  "html": "<p><strong>é</strong></p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "zalgo t̸̢̛e̷x̶t̵",
+  "html": "<p>zalgo t̸̢̛e̷x̶t̵</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "text with NBSP between",
+  "html": "<p>text with NBSP between</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "ideographic　space",
+  "html": "<p>ideographic　space</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "full-width ＡＢＣ １２３ ！？",
+  "html": "<p>full-width ＡＢＣ １２３ ！？</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "**ＡＢＣ**",
+  "html": "<p><strong>ＡＢＣ</strong></p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "mathematical 𝐁𝐨𝐥𝐝 𝘐𝘵𝘢𝘭𝘪𝘤 𝓢𝓬𝓻𝓲𝓹𝓽 𝕯𝖔𝖚𝖇𝖑𝖊 𝚖𝚘𝚗𝚘",
+  "html": "<p>mathematical 𝐁𝐨𝐥𝐝 𝘐𝘵𝘢𝘭𝘪𝘤 𝓢𝓬𝓻𝓲𝓹𝓽 𝕯𝖔𝖚𝖇𝖑𝖊 𝚖𝚘𝚗𝚘</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "**𝐁𝐨𝐥𝐝** and _𝘐𝘵𝘢𝘭𝘪𝘤_",
+  "html": "<p><strong>𝐁𝐨𝐥𝐝</strong> and <em>𝘐𝘵𝘢𝘭𝘪𝘤</em></p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "small caps ᴀʙᴄᴅ ꜱᴍᴀʟʟ",
+  "html": "<p>small caps ᴀʙᴄᴅ ꜱᴍᴀʟʟ</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "circled ⓐⓑⓒ ①②③",
+  "html": "<p>circled ⓐⓑⓒ ①②③</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "superscript x² y³ H₂O",
+  "html": "<p>superscript x² y³ H₂O</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "fractions ½ ¼ ¾ ⅓",
+  "html": "<p>fractions ½ ¼ ¾ ⅓</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "symbols ™ © ® § ¶ † ‡ • … — –",
+  "html": "<p>symbols ™ © ® § ¶ † ‡ • … — –</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "arrows → ← ↑ ↓ ⇒ ⇔",
+  "html": "<p>arrows → ← ↑ ↓ ⇒ ⇔</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "math ∑ ∫ √ ∞ ≠ ≤ ≥ ± × ÷ π",
+  "html": "<p>math ∑ ∫ √ ∞ ≠ ≤ ≥ ± × ÷ π</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "currency € £ ¥ ₹ ₿ ¢",
+  "html": "<p>currency € £ ¥ ₹ ₿ ¢</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "**bold** — dash – en … ellipsis",
+  "html": "<p><strong>bold</strong> — dash – en … ellipsis</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "“**quoted bold**”",
+  "html": "<p>“<strong>quoted bold</strong>”</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "(**paren bold**)",
+  "html": "<p>(<strong>paren bold</strong>)</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "«**guillemets**»",
+  "html": "<p>«<strong>guillemets</strong>»</p>",
+  "allow": []
+ },
+ {
+  "group": "unicode",
+  "input": "¿**spanish**? ¡**yes**!",
+  "html": "<p>¿<strong>spanish</strong>? ¡<strong>yes</strong>!</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "1,234.56 and 1.234,56 and 1 234,56",
+  "html": "<p>1,234.56 and 1.234,56 and 1 234,56</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "1.5e10 and 2E-3 and 0x1F and 0b101",
+  "html": "<p>1.5e10 and 2E-3 and 0x1F and 0b101</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "3/4 and 22/7 and 1/0",
+  "html": "<p>3/4 and 22/7 and 1/0</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "2^10 = 1024 and 10**3",
+  "html": "<p>2^10 = 1024 and 10**3</p>",
+  "allow": [
+   "bold-marker"
+  ]
+ },
+ {
+  "group": "numbers",
+  "input": "1_000_000 and 1__0",
+  "html": "<p>1_000_000 and 1__0</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "2024-12-24 and 24/12/2024 and 12.24.2024",
+  "html": "<p>2024-12-24 and 24/12/2024 and 12.24.2024</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "version 1.2.3 and v10.0.0-rc.1",
+  "html": "<p>version 1.2.3 and v10.0.0-rc.1</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "50% and 12.5% and -3% and +7%",
+  "html": "<p>50% and 12.5% and -3% and +7%</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "$1,299.99 and €5,00 and £3.50",
+  "html": "<p>$1,299.99 and €5,00 and £3.50</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "phone +1 (555) 123-4567 and 555.123.4567",
+  "html": "<p>phone +1 (555) 123-4567 and 555.123.4567</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "time 10:30:45 and 3:05 PM",
+  "html": "<p>time 10:30:45 and 3:05 PM</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "IP 192.168.1.1 and ::1",
+  "html": "<p>IP 192.168.1.1 and ::1</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "coords 12.97° N, 77.59° E",
+  "html": "<p>coords 12.97° N, 77.59° E</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "range 1-10 and 1–10 and 1—10",
+  "html": "<p>range 1-10 and 1–10 and 1—10</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "2*3*4=24",
+  "html": "<p>2*3*4=24</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "2 * 3 * 4 = 24",
+  "html": "<p>2 * 3 * 4 = 24</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "a*b*c",
+  "html": "<p>a<em>b</em>c</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "x*y",
+  "html": "<p>x*y</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "5*5",
+  "html": "<p>5*5</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "3 * 4",
+  "html": "<p>3 * 4</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "1+1=2",
+  "html": "<p>1+1=2</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "-5 and +5 and --5",
+  "html": "<p>-5 and +5 and --5</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "0.1+0.2",
+  "html": "<p>0.1+0.2</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "#1 and #2 and #10",
+  "html": "<p>#1 and #2 and #10</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "No. 5",
+  "html": "<p>No. 5</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "100,000,000",
+  "html": "<p>100,000,000</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "007 and 0.50 and 00.5",
+  "html": "<p>007 and 0.50 and 00.5</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "1. item one\n2. item two\n10. item ten",
+  "html": "<ol><li>item one</li><li>item two</li><li>item ten</li></ol>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "1) one\n2) two",
+  "html": "<ol><li>one</li><li>two</li></ol>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "3. starts at three\n4. next",
+  "html": "<ol start=\"3\"><li>starts at three</li><li>next</li></ol>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "0. zero\n1. one",
+  "html": "<ol start=\"0\"><li>zero</li><li>one</li></ol>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "2024. A year at the start",
+  "html": "<ol start=\"2024\"><li>A year at the start</li></ol>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "The year was\n2024. Good",
+  "html": "<p>The year was<br>2024. Good</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "In 1999. Then",
+  "html": "<p>In 1999. Then</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "1.5 is not a list",
+  "html": "<p>1.5 is not a list</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "1 . spaced",
+  "html": "<p>1 . spaced</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "- 1. nested number",
+  "html": "<ul><li><ol><li>nested number</li></ol></li></ul>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "- item\n- 42\n- 3.14",
+  "html": "<ul><li>item</li><li>42</li><li>3.14</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "| n | v |\n|---|---|\n| 1 | 1,000.50 |\n| 2 | -0.5% |",
+  "html": "<div class=\"table-wrap\"><table><thead><tr><th>n</th><th>v</th></tr></thead><tbody><tr><td>1</td><td>1,000.50</td></tr><tr><td>2</td><td>-0.5%</td></tr></tbody></table></div>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "Total: **$1,234.56** (12.5%)",
+  "html": "<p>Total: <strong>$1,234.56</strong> (12.5%)</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "**1.** bold number dot",
+  "html": "<p><strong>1.</strong> bold number dot</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "**1,000** items",
+  "html": "<p><strong>1,000</strong> items</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "_2024_ year",
+  "html": "<p><em>2024</em> year</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "*3.14*",
+  "html": "<p><em>3.14</em></p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "snake_case_name and __init__ and _private and trailing_",
+  "html": "<p>snake_case_name and <strong>init</strong> and <em>private and trailing</em></p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "a_b_c_d",
+  "html": "<p>a_b_c_d</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "file_name.txt and my_file_v2.py",
+  "html": "<p>file_name.txt and my_file_v2.py</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "CONSTANT_CASE_NAME",
+  "html": "<p>CONSTANT_CASE_NAME</p>",
+  "allow": []
+ },
+ {
+  "group": "numbers",
+  "input": "2_3_4",
+  "html": "<p>2_3_4</p>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- a\n- b\n- c",
+  "html": "<ul><li>a</li><li>b</li><li>c</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "* a\n* b",
+  "html": "<ul><li>a</li><li>b</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "+ a\n+ b",
+  "html": "<ul><li>a</li><li>b</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- a\n  - b\n    - c",
+  "html": "<ul><li>a<ul><li>b<ul><li>c</li></ul></li></ul></li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- a\n    - b (four spaces)",
+  "html": "<ul><li>a<ul><li>b (four spaces)</li></ul></li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- a\n - b (one space)",
+  "html": "<ul><li>a<ul><li>b (one space)</li></ul></li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "1. a\n   - b\n   - c\n2. d",
+  "html": "<ol><li>a<ul><li>b</li><li>c</li></ul></li><li>d</li></ol>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "1. a\n  - b (two spaces under number)\n2. d",
+  "html": "<ol><li>a<ul><li>b (two spaces under number)</li></ul></li><li>d</li></ol>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- a\n\n- b\n\n- c",
+  "html": "<ul><li><p>a</p></li><li><p>b</p></li><li><p>c</p></li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- a\n- b\n\nparagraph after",
+  "html": "<ul><li>a</li><li>b</li></ul><p>paragraph after</p>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- a\n  continued line\n- b",
+  "html": "<ul><li>a<br>continued line</li><li>b</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- a\nlazy continuation\n- b",
+  "html": "<ul><li>a<br>lazy continuation</li><li>b</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- [ ] todo\n- [x] done\n- [X] done too",
+  "html": "<ul><li>☐ todo</li><li>☑ done</li><li>☑ done too</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- **bold** item\n- `code` item\n- [link](https://example.com) item",
+  "html": "<ul><li><strong>bold</strong> item</li><li><code>code</code> item</li><li><a href=\"https://example.com/\">link</a> item</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "-\n- empty first",
+  "html": "<ul><li></li><li>empty first</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- \n  content next line",
+  "html": "<ul><li>content next line</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- a\n\n  second paragraph in a\n- b",
+  "html": "<ul><li>a<br>second paragraph in a</li><li>b</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- item\n  ```js\n  code in item\n  ```\n- next",
+  "html": "<ul><li>item<pre><code class=\"language-js\">code in item</code></pre></li><li>next</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "1. one\n1. one again\n1. and again",
+  "html": "<ol><li>one</li><li>one again</li><li>and again</li></ol>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "5. five\n6. six",
+  "html": "<ol start=\"5\"><li>five</li><li>six</li></ol>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- a\n* b\n+ c",
+  "html": "<ul><li>a</li></ul><ul><li>b</li></ul><ul><li>c</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "text\n- list right after text",
+  "html": "<p>text</p><ul><li>list right after text</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "text\n1. numbered right after text",
+  "html": "<p>text</p><ol><li>numbered right after text</li></ol>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "text\n2. not interrupt",
+  "html": "<p>text<br>2. not interrupt</p>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- a\n- b\n1. c",
+  "html": "<ul><li>a</li><li>b</li></ul><ol><li>c</li></ol>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- a\n\n\n- b",
+  "html": "<ul><li><p>a</p></li><li><p>b</p></li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "* * *\n- a",
+  "html": "<hr><ul><li>a</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- - -",
+  "html": "<hr>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- - a",
+  "html": "<ul><li><ul><li>a</li></ul></li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- Item with trailing colon:\n  - sub one\n  - sub two\n- Next",
+  "html": "<ul><li>Item with trailing colon:<ul><li>sub one</li><li>sub two</li></ul></li><li>Next</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "1. **Step one:** do this\n2. **Step two:** do that\n   - detail\n3. **Step three**",
+  "html": "<ol><li><strong>Step one:</strong> do this</li><li><strong>Step two:</strong> do that<ul><li>detail</li></ul></li><li><strong>Step three</strong></li></ol>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "- a\n  1. b\n  2. c",
+  "html": "<ul><li>a<ol><li>b</li><li>c</li></ol></li></ul>",
+  "allow": []
+ },
+ {
+  "group": "lists",
+  "input": "10. ten\n11. eleven",
+  "html": "<ol start=\"10\"><li>ten</li><li>eleven</li></ol>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "# H1\n## H2\n### H3\n#### H4\n##### H5\n###### H6",
+  "html": "<h1>H1</h1><h2>H2</h2><h3>H3</h3><h4>H4</h4><h5>H5</h5><h6>H6</h6>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "####### seven hashes",
+  "html": "<p>####### seven hashes</p>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "#nospace",
+  "html": "<p>#nospace</p>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "# trailing hashes ##",
+  "html": "<h1>trailing hashes</h1>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "# C# language",
+  "html": "<h1>C# language</h1>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "#",
+  "html": "<h1></h1>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "# ",
+  "html": "<h1></h1>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "## **bold** heading",
+  "html": "<h2><strong>bold</strong> heading</h2>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "# heading\ntext right after",
+  "html": "<h1>heading</h1><p>text right after</p>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "text\n# heading right after",
+  "html": "<p>text</p><h1>heading right after</h1>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "> quote",
+  "html": "<blockquote><p>quote</p></blockquote>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "> quote\n> second line",
+  "html": "<blockquote><p>quote<br>second line</p></blockquote>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "> quote\nlazy line",
+  "html": "<blockquote><p>quote<br>lazy line</p></blockquote>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "> a\n>\n> b",
+  "html": "<blockquote><p>a</p><p>b</p></blockquote>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "> > nested",
+  "html": "<blockquote><blockquote><p>nested</p></blockquote></blockquote>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "> - list in quote\n> - b",
+  "html": "<blockquote><ul><li>list in quote</li><li>b</li></ul></blockquote>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "> # heading in quote",
+  "html": "<blockquote><h1>heading in quote</h1></blockquote>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": ">no space",
+  "html": "<blockquote><p>no space</p></blockquote>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "a > b not a quote",
+  "html": "<p>a &gt; b not a quote</p>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "```\ncode\n```",
+  "html": "<pre><code>code</code></pre>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "```js\nconst a = 1;\n```",
+  "html": "<pre><code class=\"language-js\">const a = 1;</code></pre>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "```python title=x\nprint('hi')\n```",
+  "html": "<pre><code class=\"language-python\">print('hi')</code></pre>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "~~~\ntilde fence\n~~~",
+  "html": "<pre><code>tilde fence</code></pre>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "```\nunclosed fence",
+  "html": "<pre><code>unclosed fence</code></pre>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "````\n```\nnested fence text\n```\n````",
+  "html": "<pre><code>```\nnested fence text\n```</code></pre>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "```\n**not bold** `not code` # not heading\n```",
+  "html": "<pre><code>**not bold** `not code` # not heading</code></pre>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "``` js \nspaced info\n```",
+  "html": "<pre><code class=\"language-js\">spaced info</code></pre>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "```js\n\n```",
+  "html": "<pre><code class=\"language-js\"></code></pre>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "```\n\n\n```",
+  "html": "<pre><code>\n</code></pre>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "```<script>\nx\n```",
+  "html": "<pre><code>x</code></pre>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "```js!!!\nx\n```",
+  "html": "<pre><code>x</code></pre>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "  ```\n  indented fence\n  ```",
+  "html": "<pre><code>indented fence</code></pre>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "text\n```\ncode right after text\n```\nafter",
+  "html": "<p>text</p><pre><code>code right after text</code></pre><p>after</p>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "---",
+  "html": "<hr>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "***",
+  "html": "<hr>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "___",
+  "html": "<hr>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "- - -\ntext",
+  "html": "<hr><p>text</p>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "text\n---\nmore",
+  "html": "<p>text</p><hr><p>more</p>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "a\n\n---\n\nb",
+  "html": "<p>a</p><hr><p>b</p>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "--",
+  "html": "<p>--</p>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "----------",
+  "html": "<hr>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "* * *",
+  "html": "<hr>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "| a | b |\n|---|---|\n| 1 | 2 |",
+  "html": "<div class=\"table-wrap\"><table><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></div>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "a | b\n--|--\n1 | 2",
+  "html": "<div class=\"table-wrap\"><table><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></div>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "| a | b |\n|:--|--:|\n| left | right |",
+  "html": "<div class=\"table-wrap\"><table><thead><tr><th class=\"align-left\">a</th><th class=\"align-right\">b</th></tr></thead><tbody><tr><td class=\"align-left\">left</td><td class=\"align-right\">right</td></tr></tbody></table></div>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "| a | b | c |\n|:-:|---|---|\n| 1 | 2 |",
+  "html": "<div class=\"table-wrap\"><table><thead><tr><th class=\"align-center\">a</th><th>b</th><th>c</th></tr></thead><tbody><tr><td class=\"align-center\">1</td><td>2</td><td></td></tr></tbody></table></div>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "| a | b |\n|---|---|\n| 1 | 2 | 3 |",
+  "html": "<div class=\"table-wrap\"><table><thead><tr><th>a</th><th>b</th><th></th></tr></thead><tbody><tr><td>1</td><td>2</td><td>3</td></tr></tbody></table></div>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "| a | b |\n|---|---|",
+  "html": "<div class=\"table-wrap\"><table><thead><tr><th>a</th><th>b</th></tr></thead></table></div>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "| a | b |\n| 1 | 2 |",
+  "html": "<p>| a | b |<br>| 1 | 2 |</p>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "| a |\n|---|\n| only |",
+  "html": "<div class=\"table-wrap\"><table><thead><tr><th>a</th></tr></thead><tbody><tr><td>only</td></tr></tbody></table></div>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "text\n| a | b |\n|---|---|\n| 1 | 2 |\nafter",
+  "html": "<p>text</p><div class=\"table-wrap\"><table><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></div><p>after</p>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "| a | b |\n|---|---|\n| `x\\|y` | z\\|w |",
+  "html": "<div class=\"table-wrap\"><table><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td><code>x|y</code></td><td>z|w</td></tr></tbody></table></div>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "| **bold** | _it_ | `c` |\n|---|---|---|\n| [l](https://e.com) | ~~s~~ | a<br>b |",
+  "html": "<div class=\"table-wrap\"><table><thead><tr><th><strong>bold</strong></th><th><em>it</em></th><th><code>c</code></th></tr></thead><tbody><tr><td><a href=\"https://e.com/\">l</a></td><td><del>s</del></td><td>a<br>b</td></tr></tbody></table></div>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "|---|---|",
+  "html": "<p>|---|---|</p>",
+  "allow": [
+   "table-rule"
+  ]
+ },
+ {
+  "group": "blocks",
+  "input": "| a | b |\n|-|-|\n| 1 | 2 |",
+  "html": "<div class=\"table-wrap\"><table><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></div>",
+  "allow": []
+ },
+ {
+  "group": "blocks",
+  "input": "| 号 | 名前 |\n|---|---|\n| １ | 日本 |",
+  "html": "<div class=\"table-wrap\"><table><thead><tr><th>号</th><th>名前</th></tr></thead><tbody><tr><td>１</td><td>日本</td></tr></tbody></table></div>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[docs](https://example.com)",
+  "html": "<p><a href=\"https://example.com/\">docs</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[docs](https://example.com/a_b_c?x=1&y=2#frag)",
+  "html": "<p><a href=\"https://example.com/a_b_c?x=1&amp;y=2#frag\">docs</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[with title](https://example.com \"Title\")",
+  "html": "<p><a href=\"https://example.com/\">with title</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[angle](<https://example.com/a b>)",
+  "html": "<p>angle</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[parens](https://example.com/a_(b))",
+  "html": "<p><a href=\"https://example.com/a_(b)\">parens</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[nested [brackets]](https://example.com)",
+  "html": "<p><a href=\"https://example.com/\">nested [brackets]</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[**bold link**](https://example.com)",
+  "html": "<p><a href=\"https://example.com/\"><strong>bold link</strong></a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[`code link`](https://example.com)",
+  "html": "<p><a href=\"https://example.com/\"><code>code link</code></a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "![image](https://example.com/i.png)",
+  "html": "<p><a href=\"https://example.com/i.png\">image</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "![](https://example.com/i.png)",
+  "html": "<p><a href=\"https://example.com/i.png\">https://example.com/i.png</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[](https://example.com)",
+  "html": "<p><a href=\"https://example.com/\">https://example.com</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "https://example.com/path",
+  "html": "<p><a href=\"https://example.com/path\">https://example.com/path</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "see https://example.com/path, then",
+  "html": "<p>see <a href=\"https://example.com/path\">https://example.com/path</a>, then</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "(https://example.com/path)",
+  "html": "<p>(<a href=\"https://example.com/path\">https://example.com/path</a>)</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "https://example.com/path).",
+  "html": "<p><a href=\"https://example.com/path\">https://example.com/path</a>).</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "https://example.com/a_b_c_",
+  "html": "<p><a href=\"https://example.com/a_b_c\">https://example.com/a_b_c</a>_</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "**https://example.com**",
+  "html": "<p><strong><a href=\"https://example.com/\">https://example.com</a></strong></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "_https://example.com_",
+  "html": "<p><em><a href=\"https://example.com/\">https://example.com</a></em></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "https://example.com/wiki/Foo_(bar)",
+  "html": "<p><a href=\"https://example.com/wiki/Foo_(bar)\">https://example.com/wiki/Foo_(bar)</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "http://example.com and HTTPS://EXAMPLE.COM",
+  "html": "<p><a href=\"http://example.com/\">http://example.com</a> and <a href=\"https://example.com/\">HTTPS://EXAMPLE.COM</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "xhttps://example.com",
+  "html": "<p>xhttps://example.com</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "https://",
+  "html": "<p>https://</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "https://exa mple.com",
+  "html": "<p><a href=\"https://exa/\">https://exa</a> mple.com</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "www.example.com",
+  "html": "<p>www.example.com</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "example.com",
+  "html": "<p>example.com</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "ftp://example.com",
+  "html": "<p>ftp://example.com</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "https://example.com/日本語",
+  "html": "<p><a href=\"https://example.com/%E6%97%A5%E6%9C%AC%E8%AA%9E\">https://example.com/日本語</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "https://例え.jp/パス",
+  "html": "<p><a href=\"https://xn--r8jz45g.jp/%E3%83%91%E3%82%B9\">https://例え.jp/パス</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "https://example.com/?q=a+b&r=%20",
+  "html": "<p><a href=\"https://example.com/?q=a+b&amp;r=%20\">https://example.com/?q=a+b&amp;r=%20</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[bad](javascript:alert(1))",
+  "html": "<p>bad</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[bad](JaVaScRiPt:alert(1))",
+  "html": "<p>bad</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[bad](java\tscript:alert(1))",
+  "html": "<p>[bad](java    script:alert(1))</p>",
+  "allow": [
+   "link-syntax"
+  ]
+ },
+ {
+  "group": "links",
+  "input": "[bad](data:text/html,<script>alert(1)</script>)",
+  "html": "<p>bad</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[bad](vbscript:x)",
+  "html": "<p>bad</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[bad](//evil.com)",
+  "html": "<p>bad</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[bad](/relative)",
+  "html": "<p>bad</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[bad](mailto:me@example.com)",
+  "html": "<p>bad</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[bad](https://user:pass@evil.com)",
+  "html": "<p>bad</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[bad](https://google.com@evil.com)",
+  "html": "<p>bad</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[bad](https://)",
+  "html": "<p>bad</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[bad]( )",
+  "html": "<p>bad</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[bad](https://example.com‮evil)",
+  "html": "<p><a href=\"https://example.comevil/\">bad</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[bad](https://example.com/​)",
+  "html": "<p>bad</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "<javascript:alert(1)>",
+  "html": "<p>javascript:alert(1)</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "<https://example.com>",
+  "html": "<p><a href=\"https://example.com/\">https://example.com</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "<ftp://x.com>",
+  "html": "<p>ftp://x.com</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[a](https://example.com) and [b](https://example.org)",
+  "html": "<p><a href=\"https://example.com/\">a</a> and <a href=\"https://example.org/\">b</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[unclosed](https://example.com",
+  "html": "<p>[unclosed](<a href=\"https://example.com/\">https://example.com</a></p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[unclosed link text](",
+  "html": "<p>[unclosed link text](</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[just brackets]",
+  "html": "<p>[just brackets]</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[x] [y]",
+  "html": "<p>[x] [y]</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "a [b] c",
+  "html": "<p>a [b] c</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "Source: [Guide to Rust](https://doc.rust-lang.org/book/ch01-00-getting-started.html) (accessed 2024)",
+  "html": "<p>Source: <a href=\"https://doc.rust-lang.org/book/ch01-00-getting-started.html\">Guide to Rust</a> (accessed 2024)</p>",
+  "allow": []
+ },
+ {
+  "group": "links",
+  "input": "[link](https://example.com) **bold** [link2](https://example.org)",
+  "html": "<p><a href=\"https://example.com/\">link</a> <strong>bold</strong> <a href=\"https://example.org/\">link2</a></p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "<script>alert(document.cookie)</script>",
+  "html": "<p>&lt;script&gt;alert(document.cookie)&lt;/script&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "**<script>alert(1)</script>**",
+  "html": "<p><strong>&lt;script&gt;alert(1)&lt;/script&gt;</strong></p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "[<script>](https://example.com)",
+  "html": "<p><a href=\"https://example.com/\">&lt;script&gt;</a></p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "`<script>`",
+  "html": "<p><code>&lt;script&gt;</code></p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "```\n<script>alert(1)</script>\n```",
+  "html": "<pre><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></pre>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "<iframe src=\"javascript:alert(1)\"></iframe>",
+  "html": "<p>&lt;iframe src=\"javascript:alert(1)\"&gt;&lt;/iframe&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "<a href=\"javascript:alert(1)\">x</a>",
+  "html": "<p>&lt;a href=\"javascript:alert(1)\"&gt;x&lt;/a&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "<svg onload=alert(1)>",
+  "html": "<p>&lt;svg onload=alert(1)&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "<style>body{display:none}</style>",
+  "html": "<p>&lt;style&gt;body{display:none}&lt;/style&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "<meta http-equiv=refresh content=0;url=https://evil.com>",
+  "html": "<p>&lt;meta http-equiv=refresh content=0;url=https://evil.com&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "<form action=https://evil.com><input name=x></form>",
+  "html": "<p>&lt;form action=https://evil.com&gt;&lt;input name=x&gt;&lt;/form&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "[x](https://example.com \"<script>\")",
+  "html": "<p><a href=\"https://example.com/\">x</a></p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "![x](https://evil.com/track.png)",
+  "html": "<p><a href=\"https://evil.com/track.png\">x</a></p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "![x](javascript:alert(1))",
+  "html": "<p>x</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "&lt;script&gt;alert(1)&lt;/script&gt;",
+  "html": "<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "&#60;script&#62;alert(1)&#60;/script&#62;",
+  "html": "<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "&#x3C;script&#x3E;",
+  "html": "<p>&lt;script&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "\\<script\\>",
+  "html": "<p>&lt;script&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "<scr<script>ipt>alert(1)</scr</script>ipt>",
+  "html": "<p>&lt;scr&lt;script&gt;ipt&gt;alert(1)&lt;/scr&lt;/script&gt;ipt&gt;</p>",
+  "allow": [
+   "html-tag"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "[a]((((((((((((((((((((((((((((((((((((((((((((((((((",
+  "html": "<p>[a]((((((((((((((((((((((((((((((((((((((((((((((((((</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "********************************************************************************************************************************************************************************************************",
+  "html": "<hr>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "________________________________________________________________________________________________________________________________________________________________________________________________________",
+  "html": "<hr>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````",
+  "html": "<pre><code></code></pre>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[x](https://e.com)](https://e.com)](https://e.com)",
+  "html": "<p>[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[<a href=\"https://e.com/\">x</a></p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > deep",
+  "html": "<blockquote><blockquote><blockquote><blockquote><blockquote><blockquote><p>&gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; deep</p></blockquote></blockquote></blockquote></blockquote></blockquote></blockquote>",
+  "allow": [
+   "quote-marker"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - deep",
+  "html": "<ul><li><ul><li><ul><li><ul><li><ul><li><ul><li>- - - - - - - - - - - - - - - - - - - - - - - - deep</li></ul></li></ul></li></ul></li></ul></li></ul></li></ul>",
+  "allow": [
+   "bullet-marker"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "                                                                                - deep indent",
+  "html": "<ul><li>deep indent</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "html": "<p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "**a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a**",
+  "html": "<p><strong>a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a</strong></p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "| a |\n|---|\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n| x |\n",
+  "html": "<div class=\"table-wrap\"><table><thead><tr><th>a</th></tr></thead><tbody><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr><tr><td>x</td></tr></tbody></table></div>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "﻿BOM at start",
+  "html": "<p>﻿BOM at start</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "\u0000\u0001\u0002 controls",
+  "html": "<p>controls</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "\\",
+  "html": "<p>\\</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "\\\\",
+  "html": "<p>\\</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "`",
+  "html": "<p>`</p>",
+  "allow": [
+   "backtick"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "``",
+  "html": "<p>``</p>",
+  "allow": [
+   "backtick"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "```",
+  "html": "<pre><code></code></pre>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "[",
+  "html": "<p>[</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "]",
+  "html": "<p>]</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "(",
+  "html": "<p>(</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": ")",
+  "html": "<p>)</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "<",
+  "html": "<p>&lt;</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": ">",
+  "html": "<blockquote></blockquote>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "&",
+  "html": "<p>&amp;</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "|",
+  "html": "<p>|</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "!",
+  "html": "<p>!</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "!!",
+  "html": "<p>!!</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "![",
+  "html": "<p>![</p>",
+  "allow": [
+   "image-syntax"
+  ]
+ },
+ {
+  "group": "hostile",
+  "input": "*",
+  "html": "<ul><li></li></ul>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "_",
+  "html": "<p>_</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "~",
+  "html": "<p>~</p>",
+  "allow": []
+ },
+ {
+  "group": "hostile",
+  "input": "~~",
+  "html": "<p>~~</p>",
+  "allow": [
+   "strike-marker"
+  ]
+ },
+ {
+  "group": "combos",
+  "input": "# Résumé of **Café** — 2024 (50%)\n\n- Total: **$1,234.56** → ✅\n- Next: _snake_case_ & `code_with_underscores`\n- 日本語 **太字** ok",
+  "html": "<h1>Résumé of <strong>Café</strong> — 2024 (50%)</h1><ul><li>Total: <strong>$1,234.56</strong> → ✅</li><li>Next: <em>snake_case</em> &amp; <code>code_with_underscores</code></li><li>日本語 <strong>太字</strong> ok</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "combos",
+  "input": "| Item | Price | Note |\n|:--|--:|:-:|\n| **Café** ☕ | $4.50 | _hot_ |\n| 日本茶 | ¥500 | `tea_1` |\n| 𝐁𝐨𝐥𝐝 | €3,00 | a<br>b |",
+  "html": "<div class=\"table-wrap\"><table><thead><tr><th class=\"align-left\">Item</th><th class=\"align-right\">Price</th><th class=\"align-center\">Note</th></tr></thead><tbody><tr><td class=\"align-left\"><strong>Café</strong> ☕</td><td class=\"align-right\">$4.50</td><td class=\"align-center\"><em>hot</em></td></tr><tr><td class=\"align-left\">日本茶</td><td class=\"align-right\">¥500</td><td class=\"align-center\"><code>tea_1</code></td></tr><tr><td class=\"align-left\">𝐁𝐨𝐥𝐝</td><td class=\"align-right\">€3,00</td><td class=\"align-center\">a<br>b</td></tr></tbody></table></div>",
+  "allow": []
+ },
+ {
+  "group": "combos",
+  "input": "1. **First (50%)**: see [docs](https://example.com/a_b) & https://example.org/x_y.\n   - sub *one* with `a|b`\n   - sub ~~two~~\n2. Second: 3*4*5 = 60, 2^10 = 1024\n\n> Quote with **bold**, 日本語, and emoji 😀\n\n```js\nconst x = a * b * c; // **not bold**\n```",
+  "html": "<ol><li><strong>First (50%)</strong>: see <a href=\"https://example.com/a_b\">docs</a> &amp; <a href=\"https://example.org/x_y\">https://example.org/x_y</a>.<ul><li>sub <em>one</em> with <code>a|b</code></li><li>sub <del>two</del></li></ul></li><li>Second: 3*4*5 = 60, 2^10 = 1024</li></ol><blockquote><p>Quote with <strong>bold</strong>, 日本語, and emoji 😀</p></blockquote><pre><code class=\"language-js\">const x = a * b * c; // **not bold**</code></pre>",
+  "allow": []
+ },
+ {
+  "group": "combos",
+  "input": "Answer: The price is **$1,299.99** (about 12.5% off) — see [Pricing](https://example.com/pricing_page).\n\nSources:\n- [A](https://a.example.com)\n- [B](https://b.example.com)",
+  "html": "<p>Answer: The price is <strong>$1,299.99</strong> (about 12.5% off) — see <a href=\"https://example.com/pricing_page\">Pricing</a>.</p><p>Sources:</p><ul><li><a href=\"https://a.example.com/\">A</a></li><li><a href=\"https://b.example.com/\">B</a></li></ul>",
+  "allow": []
+ },
+ {
+  "group": "combos",
+  "input": "**Note:** snake_case_name, __dunder__, and 2*3*4 are shown as typed; `**` inside code stays.",
+  "html": "<p><strong>Note:</strong> snake_case_name, <strong>dunder</strong>, and 2*3*4 are shown as typed; <code>**</code> inside code stays.</p>",
+  "allow": []
+ },
+ {
+  "group": "combos",
+  "input": "مرحبا **بالعالم** 123 — English **bold** — עברית _נטוי_ — 日本語 `コード`",
+  "html": "<p>مرحبا <strong>بالعالم</strong> 123 — English <strong>bold</strong> — עברית <em>נטוי</em> — 日本語 <code>コード</code></p>",
+  "allow": []
+ },
+ {
+  "group": "combos",
+  "input": "- **Name:** café ☕\n- **Qty:** 1,000\n- **Link:** <https://example.com/x_y_z>\n- **Tags:** #a #b_c",
+  "html": "<ul><li><strong>Name:</strong> café ☕</li><li><strong>Qty:</strong> 1,000</li><li><strong>Link:</strong> <a href=\"https://example.com/x_y_z\">https://example.com/x_y_z</a></li><li><strong>Tags:</strong> #a #b_c</li></ul>",
+  "allow": []
+ },
+ {
+  "group": "combos",
+  "input": "Intro line\n\n## Section\n\nText with a footnote[^1] and a ref [text][ref] and ![alt][img].\n\n[^1]: note\n[ref]: https://example.com",
+  "html": "<p>Intro line</p><h2>Section</h2><p>Text with a footnote[1] and a ref <a href=\"https://example.com/\">text</a> and ![alt][img].</p><p>[1] note</p>",
+  "allow": [
+   "image-syntax"
+  ]
+ },
+ {
+  "group": "combos",
+  "input": "Escaped \\* star, literal \\_ underscore, 5 \\* 6, and `` code with ` backtick `` and ``` ` ```",
+  "html": "<p>Escaped * star, literal _ underscore, 5 * 6, and <code>code with ` backtick</code> and <code>`</code></p>",
+  "allow": []
+ },
+ {
+  "group": "combos",
+  "input": "**Bold with `code`** and *italic with [link](https://example.com)* and ~~strike with **bold**~~",
+  "html": "<p><strong>Bold with <code>code</code></strong> and <em>italic with <a href=\"https://example.com/\">link</a></em> and <del>strike with <strong>bold</strong></del></p>",
+  "allow": []
+ }
+]

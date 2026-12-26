@@ -1,0 +1,2 @@
+# keep data/ out of GitHub's language bar
+data/** linguist-vendored

@@ -1,0 +1,62 @@
+{
+  "family": "file-worker",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "networkMode": "awsvpc",
+  "cpu": "1024",
+  "memory": "2048",
+  "runtimePlatform": {
+    "cpuArchitecture": "ARM64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "executionRoleArn": "arn:aws:iam::579432667635:role/bookmark-ecs-execution-role",
+  "taskRoleArn": "arn:aws:iam::579432667635:role/bookmark-file-worker-role",
+  "containerDefinitions": [
+    {
+      "name": "file-worker",
+      "image": "579432667635.dkr.ecr.us-east-1.amazonaws.com/webpage-worker:2026-12-26-5",
+      "essential": true,
+      "environment": [
+        {
+          "name": "INDEXER_FILES_QUEUE_URL",
+          "value": "https://sqs.us-east-1.amazonaws.com/579432667635/bookmark-file-jobs"
+        },
+        {
+          "name": "INDEXER_STAGING_BUCKET",
+          "value": "bookmark-qa-staging-579432667635"
+        },
+        {
+          "name": "INDEXER_FILES_TABLE",
+          "value": "bookmark-files"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "PINECONE_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:579432667635:secret:bookmark/PINECONE_API_KEY"
+        },
+        {
+          "name": "OPENROUTER_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:579432667635:secret:bookmark/OPENROUTER_API_KEY"
+        },
+        {
+          "name": "REDIS_URL",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:579432667635:secret:bookmark/REDIS_URL"
+        }
+      ],
+      "stopTimeout": 120,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/file-worker",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "file-worker"
+        }
+      },
+      "command": [
+        "files"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StagePdfs",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::bookmark-qa-staging-579432667635/staging/*"
+    },
+    {
+      "Sid": "StoreTheBookmarkOutline",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::bookmark-qa-staging-579432667635/outline/*"
+    },
+    {
+      "Sid": "QueueBookmarkJobs",
+      "Effect": "Allow",
+      "Action": "sqs:SendMessage",
+      "Resource": "arn:aws:sqs:us-east-1:579432667635:bookmark-url-jobs"
+    },
+    {
+      "Sid": "DeleteTheLoginOfADeletedAccount",
+      "Effect": "Allow",
+      "Action": "cognito-idp:AdminDeleteUser",
+      "Resource": "arn:aws:cognito-idp:us-east-1:579432667635:userpool/us-east-1_qQ6E2ugNS"
+    },
+    {
+      "Sid": "QueueTheRemovalOfUploadedFiles",
+      "Effect": "Allow",
+      "Action": "sqs:SendMessage",
+      "Resource": "arn:aws:sqs:us-east-1:579432667635:bookmark-file-jobs"
+    },
+    {
+      "Sid": "KeepTheRowsOfUploadedFiles",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:579432667635:table/bookmark-files"
+      ]
+    },
+    {
+      "Sid": "RememberTheBookmarksRemovedInTheWebApp",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:PutItem",
+        "dynamodb:DeleteItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:579432667635:table/bookmark-page-status"
+      ]
+    },
+    {
+      "Sid": "KeepTheAccountBudgets",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:UpdateItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:579432667635:table/bookmark-limits"
+      ]
+    }
+  ]
+}

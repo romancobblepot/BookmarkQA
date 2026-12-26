@@ -1,0 +1,77 @@
+{
+  "Name": "require-bearer",
+  "Priority": 0,
+  "Statement": {
+    "AndStatement": {
+      "Statements": [
+        {
+          "NotStatement": {
+            "Statement": {
+              "ByteMatchStatement": {
+                "SearchString": "bearer ",
+                "FieldToMatch": {
+                  "SingleHeader": {
+                    "Name": "authorization"
+                  }
+                },
+                "PositionalConstraint": "STARTS_WITH",
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "LOWERCASE"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "NotStatement": {
+            "Statement": {
+              "ByteMatchStatement": {
+                "SearchString": "OPTIONS",
+                "FieldToMatch": {
+                  "Method": {}
+                },
+                "PositionalConstraint": "EXACTLY",
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "NotStatement": {
+            "Statement": {
+              "ByteMatchStatement": {
+                "SearchString": "/health",
+                "FieldToMatch": {
+                  "UriPath": {}
+                },
+                "PositionalConstraint": "EXACTLY",
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "Action": {
+    "Count": {}
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "require-bearer"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadFileJobs",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:ReceiveMessage",
+        "sqs:DeleteMessage"
+      ],
+      "Resource": "arn:aws:sqs:us-east-1:579432667635:bookmark-file-jobs"
+    },
+    {
+      "Sid": "ReadAndRemoveStagedPdfs",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::bookmark-qa-staging-579432667635/staging/*"
+    },
+    {
+      "Sid": "SoAMissingFileIsNotFoundNotAccessDenied",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::bookmark-qa-staging-579432667635",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": "staging/*"
+        }
+      }
+    },
+    {
+      "Sid": "UpdateTheRowsOfUploadedFiles",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:579432667635:table/bookmark-files"
+      ]
+    }
+  ]
+}

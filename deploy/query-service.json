@@ -1,0 +1,143 @@
+{
+  "family": "query-service",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "networkMode": "awsvpc",
+  "cpu": "512",
+  "memory": "1024",
+  "runtimePlatform": {
+    "cpuArchitecture": "ARM64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "executionRoleArn": "arn:aws:iam::579432667635:role/bookmark-ecs-execution-role",
+  "containerDefinitions": [
+    {
+      "name": "query-service",
+      "image": "579432667635.dkr.ecr.us-east-1.amazonaws.com/webpage-query:2026-12-27-9",
+      "essential": true,
+      "environment": [
+        {
+          "name": "INDEXER_COGNITO_POOL_ID",
+          "value": "us-east-1_qQ6E2ugNS"
+        },
+        {
+          "name": "INDEXER_COGNITO_CLIENT_ID",
+          "value": "560q8sd1sg7kjbv37ko8tufpju"
+        },
+        {
+          "name": "INDEXER_CHAT_TABLE",
+          "value": "bookmark-chats"
+        },
+        {
+          "name": "INDEXER_CORS_ORIGINS",
+          "value": "http://localhost:3000"
+        },
+        {
+          "name": "INDEXER_STAGING_BUCKET",
+          "value": "bookmark-qa-staging-579432667635"
+        },
+        {
+          "name": "AGENT_OBSERVABILITY_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "AWS_GENAI_CONTENT_EXTRACTION_OPT_OUT",
+          "value": "false"
+        },
+        {
+          "name": "OTEL_PYTHON_DISTRO",
+          "value": "aws_distro"
+        },
+        {
+          "name": "OTEL_PYTHON_CONFIGURATOR",
+          "value": "aws_configurator"
+        },
+        {
+          "name": "OTEL_RESOURCE_ATTRIBUTES",
+          "value": "service.name=query-service,deployment.environment.name=production,aws.log.group.names=/bookmark/spans"
+        },
+        {
+          "name": "OTEL_EXPORTER_OTLP_PROTOCOL",
+          "value": "http/protobuf"
+        },
+        {
+          "name": "OTEL_TRACES_EXPORTER",
+          "value": "otlp"
+        },
+        {
+          "name": "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
+          "value": "https://xray.us-east-1.amazonaws.com/v1/traces"
+        },
+        {
+          "name": "OTEL_EXPORTER_OTLP_TRACES_HEADERS",
+          "value": "x-aws-log-group=/bookmark/spans,x-aws-log-stream=query-service"
+        },
+        {
+          "name": "OTEL_LOGS_EXPORTER",
+          "value": "none"
+        },
+        {
+          "name": "OTEL_METRICS_EXPORTER",
+          "value": "none"
+        },
+        {
+          "name": "AWS_REGION",
+          "value": "us-east-1"
+        },
+        {
+          "name": "INDEXER_STATUS_TABLE",
+          "value": "bookmark-page-status"
+        },
+        {
+          "name": "INDEXER_FILES_TABLE",
+          "value": "bookmark-files"
+        },
+        {
+          "name": "INDEXER_LIMITS_TABLE",
+          "value": "bookmark-limits"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "PINECONE_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:579432667635:secret:bookmark/PINECONE_API_KEY"
+        },
+        {
+          "name": "OPENROUTER_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:579432667635:secret:bookmark/OPENROUTER_API_KEY"
+        },
+        {
+          "name": "REDIS_URL",
+          "valueFrom": "arn:aws:secretsmanager:us-east-1:579432667635:secret:bookmark/REDIS_URL"
+        }
+      ],
+      "stopTimeout": 120,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/query-service",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "query-service"
+        }
+      },
+      "portMappings": [
+        {
+          "containerPort": 8766,
+          "protocol": "tcp"
+        }
+      ],
+      "healthCheck": {
+        "command": [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8766/health', timeout=3)\""
+        ],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 60
+      }
+    }
+  ],
+  "taskRoleArn": "arn:aws:iam::579432667635:role/bookmark-query-service-role"
+}

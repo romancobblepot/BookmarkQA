@@ -1,0 +1,543 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Bookmark app: the SNS topic bookmark-alerts with an email subscription, and the CloudWatch alarms of crawler_architecture.md 11.115 and 11.130.",
+  "Parameters": {
+    "AlertEmail": {
+      "Type": "String",
+      "Description": "The address that gets the alerts; it must confirm the subscription by the link in the first email."
+    }
+  },
+  "Resources": {
+    "AlertsTopic": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "TopicName": "bookmark-alerts",
+        "DisplayName": "Bookmark app alerts"
+      }
+    },
+    "AlertsEmail": {
+      "Type": "AWS::SNS::Subscription",
+      "Properties": {
+        "Protocol": "email",
+        "Endpoint": {
+          "Ref": "AlertEmail"
+        },
+        "TopicArn": {
+          "Ref": "AlertsTopic"
+        }
+      }
+    },
+    "BookmarkDlqUrlNotEmpty": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-dlq-url-not-empty",
+        "AlarmDescription": "A message landed in the url dead-letter queue: a job failed 3 times or was a bad message. Look at the queue and the worker log.",
+        "Namespace": "AWS/SQS",
+        "MetricName": "ApproximateNumberOfMessagesVisible",
+        "Dimensions": [
+          {
+            "Name": "QueueName",
+            "Value": "bookmark-url-jobs-dlq"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Maximum"
+      }
+    },
+    "BookmarkUrlJobsWaitingTooLong": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-url-jobs-waiting-too-long",
+        "AlarmDescription": "The oldest message in bookmark-url-jobs is older than 10 minutes for 10 minutes: no worker is taking jobs (workers at 0 tasks, crashed, or paused).",
+        "Namespace": "AWS/SQS",
+        "MetricName": "ApproximateAgeOfOldestMessage",
+        "Dimensions": [
+          {
+            "Name": "QueueName",
+            "Value": "bookmark-url-jobs"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 2,
+        "Threshold": 600,
+        "ComparisonOperator": "GreaterThanThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Maximum",
+        "DatapointsToAlarm": 2
+      }
+    },
+    "BookmarkDlqFileNotEmpty": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-dlq-file-not-empty",
+        "AlarmDescription": "A message landed in the file dead-letter queue: a job failed 5 times or was a bad message. Look at the queue and the worker log.",
+        "Namespace": "AWS/SQS",
+        "MetricName": "ApproximateNumberOfMessagesVisible",
+        "Dimensions": [
+          {
+            "Name": "QueueName",
+            "Value": "bookmark-file-jobs-dlq"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Maximum"
+      }
+    },
+    "BookmarkFileJobsWaitingTooLong": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-file-jobs-waiting-too-long",
+        "AlarmDescription": "The oldest message in bookmark-file-jobs is older than 10 minutes for 10 minutes: no worker is taking jobs (workers at 0 tasks, crashed, or paused).",
+        "Namespace": "AWS/SQS",
+        "MetricName": "ApproximateAgeOfOldestMessage",
+        "Dimensions": [
+          {
+            "Name": "QueueName",
+            "Value": "bookmark-file-jobs"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 2,
+        "Threshold": 600,
+        "ComparisonOperator": "GreaterThanThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Maximum",
+        "DatapointsToAlarm": 2
+      }
+    },
+    "BookmarkQueryServiceErrors": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-query-service-errors",
+        "AlarmDescription": "query-service answered 5 or more requests with a 5xx in 5 minutes. See /ecs/query-service.",
+        "Namespace": "Bookmark/Api",
+        "MetricName": "Errors",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "query-service"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 5,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Sum"
+      }
+    },
+    "BookmarkQueryServiceManyRefusals": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-query-service-many-refusals",
+        "AlarmDescription": "query-service refused 50 or more requests (4xx, mostly 401) in 5 minutes: a client with a bad token, or someone probing. A guess to tune.",
+        "Namespace": "Bookmark/Api",
+        "MetricName": "Rejected",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "query-service"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 50,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Sum"
+      }
+    },
+    "BookmarkIngestApiErrors": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-ingest-api-errors",
+        "AlarmDescription": "ingest-api answered 5 or more requests with a 5xx in 5 minutes. See /ecs/ingest-api.",
+        "Namespace": "Bookmark/Api",
+        "MetricName": "Errors",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "ingest-api"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 5,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Sum"
+      }
+    },
+    "BookmarkIngestApiManyRefusals": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-ingest-api-many-refusals",
+        "AlarmDescription": "ingest-api refused 50 or more requests (4xx, mostly 401) in 5 minutes: a client with a bad token, or someone probing. A guess to tune.",
+        "Namespace": "Bookmark/Api",
+        "MetricName": "Rejected",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "ingest-api"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 50,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Sum"
+      }
+    },
+    "BookmarkQueryServiceSlow": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-query-service-slow",
+        "AlarmDescription": "The 95th percentile of answered questions took longer than 8 seconds for 2 of 3 periods of 5 minutes (observed 1.4 to 2.4 s on the server on 2026-12-23: 8 s is a guess to tune).",
+        "Namespace": "Bookmark/Api",
+        "MetricName": "LatencyMs",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "query-service"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 3,
+        "Threshold": 8000,
+        "ComparisonOperator": "GreaterThanThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "ExtendedStatistic": "p95",
+        "DatapointsToAlarm": 2
+      }
+    },
+    "BookmarkUrlWorkerProviderPaused": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-url-worker-provider-paused",
+        "AlarmDescription": "url-worker stopped taking jobs because OpenRouter or Pinecone refused or did not answer (key, credits, plan or outage). It probes every minute and resumes by itself.",
+        "Namespace": "Bookmark/Workers",
+        "MetricName": "ProviderPaused",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "url-worker"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Sum"
+      }
+    },
+    "BookmarkUrlWorkerJobsTooSlow": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-url-worker-jobs-too-slow",
+        "AlarmDescription": "url-worker had 3 or more jobs pass the 4-minute limit in 15 minutes.",
+        "Namespace": "Bookmark/Workers",
+        "MetricName": "JobsTooSlow",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "url-worker"
+          }
+        ],
+        "Period": 900,
+        "EvaluationPeriods": 1,
+        "Threshold": 3,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Sum"
+      }
+    },
+    "BookmarkFileWorkerProviderPaused": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-file-worker-provider-paused",
+        "AlarmDescription": "file-worker stopped taking jobs because OpenRouter or Pinecone refused or did not answer (key, credits, plan or outage). It probes every minute and resumes by itself.",
+        "Namespace": "Bookmark/Workers",
+        "MetricName": "ProviderPaused",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "file-worker"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Sum"
+      }
+    },
+    "BookmarkFileWorkerJobsTooSlow": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-file-worker-jobs-too-slow",
+        "AlarmDescription": "file-worker had 3 or more jobs pass the 4-minute limit in 15 minutes.",
+        "Namespace": "Bookmark/Workers",
+        "MetricName": "JobsTooSlow",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "file-worker"
+          }
+        ],
+        "Period": 900,
+        "EvaluationPeriods": 1,
+        "Threshold": 3,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Sum"
+      }
+    },
+    "BookmarkTenantDeleted": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-tenant-data-deleted",
+        "AlarmDescription": "A worker deleted everything a tenant had (pages, chats, cache, staged files). Rare and permanent: check it was asked for.",
+        "Namespace": "Bookmark/Workers",
+        "MetricName": "TenantDeletes",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "url-worker"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Sum"
+      }
+    },
+    "BookmarkQueryServiceLimitsBudgetHit": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-query-service-budget-hit",
+        "AlarmDescription": "query-service refused 20 or more requests in 5 minutes because an account used its hourly or daily budget (429, crawler_architecture.md 11.211): one account asking again and again, or a script. A guess to tune.",
+        "Namespace": "Bookmark/Api",
+        "MetricName": "Limited",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "query-service"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 20,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Sum"
+      }
+    },
+    "BookmarkQueryServiceLimitsNotChecked": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-query-service-budgets-not-checked",
+        "AlarmDescription": "query-service could not check the account budgets 5 or more times in 5 minutes and let the requests through (the bookmark-limits table or the task role's permission is broken). See /ecs/query-service for 'limits not checked'.",
+        "Namespace": "Bookmark/Api",
+        "MetricName": "LimitsError",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "query-service"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 5,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Sum"
+      }
+    },
+    "BookmarkIngestApiLimitsBudgetHit": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-ingest-api-budget-hit",
+        "AlarmDescription": "ingest-api refused 20 or more requests in 5 minutes because an account used its hourly or daily budget (429, crawler_architecture.md 11.211): one account asking again and again, or a script. A guess to tune.",
+        "Namespace": "Bookmark/Api",
+        "MetricName": "Limited",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "ingest-api"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 20,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Sum"
+      }
+    },
+    "BookmarkIngestApiLimitsNotChecked": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-ingest-api-budgets-not-checked",
+        "AlarmDescription": "ingest-api could not check the account budgets 5 or more times in 5 minutes and let the requests through (the bookmark-limits table or the task role's permission is broken). See /ecs/ingest-api for 'limits not checked'.",
+        "Namespace": "Bookmark/Api",
+        "MetricName": "LimitsError",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "ingest-api"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 5,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Sum"
+      }
+    },
+    "BookmarkWafManyBlocked": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bookmark-waf-many-blocked",
+        "AlarmDescription": "The WAF bookmark-alb-acl blocked 2,000 or more requests in 5 minutes (crawler_architecture.md 11.230 O6): a scan or a flood from outside, or a rule blocking real use. Look at the web ACL's sampled requests (rule names and addresses). The number is a guess to tune after the first day of the open port.",
+        "Namespace": "AWS/WAFV2",
+        "MetricName": "BlockedRequests",
+        "Dimensions": [
+          {
+            "Name": "WebACL",
+            "Value": "bookmark-alb-acl"
+          },
+          {
+            "Name": "Region",
+            "Value": "us-east-1"
+          },
+          {
+            "Name": "Rule",
+            "Value": "ALL"
+          }
+        ],
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 2000,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlertsTopic"
+          }
+        ],
+        "Statistic": "Sum"
+      }
+    }
+  },
+  "Outputs": {
+    "TopicArn": {
+      "Value": {
+        "Ref": "AlertsTopic"
+      }
+    }
+  }
+}

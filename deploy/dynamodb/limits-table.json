@@ -1,0 +1,53 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Bookmark app: the per-account budgets table bookmark-limits (crawler_architecture.md 11.211). Written from indexer.limits.TABLE_SPEC. The items are counters that expire by themselves, so the table is disposable.",
+  "Resources": {
+    "LimitsTable": {
+      "Type": "AWS::DynamoDB::Table",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "TableName": "bookmark-limits",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "tenant_id",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "meter",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "tenant_id",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "meter",
+            "KeyType": "RANGE"
+          }
+        ],
+        "BillingMode": "PAY_PER_REQUEST",
+        "TimeToLiveSpecification": {
+          "AttributeName": "expires",
+          "Enabled": true
+        },
+        "DeletionProtectionEnabled": false,
+        "PointInTimeRecoverySpecification": {
+          "PointInTimeRecoveryEnabled": false
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "TableArn": {
+      "Value": {
+        "Fn::GetAtt": [
+          "LimitsTable",
+          "Arn"
+        ]
+      }
+    }
+  }
+}

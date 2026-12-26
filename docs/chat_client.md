@@ -1,0 +1,65 @@
+# Chat API for a browser client
+
+Base address `https://api.bookmarkqa.com`. Every request carries `Authorization: Bearer <Cognito token>`. A page on another origin works only if its origin is in
+the service's `INDEXER_CORS_ORIGINS` (exact `https://host[:port]`; no cookies are used, so do not send credentials). Details: crawler_architecture.md 11.146, 11.147.
+
+## Send a message: `POST /chat`
+
+Body `{"message": "...", "session_id": "...", "message_id": "..."}`: the message is 1 to 2,000 characters; leave out `session_id` to start a chat (the first
+message of a chat answers like `/query`). **Send a new `message_id` with every message the user sends** (a UUID, or 8 to 64 of `A-Z a-z 0-9 _ -`) and reuse it
+only when you send that same message again after a timeout or a lost connection: if the first try was stored, the server does not answer again, it replays the
+stored answer (`delta` once, then `done` with `"replayed": true`); the same id with different text is a 409; ids are remembered for 24 hours. A try that was
+cut off before `done` stored nothing, so resending it simply runs it. A 409 "still answering" on a resend means the first try is still running: wait a moment and
+resend with the same id. Nothing else is accepted.
+
+**Before the stream** a failure is an ordinary JSON reply: 400 bad body, 401 bad token, 404 unknown session, 409 `{"error"}` (ten active chats, or the chat is
+still answering your last message), 503 storage unavailable. **Otherwise** `200 text/event-stream`:
+
+| event | data | what to do |
+|---|---|---|
+| `meta` | `{"turn", "searched"}` | the router has decided: show "searching your pages" when `searched` is true |
+| `delta` | `{"text"}` | append to the answer (a cached answer arrives as one piece) |
+| `done` | `{"session_id", "turn", "answer", "searched", "cached", "sources", "confidence"?, "replayed"?}` | the turn is stored: replace the text with `answer`, keep `session_id`, show `sources` (empty when `searched` is false; `confidence` only when it searched; `"low"` = say the pages hold little on this) |
+| `error` | `{"error": "internal error" \| "conflict" \| "could not save the turn"}` | the stream ends and nothing was stored: show it, let the user resend |
+
+Lines starting with `:` are keep-alive comments (every 15 s while the server is working): ignore them. A browser cannot use `EventSource` here (it cannot send the
+token or a POST body): read the response with `fetch`. Aborting the request (`AbortController`) stops the work and stores nothing.
+
+```js
+async function sendMessage(message, messageId, sessionId, token, on) {   // on = {meta, delta, done, error}
+  const controller = new AbortController();
+  const response = await fetch("https://api.bookmarkqa.com/chat", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ message, message_id: messageId, ...(sessionId ? { session_id: sessionId } : {}) }),   // messageId = crypto.randomUUID(), once per message the user sends
+    signal: controller.signal,
+  });
+  if (!response.ok) throw Object.assign(new Error((await response.json()).error), { status: response.status });
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += value;
+    let end;
+    while ((end = buffer.indexOf("\n\n")) >= 0) {
+      const block = buffer.slice(0, end); buffer = buffer.slice(end + 2);
+      const name = /^event: (.*)$/m.exec(block)?.[1], data = /^data: (.*)$/m.exec(block)?.[1];
+      if (name && data) on[name]?.(JSON.parse(data));          // a block with only a ": keep-alive" line has neither
+    }
+  }
+  return controller;   // call controller.abort() earlier (keep it before awaiting) to stop
+}
+```
+
+## Sessions
+
+- `GET /chat/sessions?archived=false&limit=20&cursor=` newest first, 1 to 50: `{"sessions": [{session_id, title, archived, turn_count, created_at, updated_at}], "cursor"}`.
+- `GET /chat/sessions/{id}?limit=50&cursor=` the turns, oldest first: `{"session", "turns": [{turn, created_at, user_message, standalone_question, answer, searched, abstained, sources, confidence?}], "cursor"}`.
+- `PATCH /chat/sessions/{id}` `{"title"?, "archived"?}`: 200 with the session; 409 if un-archiving would make eleven active chats.
+- `DELETE /chat/sessions/{id}`: 200 `{"deleted": true}`, 404 if there is none. Another user's session is always a 404.
+- A session nobody writes to for 180 days is deleted; the 20 newest turns stay until then, older turns after 30 days.
+
+## Limits (429)
+
+Every account has a token budget for chat and queries together: **100,000 tokens an hour and 600,000 a day** (about 28 messages an hour). Each window starts with the account's first message after the previous window ended. Over a budget the answer is `429` before anything is streamed: header `Retry-After` (seconds) and body `{"error": "You have reached your hourly limit. Try again in 12 minutes.", "retry_after": 720, "resets_at": 1766750400}`; show the `error` text, do not resend automatically. A resend of a message that was already stored (same `message_id`) is never charged. `Retry-After` is readable from another origin. Details: crawler_architecture.md 11.211, 11.212.

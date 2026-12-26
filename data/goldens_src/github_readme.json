@@ -1,0 +1,733 @@
+[
+ {
+  "page": "3_github_readme/05_github-com-eric8607242-NAS-with-GNN-predictor.txt",
+  "retriever": {
+   "query": "In the NAS with GNN predictor project, why was a GNN predictor trained, and how many architectures were sampled to train it?",
+   "ideal_answer": "Training every population architecture in each evolution step takes a lot of time and the training results cannot be reused, so a GNN predictor predicts the validation accuracy of each population architecture instead of training a few epochs. With the predictor the evolution algorithm finishes in seconds. To train the predictor they randomly sampled 300 architectures from the search space, trained each for 60 epochs to get the ground-truth validation accuracy, and split them 250 for training and 50 for testing.",
+   "evidence": [
+    "we train a GNN predictor to predict the validation accuracy of each population architecture instead of train a few epochs",
+    "With the GNN predictor, we can finish the evolution algorithm to get the architecture in seconds.",
+    "we random sampled 300 architectures from our search space and trained each architecture for 60 epochs",
+    "250 v.s 50"
+   ]
+  },
+  "faithfulness": {
+   "query": "What result did the NAS with GNN predictor project get on CIFAR100 compared with random search?",
+   "ideal_context": [
+    "In the project, we perform all experiments based on the CIFAR100 dataset.",
+    "Under the almost hardware resourece limitations, our method obtain a highly competitive result 58.67% top-1 accuracy for CIFAR100 classification, which surpasses random search (+0.9%)"
+   ]
+  },
+  "correctness": {
+   "question": "Which candidate operations make up the search space of the NAS with GNN predictor project?",
+   "ideal_answer": "The candidate operations are separate convolution 3x3, 5x5 and 7x7, dilated convolution 3x3 and 5x5, and skip. The macro architecture is fixed, and the only thing searched is the operation in each layer; in each layer each candidate operation can be selected or not.",
+   "evidence": [
+    "Separate convolution 3x3 Separate convolution 5x5 Separate convolution 7x7 Dilated convolution 3x3 Dilated convolution 5x5 Skip",
+    "The only component we are going to search is the operation in each layer."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/07_github-com-GURPREETKAURJETHRA-RAG-Evaluator.txt",
+  "retriever": {
+   "query": "Which metrics does the RAG Evaluator Python library provide?",
+   "ideal_answer": "The library provides BLEU, ROUGE-1, BERT Score, Perplexity, Diversity and Racial Bias.",
+   "evidence": [
+    "BLEU : Measures the overlap between the generated output and reference text based on n-grams.",
+    "Racial Bias : Detects the presence of biased language in the generated output."
+   ]
+  },
+  "faithfulness": {
+   "query": "What do the BERT Score and Diversity metrics measure in RAG Evaluator?",
+   "ideal_context": [
+    "BERT Score : Evaluates the semantic similarity between the generated output and reference text using BERT embeddings.",
+    "Diversity : Measures the uniqueness of bigrams in the generated output."
+   ]
+  },
+  "correctness": {
+   "question": "How do you install RAG Evaluator and run its tests?",
+   "ideal_answer": "Install it with pip install rag-evaluator. Run the tests with python -m unittest discover -s rag_evaluator -p \"test_*.py\".",
+   "evidence": [
+    "You can install the library using pip: pip install rag-evaluator",
+    "python -m unittest discover -s rag_evaluator -p \"test_*.py\""
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/10_github-com-hbchen-one-Transformer-Models-from-Scratch.txt",
+  "retriever": {
+   "query": "What accuracy did the encoder-only transformer reach on AG News, and how did the decoder-only GPT-like model do on n-digit addition?",
+   "ideal_answer": "The encoder-only transformer for AG News text classification reaches an accuracy of about 91.9%. The decoder-only GPT-like model, with about 0.28 million parameters, was trained separately on 2-digit, 5-digit, 10-digit and 18-digit additions. It got all the 2-digit additions right and only a very small fraction of the higher-digit ones wrong, with a test accuracy of about 96.6% for 18-digit, and its wrong answers are mostly off by one or two digits.",
+   "evidence": [
+    "It easily achieves a accuracy of about 91.9%.",
+    "test accuracy for 18-digit is about 96.6%",
+    "The wrong answers that the model gave are mostly off by one or two digits."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the Multi30k German to English notebook report, and why does the author think the score is high?",
+   "ideal_context": [
+    "This notebook trained a transformer model of about 26 million parameters on the Multi30k dataset, and achieved a BLEU score of 35.5 on the test set. This BLUE score seems high, which I think one reason is that the sentences in this dataset are relatively simple."
+   ]
+  },
+  "correctness": {
+   "question": "What is the purpose of the Chinese to English translation notebook in the Transformer-Models-from-Scratch repository?",
+   "ideal_answer": "It trains a transformer with about 90 million parameters on the news-commentary-v16 dataset. Its main purpose is to study how the model's performance (test loss and BLEU score) changes as the training set size increases, with the results shown in plots at the end of the notebook.",
+   "evidence": [
+    "This notebook trained a transformer with about 90 million parameters on the news-commentary-v16 dataset.",
+    "The main purpose of this notebook is to study how the performance of the model (test loss and BLEU score) changes as training set size increases."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/12_github-com-pallets-flask.txt",
+  "retriever": {
+   "query": "What does the Flask README say Flask is, and does it enforce any dependencies or project layout?",
+   "ideal_answer": "Flask is a lightweight WSGI web application framework, designed to make getting started quick and easy, with the ability to scale up to complex applications. It began as a simple wrapper around Werkzeug and Jinja. Flask offers suggestions but doesn't enforce any dependencies or project layout; it is up to the developer to choose the tools and libraries they want to use.",
+   "evidence": [
+    "Flask is a lightweight WSGI web application framework.",
+    "It began as a simple wrapper around Werkzeug and Jinja",
+    "Flask offers suggestions, but doesn't enforce any dependencies or project layout."
+   ]
+  },
+  "faithfulness": {
+   "query": "How does the Flask README say people can support or contribute to the project?",
+   "ideal_context": [
+    "The Pallets organization develops and supports Flask and the libraries it uses. In order to grow the community of contributors and users, and allow the maintainers to devote more time to the projects, please donate today",
+    "See our detailed contributing documentation for many ways to contribute, including reporting issues, requesting features, asking or answering questions, and making PRs."
+   ]
+  },
+  "correctness": {
+   "question": "What does the simple Flask example in the README do?",
+   "ideal_answer": "Saved as app.py, it creates a Flask app and defines a route for \"/\" with a function hello() that returns \"Hello, World!\". Running flask run serves it on http://127.0.0.1:5000/.",
+   "evidence": [
+    "# save this as app.py",
+    "return \"Hello, World!\"",
+    "* Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/13_github-com-ollama-ollama.txt",
+  "retriever": {
+   "query": "How do you launch a specific integration such as Claude Code with Ollama, and how do you chat with Gemma 4?",
+   "ideal_answer": "To launch a specific integration, run ollama launch claude. To run and chat with Gemma 4, run ollama run gemma4.",
+   "evidence": [
+    "To launch a specific integration: ollama launch claude",
+    "Run and chat with Gemma 4 : ollama run gemma4"
+   ]
+  },
+  "faithfulness": {
+   "query": "What REST API request does the Ollama README show for chatting with a model?",
+   "ideal_context": [
+    "Ollama has a REST API for running and managing models.",
+    "curl http://localhost:11434/api/chat -d '{ \"model\": \"gemma4\", \"messages\": [{ \"role\": \"user\", \"content\": \"Why is the sky blue?\" }], \"stream\": false }'"
+   ]
+  },
+  "correctness": {
+   "question": "Which supported backend does the Ollama README list, and who founded it?",
+   "ideal_answer": "The supported backend is llama.cpp, a project founded by Georgi Gerganov.",
+   "evidence": [
+    "Supported backends llama.cpp project founded by Georgi Gerganov."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/14_github-com-vllm-project-vllm.txt",
+  "retriever": {
+   "query": "How does vLLM manage attention key and value memory efficiently, and where was it originally developed?",
+   "ideal_answer": "vLLM manages attention key and value memory efficiently with PagedAttention. It was originally developed in the Sky Computing Lab at UC Berkeley.",
+   "evidence": [
+    "Efficient management of attention key and value memory with PagedAttention",
+    "Originally developed in the Sky Computing Lab at UC Berkeley"
+   ]
+  },
+  "faithfulness": {
+   "query": "How do you install vLLM according to its README?",
+   "ideal_context": [
+    "Install vLLM with uv (recommended) or pip : uv pip install vllm vllm download-kernels # precompiled kernels for faster startup Or build from source for development."
+   ]
+  },
+  "correctness": {
+   "question": "Which API servers does vLLM offer and how many Hugging Face model architectures does it support?",
+   "ideal_answer": "vLLM offers an OpenAI-compatible API server, plus Anthropic Messages API and gRPC support. It seamlessly supports 200+ model architectures on Hugging Face, including decoder-only LLMs, mixture-of-experts LLMs, hybrid attention and state-space models, multi-modal models, embedding and retrieval models, and reward and classification models.",
+   "evidence": [
+    "OpenAI-compatible API server, plus Anthropic Messages API and gRPC support",
+    "vLLM seamlessly supports 200+ model architectures on Hugging Face"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/15_github-com-facebook-react.txt",
+  "retriever": {
+   "query": "What three main features does the React README highlight?",
+   "ideal_answer": "The three features are Declarative, Component-Based, and Learn Once, Write Anywhere. Declarative makes it painless to create interactive UIs; Component-Based means building encapsulated components that manage their own state and composing them into complex UIs; Learn Once, Write Anywhere means React makes no assumptions about the rest of your technology stack.",
+   "evidence": [
+    "Declarative: React makes it painless to create interactive UIs.",
+    "Component-Based: Build encapsulated components that manage their own state, then compose them to make complex UIs.",
+    "Learn Once, Write Anywhere: We don't make assumptions about the rest of your technology stack"
+   ]
+  },
+  "faithfulness": {
+   "query": "What three ways does the React README suggest for getting started with React?",
+   "ideal_context": [
+    "Use Quick Start to get a taste of React. Add React to an Existing Project to use as little or as much React as you need. Create a New React App if you're looking for a powerful JavaScript toolchain."
+   ]
+  },
+  "correctness": {
+   "question": "Is JSX required to use React, and what does the README's first example render?",
+   "ideal_answer": "JSX is not required to use React, but it makes code more readable and writing it feels like writing HTML. The first example renders \"Hello Taylor\" into a container on the page.",
+   "evidence": [
+    "JSX is not required to use React, but it makes code more readable, and writing it feels like writing HTML.",
+    "This example will render \"Hello Taylor\" into a container on the page."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/17_github-com-tensorflow-tensorflow.txt",
+  "retriever": {
+   "query": "Which pip packages does the TensorFlow README give for the GPU-enabled release and the smaller CPU-only version?",
+   "ideal_answer": "pip install tensorflow installs the current release, which includes support for CUDA-enabled GPU cards (Ubuntu and Windows). A smaller CPU-only package is available with pip install tensorflow-cpu. To update, add the --upgrade flag, and nightly binaries are available as the tf-nightly and tf-nightly-cpu packages on PyPI.",
+   "evidence": [
+    "To install the current release, which includes support for CUDA-enabled GPU cards (Ubuntu and Windows) : pip install tensorflow",
+    "A smaller CPU-only TensorFlow package is also available: pip install tensorflow-cpu",
+    "Nightly binaries are available for testing using the tf-nightly and tf-nightly-cpu packages on PyPI."
+   ]
+  },
+  "faithfulness": {
+   "query": "Who originally developed TensorFlow and which language APIs does it keep stable?",
+   "ideal_context": [
+    "TensorFlow was originally developed by researchers and engineers working within the Machine Intelligence team at Google Brain to conduct research in machine learning and neural networks.",
+    "TensorFlow provides stable Python and C++ APIs, as well as a non-guaranteed backward compatible API for other languages"
+   ]
+  },
+  "correctness": {
+   "question": "What steps does the TensorFlow README give for patching a specific version?",
+   "ideal_answer": "Clone the TensorFlow repository and switch to the branch for the desired version (for example r2.8 for version 2.8); apply the desired changes (cherry-pick them) and resolve any code conflicts; run the TensorFlow tests and ensure they pass; and build the TensorFlow pip package from source.",
+   "evidence": [
+    "Clone the TensorFlow repository and switch to the appropriate branch for your desired version—for example, r2.8 for version 2.8.",
+    "Apply the desired changes (i.e., cherry-pick them) and resolve any code conflicts.",
+    "Run TensorFlow tests and ensure they pass.",
+    "Build the TensorFlow pip package from source."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/18_github-com-psf-requests.txt",
+  "retriever": {
+   "query": "How popular is the Requests library according to its README, and which Python versions does it officially support?",
+   "ideal_answer": "Requests is one of the most downloaded Python packages, pulling in around 300M downloads a week, and according to GitHub it is depended upon by 4,000,000+ repositories. It officially supports Python 3.10+.",
+   "evidence": [
+    "around 300M downloads / week",
+    "Requests is currently depended upon by 4,000,000+ repositories",
+    "Requests officially supports Python 3.10+."
+   ]
+  },
+  "faithfulness": {
+   "query": "Which features does the Requests README list as supported?",
+   "ideal_context": [
+    "Keep-Alive & Connection Pooling International Domains and URLs Sessions with Cookie Persistence Browser-style TLS/SSL Verification Basic & Digest Authentication Familiar dict –like Cookies Automatic Content Decompression and Decoding Multi-part File Uploads SOCKS Proxy Support Connection Timeouts Streaming Downloads Automatic honoring of .netrc Chunked HTTP Requests"
+   ]
+  },
+  "correctness": {
+   "question": "What flag may you need when cloning the Requests repository, and why?",
+   "ideal_answer": "You may need to add -c fetch.fsck.badTimezone=ignore when cloning, to avoid an error about a bad commit timestamp. The same setting can also be applied to your global Git config with git config --global fetch.fsck.badTimezone ignore.",
+   "evidence": [
+    "you may need to add the -c fetch.fsck.badTimezone=ignore flag to avoid an error about a bad commit timestamp",
+    "git config --global fetch.fsck.badTimezone ignore"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/19_github-com-ggml-org-llama-cpp.txt",
+  "retriever": {
+   "query": "What is the main goal of llama.cpp and which library is it built on?",
+   "ideal_answer": "The main goal of llama.cpp is to enable LLM (and MLLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware, locally and in the cloud. The project is built on top of the ggml library.",
+   "evidence": [
+    "The main goal of llama.cpp is to enable LLM (and MLLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware - locally and in the cloud.",
+    "The llama.cpp project is built on top of the ggml library."
+   ]
+  },
+  "faithfulness": {
+   "query": "What options does the llama.cpp README give for installing it?",
+   "ideal_context": [
+    "Quick start A few options to get llama.cpp installed on your machine:",
+    "Visit https://llama.app and follow the instructions Run with Docker - see our Docker documentation Download pre-built binaries from the releases page Build from source by cloning this repository - check out our build guide"
+   ]
+  },
+  "correctness": {
+   "question": "How do you download and run a model directly from Hugging Face and launch an OpenAI-compatible server with llama.cpp?",
+   "ideal_answer": "To download and run a model directly from Hugging Face use llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF. To launch an OpenAI-compatible API server use llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF.",
+   "evidence": [
+    "# Download and run a model directly from Hugging Face llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF",
+    "# Launch OpenAI-compatible API server llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/01_github-com-GURPREETKAURJETHRA-llama3-from-scratch.txt",
+  "retriever": {
+   "query": "In the llama3-from-scratch notebook, what is the shape of the query for the prompt's tokens and why?",
+   "ideal_answer": "[17x128]: there are 17 tokens and each token has a query of length 128.",
+   "evidence": [
+    "you can see the resulting shape is [17x128], this is because we have 17 tokens and for each token there is a 128 length query."
+   ]
+  },
+  "faithfulness": {
+   "query": "How does the notebook rotate the query pairs with position?",
+   "ideal_context": [
+    "each of those 64 pairs will be rotated by m*(theta) where m is the position of the token for which we are rotating the query!"
+   ]
+  },
+  "correctness": {
+   "question": "What happens to the rotated pairs after they are rotated?",
+   "ideal_answer": "They are merged into a new, rotated query vector of shape [17x128], where 17 is the number of tokens and 128 is the dim of the query vector.",
+   "evidence": [
+    "the rotated pairs are now merged, we now have a new query vector (rotated query vector) that is of the shape [17x128] where 17 is the number of tokens and the 128 is the dim of the query vector"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/01_github-com-GURPREETKAURJETHRA-llama3-from-scratch.txt",
+  "retriever": {
+   "query": "How does the llama3-from-scratch notebook handle future tokens during inference?",
+   "ideal_answer": "During inference it sets the future tokens to zero.",
+   "evidence": [
+    "as a result, during inference we set the future tokens to zero."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the notebook do after computing the attention value of the first layer and first head?",
+   "ideal_context": [
+    "multi head attention WE NOW HAVE THE ATTENTION VALUE OF THE FIRST LAYER AND FIRST HEAD now im going to run a loop and perform the exact same math as the cells above but for every head in the first layer"
+   ]
+  },
+  "correctness": {
+   "question": "What does the llama3-from-scratch file implement, and in what manner?",
+   "ideal_answer": "It implements llama3 from scratch, one tensor and matrix multiplication at a time.",
+   "evidence": [
+    "llama3 implemented from scratch in this file, i implemented llama3 from scratch, one tensor and matrix multiplication at a time."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/03_github-com-Hannibal046-Awesome-LLM.txt",
+  "retriever": {
+   "query": "In the Awesome-LLM list, what is DeepSpeed?",
+   "ideal_answer": "A deep learning optimization library that makes distributed training and inference easy, efficient, and effective.",
+   "evidence": [
+    "DeepSpeed is a deep learning optimization library that makes distributed training and inference easy, efficient, and effective."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does Axolotl do, according to the Awesome-LLM list?",
+   "ideal_context": [
+    "Axolotl - Open-source framework for fine-tuning and evaluating LLMs."
+   ]
+  },
+  "correctness": {
+   "question": "What does LawBench measure?",
+   "ideal_answer": "It is a benchmark designed to evaluate large language models in the legal domain.",
+   "evidence": [
+    "LawBench - a benchmark designed to evaluate large language models in the legal domain."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/03_github-com-Hannibal046-Awesome-LLM.txt",
+  "retriever": {
+   "query": "What does the Outlines library provide, according to the Awesome-LLM list?",
+   "ideal_answer": "A Python library that provides a domain-specific language to simplify prompting and constrain generation.",
+   "evidence": [
+    "Outlines — A Python library that provides a domain-specific language to simplify prompting and constrain generation."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does deploy-llms-with-ansible do?",
+   "ideal_context": [
+    "deploy-llms-with-ansible - Easily deploy any LLM on a VM with minimal configuration, using Ansible."
+   ]
+  },
+  "correctness": {
+   "question": "What is MemFree?",
+   "ideal_answer": "An open source hybrid AI search engine that gives accurate answers from the internet, bookmarks, notes and docs.",
+   "evidence": [
+    "MemFree - Open Source Hybrid AI Search Engine, Instantly Get Accurate Answers from the Internet, Bookmarks, Notes, and Docs."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/04_github-com-amitshekhariitbhu-llm-inference-engineering-utm-source-chat.txt",
+  "retriever": {
+   "query": "What does the LLM Inference Engineering repository teach, and in what order?",
+   "ideal_answer": "LLM inference engineering step by step, from KV cache, PagedAttention and continuous batching to vLLM, SGLang and GPUs.",
+   "evidence": [
+    "Learn LLM Inference Engineering step by step - from KV cache, PagedAttention, and continuous batching to vLLM, SGLang, and GPUs."
+   ]
+  },
+  "faithfulness": {
+   "query": "How does the KV cache relate to the two phases of inference in the repository?",
+   "ideal_context": [
+    "We will also see how the KV cache connects the two phases and how we optimize each phase to make an LLM faster."
+   ]
+  },
+  "correctness": {
+   "question": "What does the repository's GPU memory blog cover?",
+   "ideal_answer": "How an LLM uses GPU memory.",
+   "evidence": [
+    "In this blog, we will learn about how an LLM uses GPU memory."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/04_github-com-amitshekhariitbhu-llm-inference-engineering-utm-source-chat.txt",
+  "retriever": {
+   "query": "What topics are listed under continuous batching in the LLM Inference Engineering outline?",
+   "ideal_answer": "The ride-share analogy, how continuous batching works step by step, a numeric example, real numbers and speedup, benefits, a few important notes and a quick summary.",
+   "evidence": [
+    "The Ride-Share Analogy How Continuous Batching Works Step by Step A Numeric Example Real Numbers and Speedup Benefits of Continuous Batching A Few Important Notes Quick Summary Let's get started:"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the model-serving blog promise to explain?",
+   "ideal_context": [
+    "We will also see why we need it, what happens step by step when a request comes in, how batching and replicas make it fast and scalable, online serving vs batch serving, and how monitoring and versioning keep it reliable."
+   ]
+  },
+  "correctness": {
+   "question": "What topics does the SGLang section start with?",
+   "ideal_answer": "What SGLang is, a quick recap of how an LLM generates text, the problem SGLang solves, and RadixAttention.",
+   "evidence": [
+    "What is SGLang A quick recap of how an LLM generates text The problem SGLang solves RadixAttention:"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/06_github-com-khlaifiabilel-Deep-Reinforcement-Learning-in-Robotics.txt",
+  "retriever": {
+   "query": "In the robotics deep reinforcement learning tutorial, how accurate does the catch agent get in a 128x128 environment?",
+   "ideal_answer": "More than 75% accuracy after around 325 episodes.",
+   "evidence": [
+    "With 128x128 environment size, the catch agent achieves >75% accuracy after around 325 episodes."
+   ]
+  },
+  "faithfulness": {
+   "query": "How is the DQN agent rewarded in the cart-pole example?",
+   "ideal_context": [
+    "The longer the DQN agent is able to balance the pole on the moving cart, the more points it's rewarded."
+   ]
+  },
+  "correctness": {
+   "question": "What does the second notebook in the repository introduce?",
+   "ideal_answer": "An introduction to the DQN algorithm, as a second CUDA-enabled IPython notebook, intro-DQN.ipynb.",
+   "evidence": [
+    "As an introduction to the DQN algorithm, a second CUDA-enabled IPython notebook is included in the repo, intro-DQN.ipynb"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/06_github-com-khlaifiabilel-Deep-Reinforcement-Learning-in-Robotics.txt",
+  "retriever": {
+   "query": "Why does the robotics RL repository provide a C++ wrapper library and API?",
+   "ideal_answer": "To take the deep reinforcement learners from monolithic Python examples into library form that can be integrated with robots and simulators.",
+   "evidence": [
+    "To take these deep reinforcement learners from monolithic Python examples into libray form that can be integrated with robots and simulators, we provide a C++ wrapper library and API to the Python code."
+   ]
+  },
+  "faithfulness": {
+   "query": "How many outputs does each degree of freedom of the robot need in the arm example?",
+   "ideal_context": [
+    "This means that for each degree of freedom in the robot, 2 outputs are required - one to increase the variable by the delta and another to decrease it."
+   ]
+  },
+  "correctness": {
+   "question": "What does ArmPlugin.cpp do?",
+   "ideal_answer": "It links Gazebo with the dqnAgent and controls the arm joints.",
+   "evidence": [
+    "See ArmPlugin.cpp for the code that links Gazebo with the dqnAgent and controls the arm joints."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/08_github-com-LBSHall-awesome-project-ideas.txt",
+  "retriever": {
+   "query": "How many project ideas does the Awesome Deep Learning Project Ideas list have, and how do they range?",
+   "ideal_answer": "25+ ideas, relevant to both academia and industry, ranging from beginner friendly to research projects.",
+   "evidence": [
+    "Curated List of Practical Deep Learning, Machine learning project Ideas 25+ ideas Relevant to academia and industry both Range from beginner friendly to research projects"
+   ]
+  },
+  "faithfulness": {
+   "query": "What is the multi-variate time series forecasting idea about?",
+   "ideal_context": [
+    "Multi-variate Time Series Forecasting How polluted will your town air be?"
+   ]
+  },
+  "correctness": {
+   "question": "What does the Automatic Text Summarization project ask?",
+   "ideal_answer": "Whether you can create a summary with the major points of the original document.",
+   "evidence": [
+    "Automatic Text Summarization Can you create a summary with the major points of the original document?"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/08_github-com-LBSHall-awesome-project-ideas.txt",
+  "retriever": {
+   "query": "What question does the Movie Recommender project idea pose?",
+   "ideal_answer": "Whether you can predict the rating a user will give on a movie.",
+   "evidence": [
+    "Movie Recommender Can you predict the rating a user will give on a movie?"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the satellite imagery project idea ask?",
+   "ideal_context": [
+    "Satellite Imagery Processing for Socioeconomic Analysis Can you estimate the standard of living or energy consumption of a place from night time satellite imagery?"
+   ]
+  },
+  "correctness": {
+   "question": "What does the image segmentation and object detection idea ask?",
+   "ideal_answer": "Whether you can extract an object of interest from an image.",
+   "evidence": [
+    "Image Segmentation/Object Detection Can you extract an object of interest from an image?"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/11_github-com-fastapi-fastapi.txt",
+  "retriever": {
+   "query": "What does the fastapi dev command do?",
+   "ideal_answer": "It reads your main.py file automatically, detects the FastAPI app in it, and starts a server using Uvicorn.",
+   "evidence": [
+    "The command fastapi dev reads your main.py file automatically, detects the FastAPI app in it, and starts a server using Uvicorn"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the FastAPI recap say you declare once?",
+   "ideal_context": [
+    "Recap In summary, you declare once the types of parameters, body, etc."
+   ]
+  },
+  "correctness": {
+   "question": "Where are the interactive API docs in the FastAPI example?",
+   "ideal_answer": "At http://127.0.0.1:8000/docs.",
+   "evidence": [
+    "Now go to http://127.0.0.1:8000/docs"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/11_github-com-fastapi-fastapi.txt",
+  "retriever": {
+   "query": "What does FastAPI check for the item_id and is_offer in the PUT example?",
+   "ideal_answer": "It validates that item_id is of type int for GET and PUT requests, and checks that the optional attribute is_offer, if present, is a bool.",
+   "evidence": [
+    "Validate that the item_id is of type int for GET and PUT requests.",
+    "Check that it has an optional attribute is_offer , that should be a bool , if present."
+   ]
+  },
+  "faithfulness": {
+   "query": "What is uvicorn used for with FastAPI?",
+   "ideal_context": [
+    "uvicorn - for the server that loads and serves your application."
+   ]
+  },
+  "correctness": {
+   "question": "Where can FastAPI apps be deployed?",
+   "ideal_answer": "To any cloud provider you choose.",
+   "evidence": [
+    "You can deploy FastAPI apps to any cloud provider you choose."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/16_github-com-rust-lang-rust.txt",
+  "retriever": {
+   "query": "What does the rust-lang/rust repository contain?",
+   "ideal_answer": "The compiler, standard library, and documentation.",
+   "evidence": [
+    "It contains the compiler, standard library, and documentation."
+   ]
+  },
+  "faithfulness": {
+   "query": "How does Rust ensure memory and thread safety, according to the README?",
+   "ideal_context": [
+    "Our rich type system and ownership model ensure memory and thread safety, reducing bugs at compile-time."
+   ]
+  },
+  "correctness": {
+   "question": "Which tools does the Rust README list under advanced tooling?",
+   "ideal_answer": "A package manager and build tool (Cargo), an auto-formatter (rustfmt), a linter (Clippy) and editor support (rust-analyzer).",
+   "evidence": [
+    "advanced tooling including package manager and build tool ( Cargo ), auto-formatter ( rustfmt ), linter ( Clippy ) and editor support ( rust-analyzer )."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/16_github-com-rust-lang-rust.txt",
+  "retriever": {
+   "query": "Under which licenses is Rust primarily distributed?",
+   "ideal_answer": "Both the MIT license and the Apache License (Version 2.0), with portions covered by various BSD-like licenses.",
+   "evidence": [
+    "Rust is primarily distributed under the terms of both the MIT license and the Apache License (Version 2.0), with portions covered by various BSD-like licenses."
+   ]
+  },
+  "faithfulness": {
+   "query": "Who owns the Rust and Cargo trademarks?",
+   "ideal_context": [
+    "The Rust Foundation owns and protects the Rust and Cargo trademarks and logos (the \"Rust Trademarks\")."
+   ]
+  },
+  "correctness": {
+   "question": "How does the README describe Rust's performance and suitability?",
+   "ideal_answer": "Fast and memory-efficient, suitable for critical services, embedded devices, and easily integrated with other languages.",
+   "evidence": [
+    "Fast and memory-efficient, suitable for critical services, embedded devices, and easily integrated with other languages."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/20_github-com-kubernetes-kubernetes.txt",
+  "retriever": {
+   "query": "What is Kubernetes according to its GitHub README?",
+   "ideal_answer": "An open source system for managing containerized applications across multiple hosts, also known as K8s.",
+   "evidence": [
+    "Kubernetes, also known as K8s, is an open source system for managing containerized applications across multiple hosts."
+   ]
+  },
+  "faithfulness": {
+   "query": "What experience does Kubernetes build upon?",
+   "ideal_context": [
+    "Kubernetes builds upon a decade and a half of experience at Google running production workloads at scale using a system called Borg , combined with best-of-breed ideas and practices from the community."
+   ]
+  },
+  "correctness": {
+   "question": "Which foundation hosts Kubernetes?",
+   "ideal_answer": "The Cloud Native Computing Foundation (CNCF).",
+   "evidence": [
+    "Kubernetes is hosted by the Cloud Native Computing Foundation ( CNCF )."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/20_github-com-kubernetes-kubernetes.txt",
+  "retriever": {
+   "query": "What basic mechanisms does Kubernetes provide?",
+   "ideal_answer": "Basic mechanisms for the deployment, maintenance, and scaling of applications.",
+   "evidence": [
+    "It provides basic mechanisms for the deployment, maintenance, and scaling of applications."
+   ]
+  },
+  "faithfulness": {
+   "query": "How can you build Kubernetes right away?",
+   "ideal_context": [
+    "If you want to build Kubernetes right away there are two options:",
+    "git clone https://github.com/kubernetes/kubernetes cd kubernetes make quick-release"
+   ]
+  },
+  "correctness": {
+   "question": "Where can you find information on building Kubernetes from source and contributing?",
+   "ideal_answer": "The community repository hosts all information about building Kubernetes from source, how to contribute code and documentation, and who to contact about what.",
+   "evidence": [
+    "The community repository hosts all information about building Kubernetes from source, how to contribute code and documentation, who to contact about what, etc."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/02_github-com-punkpeye-awesome-mcp-servers.txt",
+  "retriever": {
+   "query": "What is MCP according to the awesome-mcp-servers list?",
+   "ideal_answer": "An open protocol that enables AI models to securely interact with local and remote resources through standardized server implementations.",
+   "evidence": [
+    "is an open protocol that enables AI models to securely interact with local and remote resources through standardized server implementations."
+   ]
+  },
+  "faithfulness": {
+   "query": "What kinds of MCP servers does the list focus on?",
+   "ideal_context": [
+    "This list focuses on production-ready and experimental MCP servers that extend AI capabilities through file access, database connections, API integrations, and other contextual services."
+   ]
+  },
+  "correctness": {
+   "question": "What does the medal symbol mean in the awesome-mcp-servers legend?",
+   "ideal_answer": "Official implementation.",
+   "evidence": [
+    "🎖️ – official implementation"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/02_github-com-punkpeye-awesome-mcp-servers.txt",
+  "retriever": {
+   "query": "Does the awesome-mcp-servers list include hosted servers that you just connect to over a URL?",
+   "ideal_answer": "No. The list is for servers with a GitHub repo that you install and run yourself; hosted servers are listed in awesome-remote-mcp-servers.",
+   "evidence": [
+    "This list is for servers with a GitHub repo you install and run yourself.",
+    "Looking for a hosted server you just connect to over a URL?"
+   ]
+  },
+  "faithfulness": {
+   "query": "Which community channels does the awesome-mcp-servers list point to?",
+   "ideal_context": [
+    "r/mcp Reddit",
+    "Discord Server"
+   ]
+  },
+  "correctness": {
+   "question": "Where does the list point for hosted servers?",
+   "ideal_answer": "To awesome-remote-mcp-servers.",
+   "evidence": [
+    "awesome-remote-mcp-servers"
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/02_github-com-punkpeye-awesome-mcp-servers.txt",
+  "retriever": {
+   "query": "Which MCP server lets you search dashboards, investigate incidents and query datasources in Grafana?",
+   "ideal_answer": "grafana/mcp-grafana.",
+   "evidence": [
+    "grafana/mcp-grafana",
+    "Search dashboards, investigate incidents and query datasources in your Grafana instance."
+   ]
+  },
+  "faithfulness": {
+   "query": "What can you do with the Grafana MCP server?",
+   "ideal_context": [
+    "Search dashboards, investigate incidents and query datasources in your Grafana instance."
+   ]
+  },
+  "correctness": {
+   "question": "What can the Grafana MCP server do with incidents?",
+   "ideal_answer": "Investigate incidents.",
+   "evidence": [
+    "Search dashboards, investigate incidents and query datasources in your Grafana instance."
+   ]
+  }
+ },
+ {
+  "page": "3_github_readme/02_github-com-punkpeye-awesome-mcp-servers.txt",
+  "retriever": {
+   "query": "Which MCP server searches personal WhatsApp messages and contacts?",
+   "ideal_answer": "lharries/whatsapp-mcp.",
+   "evidence": [
+    "lharries/whatsapp-mcp",
+    "Search personal WhatsApp messages and contacts, and send messages to individuals or groups."
+   ]
+  },
+  "faithfulness": {
+   "query": "What actions does the WhatsApp MCP server support?",
+   "ideal_context": [
+    "Search personal WhatsApp messages and contacts, and send messages to individuals or groups."
+   ]
+  },
+  "correctness": {
+   "question": "Can the WhatsApp MCP server send messages to groups?",
+   "ideal_answer": "Yes, it can send messages to individuals or groups.",
+   "evidence": [
+    "Search personal WhatsApp messages and contacts, and send messages to individuals or groups."
+   ]
+  }
+ }
+]

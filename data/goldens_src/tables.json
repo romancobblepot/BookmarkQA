@@ -1,0 +1,707 @@
+[
+ {
+  "page": "5_table_heavy/01_en-wikipedia-org-wiki-List-of-countries-by-GDP-nominal.txt",
+  "retriever": {
+   "query": "Which country has the largest nominal GDP in the IMF 2026 projection, and what is the figure?",
+   "ideal_answer": "The United States, with 32,642,373 million US$ in the IMF (2026) column (World Bank 2025: 30,769,700; United Nations 2024: 29,298,000).",
+   "evidence": [
+    "| United States | 32,642,373 | 30,769,700 | 29,298,000 |"
+   ]
+  },
+  "faithfulness": {
+   "query": "Which three sources does the nominal GDP list use?",
+   "ideal_context": [
+    "The first list includes estimates compiled by the International Monetary Fund's World Economic Outlook, the second list shows the World Bank's data, and the third list includes data compiled by the United Nations Statistics Division.",
+    "| Country/Territory | IMF (2026)[1] | World Bank (2025)[6] | United Nations (2024)[7] |"
+   ]
+  },
+  "correctness": {
+   "question": "Which is larger in the IMF (2026) column, Germany's or Japan's nominal GDP, and what are the two figures?",
+   "ideal_answer": "Germany's is larger: 5,471,299 million US$ against Japan's 4,341,986 million US$.",
+   "evidence": [
+    "| Germany | 5,471,299 | 5,050,923 | 4,659,929 |",
+    "| Japan | 4,341,986 | 4,435,163 | 4,026,211 |"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/05_en-wikipedia-org-wiki-List-of-chemical-elements.txt",
+  "retriever": {
+   "query": "What are the symbol, group, block and melting point of iron in the list of chemical elements?",
+   "ideal_answer": "Iron has atomic number 26 and symbol Fe, sits in group 8, period 4, in the d-block, has an atomic weight of 55.845 and a melting point of 1811 K.",
+   "evidence": [
+    "| 26 | Fe | Iron | [ak] | 8 | 4 | d-block | 55.845 | 7.874 | 1811 | 3134 |"
+   ]
+  },
+  "faithfulness": {
+   "query": "How many chemical elements have been identified and named officially by IUPAC?",
+   "ideal_context": [
+    "118 chemical elements have been identified and named officially by IUPAC."
+   ]
+  },
+  "correctness": {
+   "question": "What are mercury's atomic number, melting point and state according to the list?",
+   "ideal_answer": "Mercury (Hg) has atomic number 80, a melting point of 234.43 K, and is listed as a liquid.",
+   "evidence": [
+    "| 80 | Hg | Mercury | [cn] | 12 | 6 | d-block | 200.59 | 13.534 | 234.43 | 629.88 | 0.14 | 2.00 | 0.085 | primordial | liquid |"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/06_en-wikipedia-org-wiki-List-of-tallest-buildings.txt",
+  "retriever": {
+   "query": "Which is the tallest building in the list, how tall is it and how many floors does it have?",
+   "ideal_answer": "The Burj Khalifa in Dubai, United Arab Emirates, completed in 2010: 828 m (2,717 ft) with 163 floors (plus 2 below ground).",
+   "evidence": [
+    "| 1 | Burj Khalifa | 828 | 2,717 | 163 (+ 2 below ground) |"
+   ]
+  },
+  "faithfulness": {
+   "query": "In 1996 the Council on Vertical Urbanism ranked buildings in four categories. What were they?",
+   "ideal_context": [
+    "In 1996, as a response to the dispute as to whether the Petronas Towers or the Sears Tower was taller,[7] the council listed and ranked buildings in four categories:[8]\n- height to structural or architectural top;\n- height to highest occupied floor;\n- height to top of roof (removed as category in November 2009);[9] and\n- height to top of any part of the building."
+   ]
+  },
+  "correctness": {
+   "question": "Which building is ranked third, where is it, how tall is it and when was it completed?",
+   "ideal_answer": "Shanghai Tower in Shanghai, China, completed in 2015: 632 m (2,073 ft) with 128 floors (plus 5 below ground).",
+   "evidence": [
+    "| 3 | Shanghai Tower | 632 | 2,073 | 128 (+ 5 below ground) | | Shanghai | China | 2015 |"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/09_www-iana-org-assignments-http-status-codes-http-status-codes-xhtml.txt",
+  "retriever": {
+   "query": "Which RFC defines the HTTP status code 207 Multi-Status and which one defines 208 Already Reported?",
+   "ideal_answer": "207 Multi-Status is defined in RFC 4918 and 208 Already Reported in RFC 5842.",
+   "evidence": [
+    "| 207 | Multi-Status | RFC 4918 |",
+    "| 208 | Already Reported | RFC 5842 |"
+   ]
+  },
+  "faithfulness": {
+   "query": "What do the five classes of HTTP status codes mean in the IANA registry?",
+   "ideal_context": [
+    "1xx: Informational - Request received, continuing process\n2xx: Success - The action was successfully received, understood, and accepted\n3xx: Redirection - Further action must be taken in order to complete the request\n4xx: Client Error - The request contains bad syntax or cannot be fulfilled\n5xx: Server Error - The server failed to fulfill an apparently valid request"
+   ]
+  },
+  "correctness": {
+   "question": "What is the registry's description and reference for status code 418?",
+   "ideal_answer": "Code 418 is listed as \"(Unused)\" with the reference RFC 9110, Section 15.5.19.",
+   "evidence": [
+    "| 418 | (Unused) | RFC 9110, Section 15.5.19 |"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/10_www-postgresql-org-docs-current-errcodes-appendix-html.txt",
+  "retriever": {
+   "query": "What is the PostgreSQL condition name for error code 08006?",
+   "ideal_answer": "Error code 08006 has the condition name connection_failure, in Class 08 (Connection Exception).",
+   "evidence": [
+    "| Class 08 — Connection Exception |",
+    "| 08006 | connection_failure |"
+   ]
+  },
+  "faithfulness": {
+   "query": "What do the first two and the last three characters of a PostgreSQL error code mean?",
+   "ideal_context": [
+    "According to the standard, the first two characters of an error code denote a class of errors, while the last three characters indicate a specific condition within that class."
+   ]
+  },
+  "correctness": {
+   "question": "What is the standard error code of each error class and when is it used?",
+   "ideal_answer": "Each error class has a standard error code whose last three characters are 000. It is used only for error conditions that fall within the class but do not have any more-specific code assigned.",
+   "evidence": [
+    "having the last three characters 000. This code is used only for error conditions that fall within the class but do not have any more-specific code assigned."
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/13_www-x-rates-com-table-from-USD-amount-1.txt",
+  "retriever": {
+   "query": "How many Japanese yen is one US dollar in the exchange rate table, and what is the inverse rate?",
+   "ideal_answer": "1 USD is 161.154596 Japanese yen, and the inverse rate is 0.006205 USD per yen.",
+   "evidence": [
+    "| Japanese Yen | 161.154596 | 0.006205 |"
+   ]
+  },
+  "faithfulness": {
+   "query": "What are the euro's rate and inverse rate against the US dollar in the table?",
+   "ideal_context": [
+    "| US Dollar | 1.00 USD | inv. 1.00 USD |",
+    "| Euro | 0.925081 | 1.080987 |"
+   ]
+  },
+  "correctness": {
+   "question": "Does one US dollar buy more Indian rupees or more Swiss francs, and how many of each?",
+   "ideal_answer": "More Indian rupees: 92.392331 rupees against 0.860023 Swiss francs.",
+   "evidence": [
+    "| Indian Rupee | 92.392331 | 0.010823 |",
+    "| Swiss Franc | 0.860023 | 1.162759 |"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/14_www-w3schools-com-tags-ref-httpmessages-asp.txt",
+  "retriever": {
+   "query": "What does the HTTP status code 503 mean?",
+   "ideal_answer": "503 Service Unavailable means the server is currently unavailable (overloaded or down).",
+   "evidence": [
+    "| 503 Service Unavailable | The server is currently unavailable (overloaded or down) |"
+   ]
+  },
+  "faithfulness": {
+   "query": "What is an HTTP status code?",
+   "ideal_context": [
+    "Every time a browser asks a server for something, the server sends back a short code that says how it went. This code is called an HTTP status code."
+   ]
+  },
+  "correctness": {
+   "question": "What is the difference between the status codes 301 and 302?",
+   "ideal_answer": "301 Moved Permanently means the requested page has moved to a new URL, while 302 Found means the requested page has moved temporarily to a new URL.",
+   "evidence": [
+    "| 301 Moved Permanently | The requested page has moved to a new URL |",
+    "| 302 Found | The requested page has moved temporarily to a new URL |"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/17_www-iban-com-country-codes.txt",
+  "retriever": {
+   "query": "What are the alpha-2, alpha-3 and numeric ISO 3166 codes for Albania?",
+   "ideal_answer": "Albania's codes are AL (alpha-2), ALB (alpha-3) and 008 (numeric).",
+   "evidence": [
+    "| Albania | AL | ALB | 008 |"
+   ]
+  },
+  "faithfulness": {
+   "query": "What are the ISO 3166 country codes used for?",
+   "ideal_context": [
+    "These codes are used throughout the IT industry by computer systems and software to ease the identification of country names."
+   ]
+  },
+  "correctness": {
+   "question": "What are the alpha-2, alpha-3 and numeric codes for Bonaire, Sint Eustatius and Saba?",
+   "ideal_answer": "BQ (alpha-2), BES (alpha-3) and 535 (numeric).",
+   "evidence": [
+    "| Bonaire, Sint Eustatius and Saba | BQ | BES | 535 |"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/19_learn-microsoft-com-en-us-windows-win32-debug-system-error-codes-0-499.txt",
+  "retriever": {
+   "query": "What does the Windows system error ERROR_ACCESS_DENIED (code 5) mean?",
+   "ideal_answer": "ERROR_ACCESS_DENIED is error code 5 (0x5) and its description is \"Access is denied.\"",
+   "evidence": [
+    "ERROR_ACCESS_DENIED 5 (0x5) Access is denied."
+   ]
+  },
+  "faithfulness": {
+   "query": "Which function returns the system error codes 0 to 499?",
+   "ideal_context": [
+    "The following list describes system error codes (errors 0 to 499). They are returned by the GetLastError function when many functions fail."
+   ]
+  },
+  "correctness": {
+   "question": "What is the decimal and hexadecimal value of ERROR_DISK_FULL and what does it mean?",
+   "ideal_answer": "ERROR_DISK_FULL is 112 (0x70): there is not enough space on the disk.",
+   "evidence": [
+    "ERROR_DISK_FULL 112 (0x70) There is not enough space on the disk."
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/04_en-wikipedia-org-wiki-Comparison-of-programming-languages.txt",
+  "retriever": {
+   "query": "Is Rust object-oriented in the general comparison of programming languages, and how is it standardized?",
+   "ideal_answer": "The table says Rust \"Can be viewed as\" object-oriented, and its standardization is described as a de facto standard by the official Rust releases.",
+   "evidence": [
+    "| Rust | Application, server-side, system, web | Yes | Can be viewed as[46] | Yes | Yes | Yes |",
+    "De facto standard by the official Rust releases"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the general comparison table of programming languages compare?",
+   "ideal_context": [
+    "The following table compares general and technical information for a selection of commonly used programming languages."
+   ]
+  },
+  "correctness": {
+   "question": "How is Python's standardization described and which other paradigm is listed for it?",
+   "ideal_answer": "Python is described as a de facto standard via Python Enhancement Proposals (PEPs), and its other paradigm is aspect-oriented.",
+   "evidence": [
+    "| Python | Application, general, web, scripting, artificial intelligence, scientific computing | Yes | Yes | Yes | Yes | Yes | Yes | Aspect-oriented | De facto standard via Python Enhancement Proposals (PEPs) |"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/02_en-wikipedia-org-wiki-List-of-countries-and-dependencies-by-population.txt",
+  "retriever": {
+   "query": "In the list of countries by population, what is Pakistan's population, its share of the world, and the date and source of the figure?",
+   "ideal_answer": "Pakistan has 241,499,431 people, 2.9% of the world, as of 1 Mar 2023, from the 2023 census result.",
+   "evidence": [
+    "| Pakistan | 241,499,431 | 2.9% | 1 Mar 2023 | 2023 census result[8]"
+   ]
+  },
+  "faithfulness": {
+   "query": "What are Ethiopia's population figure, share and source in the population list?",
+   "ideal_context": [
+    "| Ethiopia | 111,652,998 | 1.3% | 1 Jul 2025 | National annual projection[18]"
+   ]
+  },
+  "correctness": {
+   "question": "How and for which date is France's population figure given?",
+   "ideal_answer": "69,081,996 (0.8%), as of 1 Jan 2026, a yearly national estimate.",
+   "evidence": [
+    "| France | 69,081,996 | 0.8% | 1 Jan 2026 | Yearly national estimate[27]"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/02_en-wikipedia-org-wiki-List-of-countries-and-dependencies-by-population.txt",
+  "retriever": {
+   "query": "What kind of source and which date does Poland's population figure have in the list?",
+   "ideal_answer": "37,212,000 (0.4%) as of 30 Sep 2026, a monthly national estimate.",
+   "evidence": [
+    "| Poland | 37,212,000 | 0.4% | 30 Sep 2026 | Monthly national estimate[53]"
+   ]
+  },
+  "faithfulness": {
+   "query": "What are Nepal's population figure and date?",
+   "ideal_context": [
+    "| Nepal | 30,034,040 | 0.4% | 1 Jul 2026 | National annual projection[62]"
+   ]
+  },
+  "correctness": {
+   "question": "What is Algeria's population and share of the world?",
+   "ideal_answer": "47,400,000, which is 0.6%, as of 1 Jan 2025 (a national annual projection).",
+   "evidence": [
+    "| Algeria | 47,400,000 | 0.6% | 1 Jan 2025 | National annual projection[37]"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/02_en-wikipedia-org-wiki-List-of-countries-and-dependencies-by-population.txt",
+  "retriever": {
+   "query": "What are the population figures and dates for Bolivia and Papua New Guinea in the list?",
+   "ideal_answer": "Bolivia has 11,365,333 (0.1%) as of 23 Mar 2024 (2024 census result); Papua New Guinea has 10,185,363 (0.1%) as of 16 Jun 2024 (2024 census result).",
+   "evidence": [
+    "| Bolivia | 11,365,333 | 0.1% | 23 Mar 2024 | 2024 census result[97]",
+    "| Papua New Guinea | 10,185,363 | 0.1% | 16 Jun 2024 | 2024 census result[106]"
+   ]
+  },
+  "faithfulness": {
+   "query": "From which source does Libya's population figure come?",
+   "ideal_context": [
+    "| Libya | 7,539,852 | 0.09% | 1 Jul 2026 | UN projection[115]"
+   ]
+  },
+  "correctness": {
+   "question": "What is the population of the Republic of the Congo and when was it counted?",
+   "ideal_answer": "6,142,180 (0.07%), as of 17 May 2023, from the 2023 census result.",
+   "evidence": [
+    "| Republic of the Congo | 6,142,180 | 0.07% | 17 May 2023 | 2023 census result[124]"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/02_en-wikipedia-org-wiki-List-of-countries-and-dependencies-by-population.txt",
+  "retriever": {
+   "query": "What share of the world population does India hold in the population pie chart legend, and what do the other countries hold?",
+   "ideal_answer": "India holds 17.3% and the other countries together hold 46.0%.",
+   "evidence": [
+    "India (17.3%)",
+    "Other countries (46.0%)"
+   ]
+  },
+  "faithfulness": {
+   "query": "What are Luxembourg's population, share and source in the list?",
+   "ideal_context": [
+    "| Luxembourg | 690,959 | 0.008% | 1 Jan 2026 | Official estimate[181]"
+   ]
+  },
+  "correctness": {
+   "question": "What are Mauritius's population figures in the list?",
+   "ideal_answer": "1,240,316 (0.01%) as of 30 Jun 2026, a national estimate.",
+   "evidence": [
+    "| Mauritius | 1,240,316 | 0.01% | 30 Jun 2026 | National estimate[172]"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/08_en-wikipedia-org-wiki-List-of-metro-systems.txt",
+  "retriever": {
+   "query": "In the metro systems by country table, what are China's number of systems, length, lines, stations and inauguration year?",
+   "ideal_answer": "47 systems, 12,460.796 km (7,742.780 mi) in length, 339 lines, 6612 stations, inaugurated in 1971.",
+   "evidence": [
+    "| China | 47 | 12,460.796 km (7,742.780 mi) | 339 | 6612 | 2.10 (2020)[R Nb 27] | 1971"
+   ]
+  },
+  "faithfulness": {
+   "query": "What are Japan's metro figures in the country table?",
+   "ideal_context": [
+    "| Japan | 21[R Nb 14] | 905.9 km (562.9 mi) | 55 | 749 | 8.19 (2019) | 1927"
+   ]
+  },
+  "correctness": {
+   "question": "What are Germany's metro figures: systems, length, lines, stations and inauguration?",
+   "ideal_answer": "4 systems, 386.8 km (240.3 mi), 24 lines, 413 stations, inaugurated in 1902.",
+   "evidence": [
+    "| Germany | 4 | 386.8 km (240.3 mi) | 24 | 413 | 3.59 (2019) | 1902"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/08_en-wikipedia-org-wiki-List-of-metro-systems.txt",
+  "retriever": {
+   "query": "What are India's metro figures in the country table (systems, length, lines, stations, inauguration)?",
+   "ideal_answer": "22 systems, 1,193.579 km (741.656 mi), 51 lines, 878 stations, inaugurated in 1984.",
+   "evidence": [
+    "| India | 22[R Nb 28] | 1,193.579 km (741.656 mi)[R Nb 29] | 51[R Nb 30] | 878[R Nb 31] | 3.70 (2021)[R Nb 32] | 1984"
+   ]
+  },
+  "faithfulness": {
+   "query": "What are France's metro figures in the country table?",
+   "ideal_context": [
+    "| France | 6 | 398.3 km (247.5 mi) | 28 | 517 | 3.70 (2019–20) | 1900"
+   ]
+  },
+  "correctness": {
+   "question": "What are the United States' metro figures in the country table?",
+   "ideal_answer": "16 systems, 1,395.71 km (867.25 mi), 71 lines, 1,083 stations, inaugurated in 1892.",
+   "evidence": [
+    "| United States | 16 | 1,395.71 km (867.25 mi) | 71 | 1,083 | 1.66 (2022) | 1892"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/08_en-wikipedia-org-wiki-List-of-metro-systems.txt",
+  "retriever": {
+   "query": "Which country with a single metro system of 21.3 km (13.2 mi) and 16 stations was inaugurated in 2022?",
+   "ideal_answer": "Bangladesh: 1 system, 21.3 km (13.2 mi), 1 line, 16 stations, inaugurated in 2022.",
+   "evidence": [
+    "| Bangladesh | 1 | 21.3 km (13.2 mi) | 1 | 16 | N/a | 2022"
+   ]
+  },
+  "faithfulness": {
+   "query": "What are Russia's metro figures in the country table?",
+   "ideal_context": [
+    "| Russia | 7 | 753.1 km (468.0 mi) | 30 | 376 | 4.62 (2022) | 1935"
+   ]
+  },
+  "correctness": {
+   "question": "What are Spain's metro figures in the country table?",
+   "ideal_answer": "4 systems, 527.88 km (328.01 mi), 23 lines, 539 stations, inaugurated in 1919.",
+   "evidence": [
+    "| Spain | 4 | 527.88 km (328.01 mi) | 23 | 539 | 1.43 (2019) | 1919"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/08_en-wikipedia-org-wiki-List-of-metro-systems.txt",
+  "retriever": {
+   "query": "How does the International Association of Public Transport define metro systems?",
+   "ideal_answer": "As urban passenger transport systems operated on their own right of way and segregated from general road and pedestrian traffic.",
+   "evidence": [
+    "defines metro systems as urban passenger transport systems"
+   ]
+  },
+  "faithfulness": {
+   "query": "How are stations counted in the metro network column?",
+   "ideal_context": [
+    "The number of stations in the metro network, with stations connected by transfer counted as one."
+   ]
+  },
+  "correctness": {
+   "question": "When did construction of the Tel Aviv Metro start and when is it projected to open?",
+   "ideal_answer": "Construction started in 2025 and the projected opening is 2037.",
+   "evidence": [
+    "| Tel Aviv Metro | Tel Aviv | Israel | 2025 | 2037[456]"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/03_en-wikipedia-org-wiki-List-of-HTTP-status-codes.txt",
+  "retriever": {
+   "query": "What does HTTP 308 Permanent Redirect do differently from 301?",
+   "ideal_answer": "All future requests should be directed to the given URI; 308 parallels 301 but does not allow the HTTP method to change.",
+   "evidence": [
+    "This and all future requests should be directed to the given URI. 308 parallels the behavior of 301, but does not allow the HTTP method to change."
+   ]
+  },
+  "faithfulness": {
+   "query": "What is HTTP status 418 and why does it exist?",
+   "ideal_context": [
+    "This code was defined in 1998 as one of the traditional April Fools' jokes by the IETF, in RFC 2324, Hyper Text Coffee Pot Control Protocol, and is not expected to be implemented by actual HTTP servers."
+   ]
+  },
+  "correctness": {
+   "question": "What does 429 Too Many Requests mean and which RFC defines it?",
+   "ideal_answer": "The user has sent too many requests in a given amount of time, for use with rate-limiting schemes; it is defined in RFC 6585.",
+   "evidence": [
+    "429 Too Many Requests (RFC 6585)",
+    "The user has sent too many requests in a given amount of time. Intended for use with rate-limiting schemes."
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/03_en-wikipedia-org-wiki-List-of-HTTP-status-codes.txt",
+  "retriever": {
+   "query": "What does HTTP 451 mean, and why was the number 451 chosen?",
+   "ideal_answer": "A server operator received a legal demand to deny access to a resource. The code 451 was chosen as a reference to the novel Fahrenheit 451.",
+   "evidence": [
+    "A server operator has received a legal demand to deny access to a resource or to a set of resources that includes the requested resource.",
+    "The code 451 was chosen as a reference to the novel Fahrenheit 451."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does HTTP 504 Gateway Timeout mean?",
+   "ideal_context": [
+    "The server was acting as a gateway or proxy and did not receive a timely response from the upstream server."
+   ]
+  },
+  "correctness": {
+   "question": "What does the Cloudflare status 522 Connection Timed Out mean?",
+   "ideal_answer": "Cloudflare timed out contacting the origin server.",
+   "evidence": [
+    "522 Connection Timed Out",
+    "Cloudflare timed out contacting the origin server."
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/03_en-wikipedia-org-wiki-List-of-HTTP-status-codes.txt",
+  "retriever": {
+   "query": "What does HTTP 413 Content Too Large mean, and what was it previously called?",
+   "ideal_answer": "The request is larger than the server is willing or able to process. It was previously called \"Request Entity Too Large\" and \"Payload Too Large\".",
+   "evidence": [
+    "The request is larger than the server is willing or able to process. Previously called \"Request Entity Too Large\" and \"Payload Too Large\"."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does HTTP 300 Multiple Choices indicate?",
+   "ideal_context": [
+    "Indicates multiple options for the resource from which the client may choose (via agent-driven content negotiation)."
+   ]
+  },
+  "correctness": {
+   "question": "Which RFC defines HTTP 103 Early Hints?",
+   "ideal_answer": "RFC 8297.",
+   "evidence": [
+    "103 Early Hints (RFC 8297)"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/07_en-wikipedia-org-wiki-Comparison-of-relational-database-management-sys.txt",
+  "retriever": {
+   "query": "In the RDBMS comparison, who maintains PostgreSQL, when did it first appear, and under which license is it released?",
+   "ideal_answer": "The PostgreSQL Global Development Group; first released 1989-06; the Postgres License.",
+   "evidence": [
+    "| PostgreSQL | PostgreSQL Global Development Group | 1989-06 | 17.4 | 2025-02-21[37] | Postgres License[38]"
+   ]
+  },
+  "faithfulness": {
+   "query": "Who maintains SQLite and under which license is it released?",
+   "ideal_context": [
+    "| SQLite | D. Richard Hipp | 2000-09-12 | 3.55.0[40] | 2026-12-07; 4 days ago | Public domain"
+   ]
+  },
+  "correctness": {
+   "question": "Who maintains MariaDB, when did it first appear and under which license?",
+   "ideal_answer": "MariaDB Community; 2010-02-01; GPL v2 and LGPL (for client-libraries).",
+   "evidence": [
+    "| MariaDB | MariaDB Community | 2010-02-01 | 13.1.2[20] | 2026-11-21; 20 days ago | GPL v2, LGPL (for client-libraries)[21]"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/07_en-wikipedia-org-wiki-Comparison-of-relational-database-management-sys.txt",
+  "retriever": {
+   "query": "Which RDBMS in the feature comparison uses database-level locking instead of fine-grained locking?",
+   "ideal_answer": "SQLite (\"No (Database-level locking)\" under fine-grained locking).",
+   "evidence": [
+    "| SQLite | Yes | Yes | Yes | No (Database-level locking)[72] | No | Optional[73] | API & SQL | Yes"
+   ]
+  },
+  "faithfulness": {
+   "query": "What fine-grained locking does PostgreSQL have in the feature table?",
+   "ideal_context": [
+    "| PostgreSQL | Yes | Yes | Yes | Yes (Row-level locking)[67] | Yes | Yes | API & GUI & SQL | No[68]"
+   ]
+  },
+  "correctness": {
+   "question": "What are MariaDB's ACID, referential integrity and transaction values in the feature table?",
+   "ideal_answer": "ACID: Yes (with a footnote); referential integrity: Yes; transactions: Yes except for DDL.",
+   "evidence": [
+    "| MariaDB | Yes2 | Yes | Yes2 except for DDL[61][62] | Yes (Row-level locking) | Yes | Yes | SQL | Yes"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/07_en-wikipedia-org-wiki-Comparison-of-relational-database-management-sys.txt",
+  "retriever": {
+   "query": "When was 4D (4th Dimension) first released and who makes it?",
+   "ideal_answer": "4D S.A.S. released it in 1984; the version listed is v16.0, with a latest release date 2017-01-10, and it is proprietary.",
+   "evidence": [
+    "| 4D (4th Dimension) | 4D S.A.S. | 1984 | v16.0 | 2017-01-10[1] | Proprietary"
+   ]
+  },
+  "faithfulness": {
+   "query": "Who makes IBM Db2 and when did it first appear?",
+   "ideal_context": [
+    "| IBM Db2 | IBM | 1983 | 12.1[11] | 2024-11-14; 2 years ago | Proprietary"
+   ]
+  },
+  "correctness": {
+   "question": "Who makes Microsoft SQL Server and when did it first appear?",
+   "ideal_answer": "Microsoft, 1989; proprietary.",
+   "evidence": [
+    "| Microsoft SQL Server | Microsoft | 1989 | 2025[24] | 2025-11-18; 12 months ago | Proprietary"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/07_en-wikipedia-org-wiki-Comparison-of-relational-database-management-sys.txt",
+  "retriever": {
+   "query": "Which storage engine gives MariaDB and MySQL their ACID compliance?",
+   "ideal_answer": "The default InnoDB storage engine.",
+   "evidence": [
+    "Note (2): MariaDB and MySQL provide ACID compliance through the default InnoDB storage engine.[75][76]"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the operating system table of the RDBMS comparison show?",
+   "ideal_context": [
+    "The operating systems that the RDBMSes can run on."
+   ]
+  },
+  "correctness": {
+   "question": "What type of locking does Mimer SQL use in the feature table?",
+   "ideal_answer": "Optimistic locking.",
+   "evidence": [
+    "| Mimer SQL | Yes | Yes | Yes | Yes (Optimistic locking) | Yes | Yes | API & GUI & SQL | Yes"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/15_docs-python-org-3-library-codecs-html.txt",
+  "retriever": {
+   "query": "Which Python standard encoding has the aliases U8, UTF, utf8 and cp65001, and which languages does it cover?",
+   "ideal_answer": "utf_8, which covers all languages.",
+   "evidence": [
+    "| utf_8 | U8, UTF, utf8, cp65001 | all languages"
+   ]
+  },
+  "faithfulness": {
+   "query": "What aliases and language coverage does the latin_1 codec have?",
+   "ideal_context": [
+    "| latin_1 | iso-8859-1, iso8859-1, 8859, cp819, latin, latin1, L1 | Western Europe"
+   ]
+  },
+  "correctness": {
+   "question": "What aliases and language does the ascii codec have?",
+   "ideal_answer": "Aliases 646 and us-ascii; English.",
+   "evidence": [
+    "| ascii | 646, us-ascii | English"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/15_docs-python-org-3-library-codecs-html.txt",
+  "retriever": {
+   "query": "What is the signature of codecs.decode?",
+   "ideal_answer": "codecs.decode(obj, encoding='utf-8', errors='strict').",
+   "evidence": [
+    "codecs.decode(obj, encoding='utf-8', errors='strict')"
+   ]
+  },
+  "faithfulness": {
+   "query": "What should a codec search function return if it cannot find an encoding?",
+   "ideal_context": [
+    "In case a search function cannot find a given encoding, it should return None."
+   ]
+  },
+  "correctness": {
+   "question": "Can stream codecs maintain state?",
+   "ideal_answer": "Yes, stream codecs can maintain state.",
+   "evidence": [
+    "Stream codecs can maintain state."
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/16_www-w3-org-TR-PNG.txt",
+  "retriever": {
+   "query": "What are the ordering rules for the IHDR, PLTE and IEND chunks in PNG?",
+   "ideal_answer": "IHDR shall be first, PLTE goes before the first IDAT, and IEND shall be last.",
+   "evidence": [
+    "| IHDR | No | Shall be first",
+    "| PLTE | No | Before first IDAT",
+    "| IEND | No | Shall be last"
+   ]
+  },
+  "faithfulness": {
+   "query": "Can a PNG have multiple IDAT chunks, and how must they be placed?",
+   "ideal_context": [
+    "| IDAT | Yes | Multiple IDAT chunks shall be consecutive"
+   ]
+  },
+  "correctness": {
+   "question": "Where must the tRNS chunk appear in a PNG datastream?",
+   "ideal_answer": "After PLTE and before IDAT.",
+   "evidence": [
+    "| tRNS | No | After PLTE; before IDAT"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/16_www-w3-org-TR-PNG.txt",
+  "retriever": {
+   "query": "What does the ancillary bit of a PNG chunk name mean?",
+   "ideal_answer": "The first byte: 0 (uppercase) means the chunk is critical, 1 (lowercase) means ancillary.",
+   "evidence": [
+    "Ancillary bit: first byte | 0 (uppercase) = critical, 1 (lowercase) = ancillary."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the safe-to-copy bit mean in a PNG chunk name?",
+   "ideal_context": [
+    "Safe-to-copy bit: fourth byte | 0 (uppercase) = unsafe to copy, 1 (lowercase) = safe to copy."
+   ]
+  },
+  "correctness": {
+   "question": "What rule applies to the reserved bit, the third byte of a PNG chunk name?",
+   "ideal_answer": "It is 0 (uppercase) in this version of PNG; if it is 1, the datastream does not conform to this version of PNG.",
+   "evidence": [
+    "Reserved bit: third byte | 0 (uppercase) in this version of PNG. If the reserved bit is 1, the datastream does not conform to this version of PNG."
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/16_www-w3-org-TR-PNG.txt",
+  "retriever": {
+   "query": "What does a PNG datastream consist of?",
+   "ideal_answer": "A PNG signature followed by a sequence of chunks; it is the result of encoding a PNG image.",
+   "evidence": [
+    "The PNG datastream consists of a PNG signature followed by a sequence of chunks. It is the result of encoding a PNG image."
+   ]
+  },
+  "faithfulness": {
+   "query": "What is the PLTE chunk in PNG?",
+   "ideal_context": [
+    "PLTE: palette table associated with indexed PNG images."
+   ]
+  },
+  "correctness": {
+   "question": "What does each pixel consist of in a greyscale image with alpha?",
+   "ideal_answer": "Two samples: a grey sample and an alpha sample.",
+   "evidence": [
+    "Each pixel consists of two samples: a grey sample and an alpha sample."
+   ]
+  }
+ }
+]

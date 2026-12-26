@@ -1,0 +1,721 @@
+[
+ {
+  "page": "6_pdfs/04_arxiv-org-pdf-1706-03762.txt",
+  "retriever": {
+   "query": "What Adam optimizer settings and how many warmup steps does the Transformer use for training?",
+   "ideal_answer": "Adam with beta1 = 0.9, beta2 = 0.98 and epsilon = 10^-9, and warmup_steps = 4000: the learning rate increases linearly for the first warmup steps and then decreases proportionally to the inverse square root of the step number.",
+   "evidence": [
+    "We used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9.",
+    "We used warmup_steps = 4000."
+   ]
+  },
+  "faithfulness": {
+   "query": "What beam search settings does the Transformer use when decoding?",
+   "ideal_context": [
+    "We used beam search with a beam size of 4 and length penalty"
+   ]
+  },
+  "correctness": {
+   "question": "What output dimension do the Transformer's sub-layers and embedding layers produce, and how many identical layers does the decoder have?",
+   "ideal_answer": "Outputs of dimension dmodel = 512; the decoder is a stack of N = 6 identical layers.",
+   "evidence": [
+    "produce outputs of dimension dmodel = 512.",
+    "The decoder is also composed of a stack of N = 6 identical layers."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/05_arxiv-org-pdf-1810-04805.txt",
+  "retriever": {
+   "query": "What fraction of tokens does BERT mask for prediction, and how are the chosen tokens replaced?",
+   "ideal_answer": "15% of the token positions are chosen at random for prediction; a chosen token is replaced with the [MASK] token 80% of the time, a random token 10% of the time, and left unchanged 10% of the time.",
+   "evidence": [
+    "The training data generator chooses 15% of the token positions at random for prediction.",
+    "we replace the i-th token with (1) the [MASK] token 80% of the time (2) a random token 10% of the time (3) the unchanged i-th token 10% of the time."
+   ]
+  },
+  "faithfulness": {
+   "query": "What are the two BERT model sizes the paper reports, and what are their dimensions?",
+   "ideal_context": [
+    "We primarily report results on two model sizes: BERTBASE (L=12, H=768, A=12, Total Param- eters=110M) and BERTLARGE (L=24, H=1024, A=16, Total Parameters=340M)."
+   ]
+  },
+  "correctness": {
+   "question": "With what batch size and for how many steps was BERT pre-trained?",
+   "ideal_answer": "A batch size of 256 sequences (128,000 tokens per batch) for 1,000,000 steps, about 40 epochs over the 3.3 billion word corpus.",
+   "evidence": [
+    "We train with batch size of 256 sequences (256 sequences * 512 tokens = 128,000 tokens/batch) for 1,000,000 steps, which is approximately 40 epochs over the 3.3 billion word corpus."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/09_bitcoin-org-bitcoin-pdf.txt",
+  "retriever": {
+   "query": "How does the Bitcoin paper define an electronic coin and how is it transferred?",
+   "ideal_answer": "An electronic coin is defined as a chain of digital signatures. Each owner transfers the coin to the next by digitally signing a hash of the previous transaction and the public key of the next owner, and adding these to the end of the coin.",
+   "evidence": [
+    "We define an electronic coin as a chain of digital signatures.",
+    "Each owner transfers the coin to the next by digitally signing a hash of the previous transaction and the public key of the next owner and adding these to the end of the coin."
+   ]
+  },
+  "faithfulness": {
+   "query": "Under what condition is the system secure?",
+   "ideal_context": [
+    "The system is secure as long as honest nodes collectively control more CPU power than any cooperating group of attacker nodes."
+   ]
+  },
+  "correctness": {
+   "question": "What is the problem with solving double spending by using a central mint?",
+   "ideal_answer": "The fate of the entire money system depends on the company running the mint, with every transaction having to go through them, just like a bank.",
+   "evidence": [
+    "the fate of the entire money system depends on the company running the mint, with every transaction having to go through them, just like a bank."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/10_static-googleusercontent-com-media-research-google-com-en-archive-mapr.txt",
+  "retriever": {
+   "query": "What partitioning function does MapReduce use by default for the intermediate keys?",
+   "ideal_answer": "A default partitioning function that uses hashing, for example hash(key) mod R, which tends to give fairly well-balanced partitions.",
+   "evidence": [
+    "A default partitioning function is provided that uses hashing",
+    "This tends to result in fairly well-balanced partitions."
+   ]
+  },
+  "faithfulness": {
+   "query": "What is a straggler in MapReduce?",
+   "ideal_context": [
+    "One of the common causes that lengthens the total time taken for a MapReduce operation is a",
+    "a ma- chine that takes an unusually long time to complete one of the last few map or reduce tasks in the computation."
+   ]
+  },
+  "correctness": {
+   "question": "Into how many pieces, and of what typical size, does the MapReduce library split the input files?",
+   "ideal_answer": "Into M pieces of typically 16 megabytes to 64 megabytes per piece, which the user can control with an optional parameter.",
+   "evidence": [
+    "into M pieces of typically 16 megabytes to 64 megabytes (MB) per piece"
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/11_static-googleusercontent-com-media-research-google-com-en-archive-bigt.txt",
+  "retriever": {
+   "query": "How is a Bigtable map indexed, and what is each value?",
+   "ideal_answer": "The map is indexed by a row key, a column key and a timestamp; each value is an uninterpreted array of bytes.",
+   "evidence": [
+    "The map is indexed by a row key, column key, and a timestamp; each value in the map is an uninterpreted array of bytes."
+   ]
+  },
+  "faithfulness": {
+   "query": "How large are Bigtable tablets by default?",
+   "ideal_context": [
+    "As a table grows, it is auto- matically split into multiple tablets, each approximately 100-200 MB in size by default."
+   ]
+  },
+  "correctness": {
+   "question": "What is a locality group in Bigtable, and what is generated for each one?",
+   "ideal_answer": "Clients can group multiple column families together into a locality group, and a separate SSTable is generated for each locality group in each tablet.",
+   "evidence": [
+    "Clients can group multiple column families together into a locality group. A separate SSTable is generated for each locality group in each tablet."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/12_raft-github-io-raft-pdf.txt",
+  "retriever": {
+   "query": "How does Raft choose election timeouts to prevent split votes?",
+   "ideal_answer": "Election timeouts are chosen randomly from a fixed interval (e.g., 150-300ms), which spreads out the servers so that in most cases only a single server times out, wins the election and sends heartbeats.",
+   "evidence": [
+    "election timeouts are chosen randomly from a ﬁxed interval (e.g., 150–300ms).",
+    "This spreads out the servers so that in most cases only a single server will time out"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the Log Matching property of Raft guarantee?",
+   "ideal_context": [
+    "Log Matching: if two logs contain an entry with the same index and term, then the logs are identical in all entries up through the given index."
+   ]
+  },
+  "correctness": {
+   "question": "How many server failures can a typical Raft cluster tolerate, and when is it fully functional?",
+   "ideal_answer": "A typical cluster of five servers can tolerate the failure of any two servers; it is fully functional as long as any majority of the servers are operational and can communicate.",
+   "evidence": [
+    "They are fully functional (available) as long as any majority of the servers are operational and can com- municate with each other and with clients. Thus, a typical cluster of ﬁve servers can tolerate the failure of any two servers."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/13_lamport-azurewebsites-net-pubs-paxos-simple-pdf.txt",
+  "retriever": {
+   "query": "Which three classes of agents perform the roles in the Paxos consensus algorithm?",
+   "ideal_answer": "Proposers, acceptors, and learners. In an implementation a single process may act as more than one agent.",
+   "evidence": [
+    "We let the three roles in the consensus algorithm be performed by three classes of agents: proposers, acceptors, and learners.",
+    "a single process may act as more than one agent"
+   ],
+   "alternatives": [
+    [
+     "In its consensus algorithm, each process plays the role of proposer, acceptor, and learner."
+    ],
+    [
+     "Each server plays all the roles (proposer, acceptor, and learner) in each instance of the algorithm."
+    ]
+   ]
+  },
+  "faithfulness": {
+   "query": "What are the safety requirements for consensus?",
+   "ideal_context": [
+    "Only a value that has been proposed may be chosen,\n• Only a single value is chosen, and\n• A process never learns that a value has been chosen unless it actually\nhas been."
+   ]
+  },
+  "correctness": {
+   "question": "What can happen to messages in the asynchronous, non-Byzantine model that Paxos assumes?",
+   "ideal_answer": "Messages can take arbitrarily long to be delivered, can be duplicated, and can be lost, but they are not corrupted.",
+   "evidence": [
+    "Messages can take arbitrarily long to be delivered, can be duplicated, and can be lost, but they are not corrupted."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/14_www-allthingsdistributed-com-files-amazon-dynamo-sosp2007-pdf.txt",
+  "retriever": {
+   "query": "What (N,R,W) configuration is commonly used by several instances of Dynamo?",
+   "ideal_answer": "(3,2,2).",
+   "evidence": [
+    "The common (N,R,W) configuration used by several instances of Dynamo is (3,2,2)."
+   ]
+  },
+  "faithfulness": {
+   "query": "What do R and W mean in Dynamo's consistency protocol?",
+   "ideal_context": [
+    "R is the minimum number of nodes that must participate in a successful read operation. W is the minimum number of nodes that must participate in a successful write operation."
+   ]
+  },
+  "correctness": {
+   "question": "How does Dynamo synchronize divergent replicas in the background after permanent failures?",
+   "ideal_answer": "With anti-entropy using Merkle trees.",
+   "evidence": [
+    "Recovering from permanent failures Anti-entropy using Merkle trees Synchronizes divergent replicas in the background."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/16_www-irs-gov-pub-irs-pdf-fw4-pdf.txt",
+  "retriever": {
+   "query": "On Form W-4, what amount is claimed per qualifying child under age 17 and per other dependent in Step 3?",
+   "ideal_answer": "$2,200 for each qualifying child under age 17 and $500 for each other dependent.",
+   "evidence": [
+    "Multiply the number of qualifying children under age 17 by $2,200",
+    "Multiply the number of other dependents by $500"
+   ]
+  },
+  "faithfulness": {
+   "query": "What happens to a Form W-4 that the employee does not sign?",
+   "ideal_context": [
+    "This form is not valid unless you sign it."
+   ]
+  },
+  "correctness": {
+   "question": "According to Step 2 of Form W-4, what does the correct amount of withholding depend on?",
+   "ideal_answer": "On income earned from all of the jobs.",
+   "evidence": [
+    "The correct amount of withholding depends on income earned from all of these jobs."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/17_www-berkshirehathaway-com-letters-2023ltr-pdf.txt",
+  "retriever": {
+   "query": "What operating earnings did Berkshire report for 2021, 2022 and 2023?",
+   "ideal_answer": "$27.6 billion for 2021, $30.9 billion for 2022 and $37.4 billion for 2023.",
+   "evidence": [
+    "Here is the story they tell: $27.6 billion for 2021; $30.9 billion for 2022 and $37.4 billion for 2023."
+   ]
+  },
+  "faithfulness": {
+   "query": "What share of Berkshire's GAAP net worth does each of Coca-Cola and American Express account for?",
+   "ideal_context": [
+    "Each only accounts for 4-5% of Berkshire’s GAAP net worth."
+   ]
+  },
+  "correctness": {
+   "question": "What share of Berkshire's 2022 operating earnings did BNSF and Berkshire Hathaway Energy account for together?",
+   "ideal_answer": "More than 30%.",
+   "evidence": [
+    "had accounted for more than 30% of operating earnings in 2022"
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/06_arxiv-org-pdf-2005-14165.txt",
+  "retriever": {
+   "query": "What context window do all GPT-3 models use?",
+   "ideal_answer": "A context window of 2048 tokens (nctx = 2048).",
+   "evidence": [
+    "All models use a context window of nctx = 2048 tokens."
+   ]
+  },
+  "faithfulness": {
+   "query": "For how many tokens in total were the GPT-3 models trained?",
+   "ideal_context": [
+    "All models were trained for a total of 300 billion tokens."
+   ]
+  },
+  "correctness": {
+   "question": "How large is the feedforward layer in GPT-3 compared with the bottleneck layer?",
+   "ideal_answer": "Four times the size of the bottleneck layer (dff = 4 * dmodel).",
+   "evidence": [
+    "we always have the feedforward layer four times the size of the bottleneck layer"
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/06_arxiv-org-pdf-2005-14165.txt",
+  "retriever": {
+   "query": "Under how many conditions does the GPT-3 paper evaluate each task, and what is the first one?",
+   "ideal_answer": "Under 3 conditions; the first is few-shot learning, or in-context learning.",
+   "evidence": [
+    "For each task, we evaluate GPT-3 under 3 conditions: (a) “few-shot learning”, or in-context learning where we"
+   ]
+  },
+  "faithfulness": {
+   "query": "What are the benefits and the difficulty of the zero-shot setting?",
+   "ideal_context": [
+    "This method provides maximum convenience, potential for robustness, and avoidance of spurious correlations (unless they occur very broadly across the large corpus of pre-training data), but is also the most challenging setting."
+   ]
+  },
+  "correctness": {
+   "question": "On how many NLP datasets does the paper evaluate GPT-3?",
+   "ideal_answer": "Over two dozen NLP datasets, as well as several novel tasks designed to test rapid adaptation.",
+   "evidence": [
+    "we evaluate GPT-3 on over two dozen NLP datasets, as well as several novel tasks designed to test rapid adaptation to tasks unlikely to be directly contained in the training set."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/06_arxiv-org-pdf-2005-14165.txt",
+  "retriever": {
+   "query": "What does an example have in a typical dataset in the GPT-3 paper's Figure 2.1 setup?",
+   "ideal_answer": "A context and a desired completion, for example an English sentence and the French translation.",
+   "evidence": [
+    "As shown in Figure 2.1, for a typical dataset an example has a context and a desired completion (for example an English sentence and the French translation)"
+   ]
+  },
+  "faithfulness": {
+   "query": "Why do the authors use the term meta-learning?",
+   "ideal_context": [
+    "demonstrations to the model, so is not truly learning from zero examples. To avoid this confusion, we use the term “meta-learning”"
+   ]
+  },
+  "correctness": {
+   "question": "What do the authors call using the text input of a pretrained language model as a form of task specification?",
+   "ideal_answer": "In-context learning.",
+   "evidence": [
+    "attempts to do this via what we call “in-context learning”, using the text input of a pretrained language model as a form"
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/06_arxiv-org-pdf-2005-14165.txt",
+  "retriever": {
+   "query": "What is GPT-3's attention pattern similar to?",
+   "ideal_answer": "The Sparse Transformer.",
+   "evidence": [
+    "attention patterns in the layers of the transformer, similar to the Sparse Transformer [CGRS19]."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does Section 3 of the GPT-3 paper present?",
+   "ideal_context": [
+    "Section 3 presents results on the full range of tasks in the zero-, one- and few-shot settings."
+   ]
+  },
+  "correctness": {
+   "question": "What does the model do at inference time according to the paper's meta-learning description?",
+   "ideal_answer": "It uses its skills and pattern recognition abilities at inference time to rapidly adapt to or recognize the task.",
+   "evidence": [
+    "It then uses these abilities at inference time to rapidly adapt to or recognize"
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/07_arxiv-org-pdf-2106-09685.txt",
+  "retriever": {
+   "query": "How are the LoRA matrices A and B initialized?",
+   "ideal_answer": "A uses a random Gaussian initialization and B is zero, so the update BA is zero at the beginning of training.",
+   "evidence": [
+    "We use a random Gaussian initialization for A and zero for B, so ∆W = BA is zero at the beginning of training."
+   ]
+  },
+  "faithfulness": {
+   "query": "By how much does LoRA reduce the checkpoint size on GPT-3 175B with r = 4?",
+   "ideal_context": [
+    "With r = 4 and only the query and value projection matrices being adapted, the checkpoint size is reduced by roughly 10,000× (from 350GB to 35MB)"
+   ]
+  },
+  "correctness": {
+   "question": "How much does LoRA reduce VRAM consumption when training GPT-3 175B?",
+   "ideal_answer": "From 1.2TB to 350GB.",
+   "evidence": [
+    "On GPT-3 175B, we reduce the VRAM consumption during training from 1.2TB to 350GB."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/07_arxiv-org-pdf-2106-09685.txt",
+  "retriever": {
+   "query": "What does the LoRA paper hypothesize about over-parametrized models?",
+   "ideal_answer": "That they in fact reside on a low intrinsic dimension.",
+   "evidence": [
+    "over-parametrized models in fact reside on a low intrinsic dimension."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the earlier work cited in LoRA show about pre-trained language models?",
+   "ideal_context": [
+    "(2020) shows that the pre-trained language models have a low “instrisic dimension” and can still"
+   ]
+  },
+  "correctness": {
+   "question": "What happens to training LoRA as the number of trainable parameters increases?",
+   "ideal_answer": "Training LoRA roughly converges.",
+   "evidence": [
+    "as we increase the number of trainable parameters 3, training LoRA roughly converges"
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/07_arxiv-org-pdf-2106-09685.txt",
+  "retriever": {
+   "query": "What is AdapterL in the LoRA paper's baselines?",
+   "ideal_answer": "An adapter layer applied only after the MLP module and after a LayerNorm.",
+   "evidence": [
+    "adapter layer applied only after the MLP module and after a LayerNorm. We call it AdapterL."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does LoRA allow regarding customized models?",
+   "ideal_context": [
+    "parameters. This allows for the creation of many customized models that can be swapped in and out"
+   ]
+  },
+  "correctness": {
+   "question": "How many trainable parameters does DeBERTa XXL with LoRA have in the table?",
+   "ideal_answer": "4.7M.",
+   "evidence": [
+    "DeBXXL (LoRA) 4.7M 91.9±.2 96.9±.2"
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/07_arxiv-org-pdf-2106-09685.txt",
+  "retriever": {
+   "query": "Which NLG models does the LoRA paper test whether LoRA still prevails on?",
+   "ideal_answer": "GPT-2 medium and large.",
+   "evidence": [
+    "answer if LoRA still prevails on NLG models, such as GPT-2 medium and large (Radford et al.,"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the baseline variant that updates only some layers do?",
+   "ideal_context": [
+    "variant is to update only some layers while freezing others."
+   ]
+  },
+  "correctness": {
+   "question": "How does LoRA relate to prior methods?",
+   "ideal_answer": "It is orthogonal to many prior methods and can be combined with many of them.",
+   "evidence": [
+    "LoRA is orthogonal to many prior methods and can be combined with many of them, such"
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/08_arxiv-org-pdf-2305-14314.txt",
+  "retriever": {
+   "query": "What block sizes does QLoRA use for the weights and for the second quantization of the constants?",
+   "ideal_answer": "A blocksize of 64 for the weights W, for higher quantization precision, and a blocksize of 256 for the constants c2, to conserve memory.",
+   "evidence": [
+    "We use a blocksize of 64 for W for higher quantization precision and a blocksize of 256 for c2 to conserve memory."
+   ]
+  },
+  "faithfulness": {
+   "query": "How many bits per parameter do 32-bit quantization constants add with a blocksize of 64?",
+   "ideal_context": [
+    "using 32-bit constants and a blocksize of 64 for W, quantization constants add 32/64 = 0.5 bits per parameter on average."
+   ]
+  },
+  "correctness": {
+   "question": "Which data types does QLoRA use for the weights W and for the constants c2?",
+   "ideal_answer": "NF4 for W and FP8 for c2.",
+   "evidence": [
+    "We use NF4 for W and FP8 for c2."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/08_arxiv-org-pdf-2305-14314.txt",
+  "retriever": {
+   "query": "By how much does Double Quantization reduce the memory per parameter for a blocksize of 64?",
+   "ideal_answer": "From 0.5 bits to 0.127 bits per parameter, a reduction of 0.373 bits per parameter.",
+   "evidence": [
+    "to 8/64 + 32/(64 · 256) = 0.127 bits, a reduction of 0.373 bits per parameter."
+   ]
+  },
+  "faithfulness": {
+   "query": "How do QLoRA's Paged Optimizers use NVIDIA unified memory?",
+   "ideal_context": [
+    "Paged Optimizers use the NVIDIA unified memory 3 feature wich does automatic page-to-page transfers between the CPU and GPU for error-free GPU processing in the scenario where the GPU occasionally runs out-of-memory."
+   ]
+  },
+  "correctness": {
+   "question": "How does QLoRA change the learning rate and batch size for the 33B and 65B models?",
+   "ideal_answer": "It halves the learning rate for 33B and 65B while doubling the batch size.",
+   "evidence": [
+    "We halve the learning rate for 33B and 65B while doubling the batch size."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/08_arxiv-org-pdf-2305-14314.txt",
+  "retriever": {
+   "query": "Does the LoRA rank r affect the final performance in QLoRA?",
+   "ideal_answer": "No: LoRA r is unrelated to final performance if LoRA is used on all layers.",
+   "evidence": [
+    "We find LoRA r is unrelated to final performance if LoRA is used on all layers"
+   ]
+  },
+  "faithfulness": {
+   "query": "For which model sizes is LoRA dropout 0.05 useful in QLoRA?",
+   "ideal_context": [
+    "We find that LoRA dropout 0.05 is useful for small models (7B, 13B), but not for larger models (33B, 65B)."
+   ]
+  },
+  "correctness": {
+   "question": "Which model does the QLoRA paper find to be the best-performing open-source chatbot, and what was it finetuned on?",
+   "ideal_answer": "Guanaco 65B, finetuned on a variant of OASST1.",
+   "evidence": [
+    "the top QLORA tuned model, Guanaco 65B, which we finetune on a variant of OASST1, is the best-performing open-source chatbot model"
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/08_arxiv-org-pdf-2305-14314.txt",
+  "retriever": {
+   "query": "What architectures does the QLoRA experimental setup consider?",
+   "ideal_answer": "Three architectures: encoder, encoder-decoder, and decoder only.",
+   "evidence": [
+    "Experimental setup. We consider three architectures (encoder, encoder-decoder, and decoder only)"
+   ]
+  },
+  "faithfulness": {
+   "query": "What does QLoRA's efficiency enable the authors to do?",
+   "ideal_context": [
+    "QLORA’s efficiency enables us to perform an in-depth study of instruction finetuning and chatbot"
+   ]
+  },
+  "correctness": {
+   "question": "What do the authors demonstrate for the first time?",
+   "ideal_answer": "That it is possible to finetune a quantized 4-bit model.",
+   "evidence": [
+    "We demonstrate for the first time that it is possible to finetune a quantized 4-bit model without any"
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/15_nvlpubs-nist-gov-nistpubs-FIPS-NIST-FIPS-197-upd1-pdf.txt",
+  "retriever": {
+   "query": "Which bytes does the SHIFTROWS transformation shift in the AES state?",
+   "ideal_answer": "The bytes in the last three rows of the state are cyclically shifted, by a number of positions that depends on the row index.",
+   "evidence": [
+    "SHIFTROWS() is a transformation of the state in which the bytes in the last three rows of the state are cyclically shifted."
+   ]
+  },
+  "faithfulness": {
+   "query": "What does the MIXCOLUMNS transformation multiply, and which word gives the entries of the matrix?",
+   "ideal_context": [
+    "multiplies each of the four columns of the state by a single fxed matrix, as described in Section 4.3, with its entries taken from the following word: [a0,a1,a2,a3] = [{02},{01},{01},{03}]."
+   ]
+  },
+  "correctness": {
+   "question": "What is the S-box in the AES standard?",
+   "ideal_answer": "A non-linear substitution table used in SUBBYTES() and KEYEXPANSION() to perform a one-to-one substitution of a byte value.",
+   "evidence": [
+    "A non-linear substitution table used in SUBBYTES() and KEYEX- PANSION() to perform a one-to-one substitution of a byte value."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/15_nvlpubs-nist-gov-nistpubs-FIPS-NIST-FIPS-197-upd1-pdf.txt",
+  "retriever": {
+   "query": "How many rounds do AES-128, AES-192 and AES-256 use?",
+   "ideal_answer": "Nr is 10, 12, and 14 for AES-128, AES-192, and AES-256, respectively.",
+   "evidence": [
+    "Nr The number of rounds. Nr is assigned to 10, 12, and 14 for AES- 128, AES-192, and AES-256, respectively."
+   ]
+  },
+  "faithfulness": {
+   "query": "What is CIPHER() in FIPS 197?",
+   "ideal_context": [
+    "CIPHER() The transformation of blocks that underlies AES-128, AES-192, and AES-256; the key schedule and the number of rounds are parameters of the transformation."
+   ]
+  },
+  "correctness": {
+   "question": "What does EQINVCIPHER() do?",
+   "ideal_answer": "It is the inverse of CIPHER() in which dw replaces w as the key schedule parameter.",
+   "evidence": [
+    "EQINVCIPHER() The inverse of CIPHER() in which dw replaces w as the key schedule parameter."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/15_nvlpubs-nist-gov-nistpubs-FIPS-NIST-FIPS-197-upd1-pdf.txt",
+  "retriever": {
+   "query": "How is the data output of CIPHER() or INVCIPHER() represented in FIPS 197?",
+   "ideal_answer": "As an array of 16 bytes indexed from 0 to 15.",
+   "evidence": [
+    "out The data output of CIPHER() or INVCIPHER(), represented as an array of 16 bytes indexed from 0 to 15."
+   ]
+  },
+  "faithfulness": {
+   "query": "Who is the approving authority for FIPS 197?",
+   "ideal_context": [
+    "4. Approving Authority. Secretary of Commerce."
+   ]
+  },
+  "correctness": {
+   "question": "Which agency maintains the AES standard?",
+   "ideal_answer": "The Department of Commerce, National Institute of Standards and Technology, Information Technology Laboratory (ITL).",
+   "evidence": [
+    "Department of Commerce, National Institute of Standards and Tech- nology, Information Technology Laboratory (ITL)."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/20_web-stanford-edu-jurafsky-slp3-3-pdf.txt",
+  "retriever": {
+   "query": "What is an n-gram, and what are a bigram and a trigram in the language modeling chapter?",
+   "ideal_answer": "An n-gram is a sequence of n words: a bigram is a two-word sequence and a trigram is a three-word sequence.",
+   "evidence": [
+    "An n-gram is a sequence of n words: a 2-gram (which we’ll call bigram) is a two-word sequence of words like The water, or water of, and a 3- gram (a trigram) is a three-word sequence of words like The water of, or water of Walden."
+   ],
+   "alternatives": [
+    [
+     "We can generalize the bigram (which looks one word into the past) to the trigram (which looks two words into the past) and thus to the n-gram"
+    ]
+   ]
+  },
+  "faithfulness": {
+   "query": "How does the bigram model approximate the probability of a word?",
+   "ideal_context": [
+    "The bigram model, for example, approximates the probability of a word givenbigram all the previous words P(wn|w1:n−1) by using only the conditional probability given the preceding word P(wn|wn−1)."
+   ]
+  },
+  "correctness": {
+   "question": "Is a lower perplexity better, and what is it equivalent to?",
+   "ideal_answer": "Yes: the lower the perplexity of a model on the data, the better the model; minimizing perplexity is equivalent to maximizing the test set probability according to the language model.",
+   "evidence": [
+    "Thus the lower the perplexity of a model on the data, the better the model. Minimizing perplexity is equivalent to maximizing the test set probability according to the language model."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/20_web-stanford-edu-jurafsky-slp3-3-pdf.txt",
+  "retriever": {
+   "query": "What is Laplace smoothing?",
+   "ideal_answer": "Adding one to all the n-gram counts, before normalizing them into probabilities.",
+   "evidence": [
+    "The simplest way to do smoothing is to add one to all the n-gram counts, before we normalize them into probabilities."
+   ]
+  },
+  "faithfulness": {
+   "query": "Which smoothing algorithms does the chapter introduce?",
+   "ideal_context": [
+    "Here we’ll introduce some simple smoothing algo- rithms: Laplace (add-one) smoothing, add-k, n-gram interpolation, and stupid backoff."
+   ]
+  },
+  "correctness": {
+   "question": "What happens to the counts in Laplace smoothing?",
+   "ideal_answer": "All the counts that used to be zero will now have a count of 1, the counts of 1 will be 2, and so on.",
+   "evidence": [
+    "All the counts that used to be zero will now have a count of 1, the counts of 1 will be 2, and so on."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/20_web-stanford-edu-jurafsky-slp3-3-pdf.txt",
+  "retriever": {
+   "query": "How does a higher probability of a word sequence affect its perplexity?",
+   "ideal_answer": "The higher the probability of the word sequence, the lower the perplexity, because of the inverse in Eq. 3.15.",
+   "evidence": [
+    "Note that because of the inverse in Eq. 3.15, the higher the probability of the word sequence, the lower the perplexity."
+   ],
+   "alternatives": [
+    [
+     "And the higher the probability, the lower the perplexity (since as Eq. 3.15 showed, perplexity is related inversely to the probability of the test sequence according to the model)."
+    ]
+   ]
+  },
+  "faithfulness": {
+   "query": "How is the perplexity of a unigram language model described?",
+   "ideal_context": [
+    "Here’s the perplexity of W with a unigram language model (just the geometric mean of the inverse of the unigram probabilities):"
+   ]
+  },
+  "correctness": {
+   "question": "What do the details of computing the perplexity of a test set depend on?",
+   "ideal_answer": "On which language model we use.",
+   "evidence": [
+    "The details of computing the perplexity of a test set W depends on which lan- guage model we use."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/02_www-ncbi-nlm-nih-gov-books-NBK25501-pdf-Bookshelf-NBK25501-pdf.txt",
+  "retriever": {
+   "query": "How many requests per second can a site post to the E-utilities without an API key, and how many with one?",
+   "ideal_answer": "Posting more than 3 requests per second without an API key produces an error message; with an API key a site can post up to 10 requests per second by default.",
+   "evidence": [
+    "Without an API key, any site (IP address) posting more than 3 requests per second to the E-utilities will receive an error message.",
+    "By including an API key, a site can post up to 10 requests per second by default."
+   ]
+  },
+  "faithfulness": {
+   "query": "Since when has NCBI provided API keys for the E-utilities?",
+   "ideal_context": [
+    "Since December 1, 2018, NCBI has provided API keys that offer enhanced levels of supported access to the E- utilities."
+   ]
+  },
+  "correctness": {
+   "question": "How do developers register tool and email values for the E-utilities?",
+   "ideal_answer": "By sending an e-mail to eutilities@ncbi.nlm.nih.gov with the desired values and the name of either a developer or the organization creating the software.",
+   "evidence": [
+    "To register tool and email values, simply send an e-mail to eutilities@ncbi.nlm.nih.gov including the desired values along with the name of either a developer or the organization creating the software."
+   ]
+  }
+ },
+ {
+  "page": "6_pdfs/02_www-ncbi-nlm-nih-gov-books-NBK25501-pdf-Bookshelf-NBK25501-pdf.txt",
+  "retriever": {
+   "query": "How many UIDs does ESearch include in its XML output by default, and what happens to the rest?",
+   "ideal_answer": "Only the first 20 UIDs; if usehistory is set to 'y' the remainder is stored on the History server, otherwise those UIDs are lost.",
+   "evidence": [
+    "By default, ESearch only includes the first 20 UIDs retrieved in the XML output. If usehistory is set to 'y', the remainder of the retrieved set will be stored on the History server; otherwise these UIDs are lost."
+   ]
+  },
+  "faithfulness": {
+   "query": "What is the maximum retmax for ESearch, and how many PubMed records can ESearch retrieve?",
+   "ideal_context": [
+    "Increasing retmax allows more of the retrieved UIDs to be included in the XML output, up to a maximum of 10,000 records.",
+    "For PubMed and PMC, ESearch can only retrieve the first 10,000 records matching the query."
+   ]
+  },
+  "correctness": {
+   "question": "What does EInfo return when no database parameter is supplied?",
+   "ideal_answer": "A list of all valid Entrez databases.",
+   "evidence": [
+    "If no database parameter is supplied, einfo will return a list of all valid Entrez databases."
+   ]
+  }
+ }
+]

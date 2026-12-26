@@ -1,0 +1,161 @@
+[
+ {
+  "page": "1_articles/10_aws-amazon-com-what-is-load-balancing.txt",
+  "retriever": {
+   "query": "Some of the machines in my pool are much stronger than others. Is there a way to hand them a bigger share of the visitors?",
+   "ideal_answer": "Yes. With weighted round-robin load balancing you assign a weight to each server based on its priority or capacity, and servers with higher weights receive more of the incoming application traffic from the name server.",
+   "evidence": [
+    "In weighted round-robin load balancing, you can assign different weights to each server based on their priority or capacity. Servers with higher weights will receive more incoming application traffic from the name server."
+   ]
+  }
+ },
+ {
+  "page": "1_articles/10_aws-amazon-com-what-is-load-balancing.txt",
+  "retriever": {
+   "query": "We only see a massive rush of visitors a couple of days a year. Is buying a physical box to cope with that a sensible idea?",
+   "ideal_answer": "Usually not. A hardware load balancer needs an initial investment, configuration and ongoing maintenance, and if you buy one only to handle peak-time traffic spikes you may not use it to full capacity. If traffic grows suddenly beyond its capacity, users are affected until you can buy and set up another one.",
+   "evidence": [
+    "Hardware load balancers require an initial investment, configuration, and ongoing maintenance. You might also not use them to full capacity, especially if you purchase one only to handle peak-time traffic spikes.",
+    "If traffic volume increases suddenly beyond its current capacity, this will affect users until you can purchase and set up another load balancer."
+   ]
+  }
+ },
+ {
+  "page": "1_articles/17_simonwillison-net-2023-Apr-14-worst-that-can-happen.txt",
+  "retriever": {
+   "query": "If a screening layer catches nearly everything hostile sent to a chatbot-based app, why does the author still say that isn't enough?",
+   "ideal_answer": "Because in security terms even a small window of attacks that still work will be found by an adversarial attacker, who will probably share them online. Filtering the input and output of the models gives solutions that are about 95% effective, and the remaining 5% is the problem.",
+   "evidence": [
+    "There are plenty of 95% effective solutions, usually based around filtering the input and output from the models.",
+    "That 5% is the problem though: in security terms, if you only have a tiny window for attacks that work an adversarial attacker will find them. And probably share them on Reddit."
+   ]
+  }
+ },
+ {
+  "page": "1_articles/17_simonwillison-net-2023-Apr-14-worst-that-can-happen.txt",
+  "retriever": {
+   "query": "What easy-to-build precaution does the writer suggest when an AI assistant is about to do something that could go wrong on my behalf, like contacting someone?",
+   "ideal_answer": "Keep the user in the loop when the assistant is about to take an action that might be dangerous. For example, don't just send an email: show the user the email you want to send and let them review it first. The author notes this is not a perfect solution.",
+   "evidence": [
+    "One level of protection that’s pretty simple to implement is to keep the user in the loop when an assistant is about to take an action that might be dangerous.",
+    "Don’t just send an email: show them the email you want to send and let them review it first."
+   ]
+  }
+ },
+ {
+  "page": "1_articles/15_blog-cloudflare-com-how-we-built-pingora-the-proxy-that-connects-cloud.txt",
+  "retriever": {
+   "query": "Why did growing the number of parallel processes make web requests to customers' servers start slower rather than faster for Cloudflare?",
+   "ideal_answer": "Because the old proxy's connection pool was per worker process, so a request could only reuse connections inside its own worker. Adding more workers scattered the connections across more isolated pools, so the connection reuse ratio got worse. That meant slower time to first byte and more connections to maintain, which costs resources and money for Cloudflare and its customers.",
+   "evidence": [
+    "However, the NGINX connection pool is per worker.",
+    "When we add more NGINX workers to scale up, our connection reuse ratio gets worse because the connections are scattered across more isolated pools of all the processes. This results in slower TTFB and more connections to maintain"
+   ]
+  }
+ },
+ {
+  "page": "1_articles/07_medium-com-addyosmani-comprehension-debt-the-hidden-cost-of-ai-generat.txt",
+  "retriever": {
+   "query": "Our team's dashboards all look healthy even though AI writes most of our code. Why can't those numbers show that people no longer understand the system?",
+   "ideal_answer": "Because nothing in the current measurement system captures comprehension debt. Velocity metrics look immaculate, DORA metrics hold steady, PR counts are up and code coverage is green, so performance committees see velocity gains but cannot see comprehension deficits.",
+   "evidence": [
+    "The reason comprehension debt is so dangerous is that nothing in your current measurement system captures it.",
+    "Velocity metrics look immaculate. DORA metrics hold steady. PR counts are up. Code coverage is green."
+   ]
+  }
+ },
+ {
+  "page": "1_articles/19_www-joelonsoftware-com-2000-08-09-the-joel-test-12-steps-to-better-cod.txt",
+  "retriever": {
+   "query": "Why does Joel Spolsky say the procedure for creating a shippable version of the software should be a single action rather than a long routine?",
+   "ideal_answer": "Because if making a build takes more than one step it is prone to errors. Close to shipping you want a very fast cycle of fixing the last bug and making the final executables, and if it takes 20 steps to compile the code and run the installation builder you will go crazy and make silly mistakes.",
+   "evidence": [
+    "If the process takes any more than one step, it is prone to errors.",
+    "If it takes 20 steps to compile the code, run the installation builder, etc., you’re going to go crazy and you’re going to make silly mistakes."
+   ]
+  }
+ },
+ {
+  "page": "1_articles/19_www-joelonsoftware-com-2000-08-09-the-joel-test-12-steps-to-better-cod.txt",
+  "retriever": {
+   "query": "What chore did the Excel team give to whoever wrecked the nightly compile, and what upside did Joel see in that?",
+   "ideal_answer": "Whoever broke the build had to babysit the builds until someone else broke it. It was a good incentive not to break the build, and a good way to rotate everyone through the build process so that everyone learned how it worked.",
+   "evidence": [
+    "On the Excel team we had a rule that whoever broke the build, as their “punishment”, was responsible for babysitting the builds until someone else broke it. This was a good incentive not to break the build, and a good way to rotate everyone through the build process so that everyone learned how it worked."
+   ]
+  }
+ },
+ {
+  "page": "1_articles/19_www-joelonsoftware-com-2000-08-09-the-joel-test-12-steps-to-better-cod.txt",
+  "retriever": {
+   "query": "What everyday habit does the Joel Test article liken writing design documents to, and why do programmers skip it?",
+   "ideal_answer": "Writing specs is like flossing: everybody agrees it is a good thing, but nobody does it. It is probably because most programmers hate writing documents and would rather dive in and write code.",
+   "evidence": [
+    "Writing specs is like flossing: everybody agrees that it’s a good thing, but nobody does it.",
+    "I’m not sure why this is, but it’s probably because most programmers hate writing documents."
+   ]
+  }
+ },
+ {
+  "page": "1_articles/20_danluu-com-input-lag.txt",
+  "retriever": {
+   "query": "In the input lag article, how do everyday new computers stack up against decades-old ones for responsiveness?",
+   "ideal_answer": "The fastest machines in the results are ancient. Newer machines are all over the place: gaming rigs with unusually high refresh-rate displays are almost competitive with machines from the late 70s and early 80s, but normal modern computers can't compete with thirty to forty year old machines.",
+   "evidence": [
+    "If we look at overall results, the fastest machines are ancient. Newer machines are all over the place. Fancy gaming rigs with unusually high refresh-rate displays are almost competitive with machines from the late 70s and early 80s, but “normal” modern computers can’t compete with thirty to forty year old machines."
+   ]
+  }
+ },
+ {
+  "page": "1_articles/20_danluu-com-input-lag.txt",
+  "retriever": {
+   "query": "How often does the Apple 2e check its keys compared with a typical modern keyboard, per Dan Luu's input lag article?",
+   "ideal_answer": "Modern keyboards commonly scan their inputs at 100 Hz to 200 Hz (the ergodox claims 167 Hz), while the Apple 2e effectively scans at 556 Hz.",
+   "evidence": [
+    "On the input, if we look at modern keyboards, it’s common to see them scan their inputs at 100 Hz to 200 Hz (e.g., the ergodox claims to scan at 167 Hz). By comparison, the apple 2e effectively scans at 556 Hz."
+   ]
+  }
+ },
+ {
+  "page": "1_articles/20_danluu-com-input-lag.txt",
+  "retriever": {
+   "query": "What extra delay does a fast-refresh gaming monitor add in the input lag article, including the time the panel takes to actually change color?",
+   "ideal_answer": "At 144 Hz each frame takes 7 ms, so waiting for the next frame adds 3.5 ms on average, and the display takes about 10 ms to fully change color even though it advertises 1 ms, giving an expected 7/2 + 10 = 13.5 ms.",
+   "evidence": [
+    "At 144 Hz, each frame takes 7 ms.",
+    "When we add up the latency from waiting for the next frame to the latency of an actual color change, we get an expected latency of 7/2 + 10 = 13.5ms"
+   ]
+  }
+ },
+ {
+  "page": "1_articles/14_martinfowler-com-articles-microservices-html.txt",
+  "retriever": {
+   "query": "In Fowler's microservices article, why is shipping a change easier when parts run as independent services than when they are libraries inside one program?",
+   "ideal_answer": "Services are independently deployable. With libraries in a single process, a change to any component means redeploying the entire application, whereas with multiple services many single-service changes only require redeploying that service.",
+   "evidence": [
+    "One main reason for using services as components (rather than libraries) is that services are independently deployable. If you have an application 4 that consists of a multiple libraries in a single process, a change to any single component results in having to redeploy the entire application."
+   ]
+  }
+ },
+ {
+  "page": "1_articles/14_martinfowler-com-articles-microservices-html.txt",
+  "retriever": {
+   "query": "What drawbacks does the microservices article name for splitting an application into separately running parts that talk over a network?",
+   "ideal_answer": "Remote calls are more expensive than in-process calls, so remote APIs need to be coarser-grained, which is often more awkward to use. Moving responsibilities between components is also harder when you are crossing process boundaries.",
+   "evidence": [
+    "Remote calls are more expensive than in-process calls, and thus remote APIs need to be coarser-grained, which is often more awkward to use.",
+    "If you need to change the allocation of responsibilities between components, such movements of behavior are harder to do when you're crossing process boundaries."
+   ]
+  }
+ },
+ {
+  "page": "1_articles/14_martinfowler-com-articles-microservices-html.txt",
+  "retriever": {
+   "query": "Which Amazon-inspired idea makes the team that writes a service also answerable for it once it is live, per Fowler's microservices article?",
+   "ideal_answer": "Amazon's notion of “you build, you run it”, where a development team takes full responsibility for the software in production.",
+   "evidence": [
+    "A common inspiration for this is Amazon's notion of “you build, you run it” where a development team takes full responsibility for the software in production."
+   ]
+  }
+ }
+]

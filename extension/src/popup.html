@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bookmark watcher</title>
+<style>
+  :root { color-scheme: light dark; --line: color-mix(in srgb, CanvasText 15%, transparent); }
+  body { width: 360px; margin: 0; padding: 12px 14px; font: 13px/1.4 system-ui, sans-serif; background: Canvas; color: CanvasText; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  h1 { font-size: 15px; margin: 0; }
+  h2 { font-size: 13px; margin: 0 0 6px; }
+  section, details { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+  p { margin: 4px 0; }
+  .muted { color: GrayText; }
+  #changes-note { white-space: pre-line; }  /* the note has two lines */
+  .error { color: light-dark(#b3261e, #ffb4ab); }
+  #held { border: 1px solid light-dark(#b3261e, #ffb4ab); border-radius: 8px; padding: 10px; }
+  ul { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow-y: auto; }
+  li { padding: 4px 0; }
+  li > :first-child { display: block; }
+  li a { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: LinkText; }
+  summary { cursor: pointer; font-weight: 600; }
+  label.field { display: block; margin-top: 8px; }
+  input[type=url], input[type=password], textarea { box-sizing: border-box; width: 100%; font: inherit; padding: 4px 6px; }
+  fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 8px 0 0; max-height: 160px; overflow-y: auto; }
+  fieldset label { display: block; }
+  button { font: inherit; padding: 4px 12px; margin-top: 8px; margin-right: 6px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Bookmark watcher</h1>
+    <label><input type="checkbox" id="enabled"> On</label>
+  </header>
+  <p id="sync" class="muted"></p>
+  <p id="error" class="error" role="alert"></p>
+
+  <section id="account" hidden>
+    <h2>Account</h2>
+    <p id="account-text" class="muted"></p>
+    <button type="button" id="sign-in">Sign in</button>
+    <button type="button" id="sign-out">Sign out</button>
+    <p id="account-note" role="status"></p>
+  </section>
+
+  <section id="held" hidden>
+    <p id="held-text"></p>
+    <button type="button" id="confirm">Delete them</button>
+    <button type="button" id="cancel">Keep them</button>
+  </section>
+
+  <section>
+    <h2 id="changes-title">Recent page changes</h2>
+    <p id="changes-note" class="muted" role="status"></p>
+    <p id="reconcile-note" class="muted" role="status"></p>
+    <button type="button" id="reconcile" hidden>Check against the server</button>
+    <p id="retry-note" class="muted" role="status"></p>
+    <button type="button" id="retry-missing" hidden>Retry pages not indexed</button>
+    <ul id="changes"></ul>
+  </section>
+
+  <details>
+    <summary>Settings</summary>
+    <form id="settings" novalidate>
+      <label class="field">Server type
+        <select id="protocol">
+          <option value="receiver">Local test receiver</option>
+          <option value="hosted">Hosted API (sends only new and removed addresses)</option>
+        </select>
+      </label>
+      <label class="field">Server address <input type="url" id="server"></label>
+      <label class="field" id="token-field">Token (test receiver only) <input type="password" id="token" autocomplete="off"></label>
+      <fieldset>
+        <legend>Folders never sent</legend>
+        <div id="folders"></div>
+      </fieldset>
+      <p class="muted">A bookmark also saved outside these folders is still sent.</p>
+      <label class="field">Sites never sent, one per line
+        <textarea id="sites" rows="3" placeholder="drive.google.com"></textarea>
+      </label>
+      <button type="submit">Save</button>
+      <p id="saved" role="status"></p>
+    </form>
+  </details>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Nothing but pyproject.toml, uv.lock, crawler/ and src/ is copied by the Dockerfile; this keeps the rest (keys, tokens, data) out of the
+# build context as well, so it is never sent to the Docker daemon.
+.env
+.env.*
+.venv
+data
+tests
+extension
+**/__pycache__
+*.md
+*.json
+*.png
+*.svg
+*.txt
+build_goldens.py
+build_markdown.py

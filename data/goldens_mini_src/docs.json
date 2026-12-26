@@ -1,0 +1,154 @@
+[
+ {
+  "page": "2_docs/13_www-postgresql-org-docs-current-indexes-types-html.txt",
+  "retriever": {
+   "query": "In PostgreSQL, what kind of lookup can't be served by the index type that stores a short fingerprint of each column value?",
+   "ideal_answer": "A hash index stores a 32-bit hash code derived from the indexed column's value, so it can only handle simple equality comparisons.",
+   "evidence": [
+    "Hash indexes store a 32-bit hash code derived from the value of the indexed column. Hence, such indexes can only handle simple equality comparisons."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/13_www-postgresql-org-docs-current-indexes-types-html.txt",
+  "retriever": {
+   "query": "I keep a list of tags in one database column and want to quickly find the rows containing a given tag. Which PostgreSQL index style is meant for that?",
+   "ideal_answer": "A GIN index. GIN indexes are inverted indexes, appropriate for data values that contain multiple component values such as arrays; an inverted index has a separate entry for each component value and can efficiently handle queries that test for the presence of specific component values.",
+   "evidence": [
+    "GIN indexes are “inverted indexes” which are appropriate for data values that contain multiple component values, such as arrays. An inverted index contains a separate entry for each component value, and can efficiently handle queries that test for the presence of specific component values."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/09_docs-docker-com-get-started-docker-overview.txt",
+  "retriever": {
+   "query": "Why is spinning up an isolated app environment with Docker so much quicker than launching a full guest computer?",
+   "ideal_answer": "A virtual machine boots its own complete operating system with its own kernel, while a container is still just a process that shares the machine's kernel, so there is no operating system to boot. That is why a container starts in about a second and why one machine can run many of them.",
+   "evidence": [
+    "Every VM boots its own complete operating system, including its own kernel",
+    "A container doesn’t. It’s still a process, so every container on a machine shares that machine’s kernel. There is no operating system to boot, which is why a container starts in about a second and why one machine can run many of them."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/09_docs-docker-com-get-started-docker-overview.txt",
+  "retriever": {
+   "query": "I added some entries inside a running Docker-based app, then removed it and started a fresh one, and my entries were gone. Why, and how do I avoid that?",
+   "ideal_answer": "Removing a container removes what it wrote, because the writable layer belongs to the container. To keep data, store it outside the container, using volumes and bind mounts.",
+   "evidence": [
+    "Removing a container removes what it wrote. The writable layer belongs to the container. Delete the container and the to-dos you added go with it. To keep data, you store it outside the container"
+   ]
+  }
+ },
+ {
+  "page": "2_docs/08_kubernetes-io-docs-concepts-workloads-pods.txt",
+  "retriever": {
+   "query": "In Kubernetes, under what circumstances does a placed workload stop running on its host machine?",
+   "ideal_answer": "A Pod stays on its node until it finishes execution, the Pod object is deleted, the Pod is evicted for lack of resources, or the node fails.",
+   "evidence": [
+    "The Pod remains on that node until the Pod finishes execution, the Pod object is deleted, the Pod is evicted for lack of resources, or the node fails."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/08_kubernetes-io-docs-concepts-workloads-pods.txt",
+  "retriever": {
+   "query": "Can I rename a Pod that's already running by editing it in place?",
+   "ideal_answer": "No. Most of a Pod's metadata is immutable; for example, you cannot change the namespace, name, uid or creationTimestamp fields.",
+   "evidence": [
+    "Most of the metadata about a Pod is immutable. For example, you cannot change the namespace, name, uid, or creationTimestamp fields."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/06_developer-mozilla-org-en-US-docs-Web-API-Fetch-API-Using-Fetch.txt",
+  "retriever": {
+   "query": "When using the browser's built-in way of making web requests, does it throw an error if the server answers with a page-not-found reply?",
+   "ideal_answer": "No. The fetch() promise is rejected on some errors, but not when the server responds with an error status like 404, so you should check the response status yourself and throw if it is not OK.",
+   "evidence": [
+    "The fetch() function will reject the promise on some errors, but not if the server responds with an error status like 404: so we also check the response status and throw if it is not OK."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/06_developer-mozilla-org-en-US-docs-Web-API-Fetch-API-Using-Fetch.txt",
+  "retriever": {
+   "query": "In the MDN guide to using fetch, which cross-site security mechanism applies when I call another website and leave the mode setting alone?",
+   "ideal_answer": "CORS. The default value of mode for fetch requests is cors, so a cross-origin request uses the Cross-Origin Resource Sharing mechanism.",
+   "evidence": [
+    "For fetch requests the default value of mode is cors, meaning that if the request is cross-origin then it will use the Cross-Origin Resource Sharing (CORS) mechanism."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/06_developer-mozilla-org-en-US-docs-Web-API-Fetch-API-Using-Fetch.txt",
+  "retriever": {
+   "query": "In MDN's guide to using fetch, which HTTP verb goes out when no options are passed, and how do I choose another?",
+   "ideal_answer": "A GET request by default; use the method option to choose a different request method.",
+   "evidence": [
+    "By default, fetch() makes a GET request, but you can use the method option to use a different request method"
+   ]
+  }
+ },
+ {
+  "page": "2_docs/11_doc-rust-lang-org-book-ch04-01-what-is-ownership-html.txt",
+  "retriever": {
+   "query": "Why does the Rust book say putting values in the last-in-first-out region of memory is quicker than reserving space in the other region?",
+   "ideal_answer": "Pushing to the stack is faster because the allocator never has to search for a place to store new data; that location is always at the top of the stack. Allocating on the heap requires finding a big enough space and doing bookkeeping for the next allocation.",
+   "evidence": [
+    "Pushing to the stack is faster than allocating on the heap because the allocator never has to search for a place to store new data; that location is always at the top of the stack."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/11_doc-rust-lang-org-book-ch04-01-what-is-ownership-html.txt",
+  "retriever": {
+   "query": "Does Rust ever silently duplicate big chunks of my data on assignment, and what can I assume about the cost of automatic copying?",
+   "ideal_answer": "No. Rust will never automatically create deep copies of your data, so any automatic copying can be assumed to be inexpensive in terms of runtime performance.",
+   "evidence": [
+    "Rust will never automatically create “deep” copies of your data. Therefore, any automatic copying can be assumed to be inexpensive in terms of runtime performance."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/11_doc-rust-lang-org-book-ch04-01-what-is-ownership-html.txt",
+  "retriever": {
+   "query": "In the Rust book's chapter on ownership, what is offered so a function can use a value without taking charge of it?",
+   "ideal_answer": "References: a feature for using a value without transferring ownership.",
+   "evidence": [
+    "Luckily for us, Rust has a feature for using a value without transferring ownership: references."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/15_git-scm-com-docs-git-rebase.txt",
+  "retriever": {
+   "query": "How do I get git to print a summary of what came in from upstream since my previous rebase, and which setting also controls it?",
+   "ideal_answer": "Use the option that shows a diffstat of what changed upstream since the last rebase; the diffstat is also controlled by the configuration option rebase.stat.",
+   "evidence": [
+    "Show a diffstat of what changed upstream since the last rebase. The diffstat is also controlled by the configuration option rebase.stat."
+   ]
+  }
+ },
+ {
+  "page": "2_docs/15_git-scm-com-docs-git-rebase.txt",
+  "retriever": {
+   "query": "After undoing the merge of a feature branch, how can git rebase recreate the branch's commits so it can be merged again?",
+   "ideal_answer": "Use the option that individually replays all rebased commits instead of fast-forwarding over the unchanged ones, so the whole history of the rebased branch is made of new commits. It recreates the topic branch with fresh commits so it can be remerged without needing to revert the reversion.",
+   "evidence": [
+    "Individually replay all rebased commits instead of fast-forwarding over the unchanged ones. This ensures that the entire history of the rebased branch is composed of new commits.",
+    "You may find this helpful after reverting a topic branch merge, as this option recreates the topic branch with fresh commits so it can be remerged successfully without needing to \"revert the reversion\""
+   ]
+  }
+ },
+ {
+  "page": "2_docs/15_git-scm-com-docs-git-rebase.txt",
+  "retriever": {
+   "query": "During a git rebase conflict, why do the 'ours' and 'theirs' labels seem to be the wrong way round?",
+   "ideal_answer": "Because a rebase merge replays each commit from the working branch on top of the upstream branch, the side reported as ours is the so-far rebased series, starting with the upstream, and theirs is the working branch: the sides are swapped.",
+   "evidence": [
+    "when a merge conflict happens, the side reported as ours is the so-far rebased series, starting with <upstream>, and theirs is the working branch. In other words, the sides are swapped."
+   ]
+  }
+ }
+]

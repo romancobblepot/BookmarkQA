@@ -1,0 +1,560 @@
+{
+ "widgets": [
+  {
+   "type": "metric",
+   "x": 0,
+   "y": 0,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "Query latency (answered requests), ms",
+    "region": "us-east-1",
+    "view": "timeSeries",
+    "stacked": false,
+    "period": 300,
+    "metrics": [
+     [
+      "Bookmark/Api",
+      "LatencyMs",
+      "Service",
+      "query-service",
+      {
+       "stat": "p50",
+       "label": "median"
+      }
+     ],
+     [
+      "Bookmark/Api",
+      "LatencyMs",
+      "Service",
+      "query-service",
+      {
+       "stat": "p95",
+       "label": "p95"
+      }
+     ],
+     [
+      "Bookmark/Api",
+      "LatencyMs",
+      "Service",
+      "query-service",
+      {
+       "stat": "p99",
+       "label": "p99"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "type": "metric",
+   "x": 12,
+   "y": 0,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "Time per stage, average ms",
+    "region": "us-east-1",
+    "view": "timeSeries",
+    "stacked": false,
+    "period": 300,
+    "metrics": [
+     [
+      "Bookmark/Api",
+      "EmbedMs",
+      "Service",
+      "query-service",
+      {
+       "stat": "Average",
+       "label": "embed"
+      }
+     ],
+     [
+      "Bookmark/Api",
+      "SearchMs",
+      "Service",
+      "query-service",
+      {
+       "stat": "Average",
+       "label": "search"
+      }
+     ],
+     [
+      "Bookmark/Api",
+      "RerankMs",
+      "Service",
+      "query-service",
+      {
+       "stat": "Average",
+       "label": "rerank"
+      }
+     ],
+     [
+      "Bookmark/Api",
+      "GenerateMs",
+      "Service",
+      "query-service",
+      {
+       "stat": "Average",
+       "label": "generate"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "type": "metric",
+   "x": 0,
+   "y": 6,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "Query requests, errors and refusals",
+    "region": "us-east-1",
+    "view": "timeSeries",
+    "stacked": false,
+    "period": 300,
+    "metrics": [
+     [
+      "Bookmark/Api",
+      "LatencyMs",
+      "Service",
+      "query-service",
+      {
+       "stat": "SampleCount",
+       "label": "answered"
+      }
+     ],
+     [
+      "Bookmark/Api",
+      "Errors",
+      "Service",
+      "query-service",
+      {
+       "stat": "Sum",
+       "label": "errors (5xx)"
+      }
+     ],
+     [
+      "Bookmark/Api",
+      "Rejected",
+      "Service",
+      "query-service",
+      {
+       "stat": "Sum",
+       "label": "refused (4xx)"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "type": "metric",
+   "x": 12,
+   "y": 6,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "Cache hit rate",
+    "region": "us-east-1",
+    "view": "timeSeries",
+    "stacked": false,
+    "period": 300,
+    "metrics": [
+     [
+      "Bookmark/Api",
+      "CacheHit",
+      "Service",
+      "query-service",
+      {
+       "stat": "Average",
+       "label": "hit rate"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "type": "metric",
+   "x": 0,
+   "y": 12,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "Tokens per period (generation)",
+    "region": "us-east-1",
+    "view": "timeSeries",
+    "stacked": false,
+    "period": 300,
+    "metrics": [
+     [
+      "Bookmark/Api",
+      "PromptTokens",
+      "Service",
+      "query-service",
+      {
+       "stat": "Sum",
+       "label": "prompt"
+      }
+     ],
+     [
+      "Bookmark/Api",
+      "CompletionTokens",
+      "Service",
+      "query-service",
+      {
+       "stat": "Sum",
+       "label": "completion"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "type": "metric",
+   "x": 12,
+   "y": 12,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "Ingestion API: answered, errors, refused",
+    "region": "us-east-1",
+    "view": "timeSeries",
+    "stacked": false,
+    "period": 300,
+    "metrics": [
+     [
+      "Bookmark/Api",
+      "LatencyMs",
+      "Service",
+      "ingest-api",
+      {
+       "stat": "SampleCount",
+       "label": "answered"
+      }
+     ],
+     [
+      "Bookmark/Api",
+      "Errors",
+      "Service",
+      "ingest-api",
+      {
+       "stat": "Sum",
+       "label": "errors (5xx)"
+      }
+     ],
+     [
+      "Bookmark/Api",
+      "Rejected",
+      "Service",
+      "ingest-api",
+      {
+       "stat": "Sum",
+       "label": "refused (4xx)"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "type": "metric",
+   "x": 0,
+   "y": 18,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "URL-jobs queue",
+    "region": "us-east-1",
+    "view": "timeSeries",
+    "stacked": false,
+    "period": 300,
+    "metrics": [
+     [
+      "AWS/SQS",
+      "ApproximateNumberOfMessagesVisible",
+      "QueueName",
+      "bookmark-url-jobs",
+      {
+       "stat": "Maximum",
+       "label": "waiting"
+      }
+     ],
+     [
+      "AWS/SQS",
+      "ApproximateAgeOfOldestMessage",
+      "QueueName",
+      "bookmark-url-jobs",
+      {
+       "stat": "Maximum",
+       "label": "oldest message, s"
+      }
+     ],
+     [
+      "AWS/SQS",
+      "ApproximateNumberOfMessagesVisible",
+      "QueueName",
+      "bookmark-url-jobs-dlq",
+      {
+       "stat": "Maximum",
+       "label": "dead-letter queue"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "type": "metric",
+   "x": 12,
+   "y": 18,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "File-jobs queue",
+    "region": "us-east-1",
+    "view": "timeSeries",
+    "stacked": false,
+    "period": 300,
+    "metrics": [
+     [
+      "AWS/SQS",
+      "ApproximateNumberOfMessagesVisible",
+      "QueueName",
+      "bookmark-file-jobs",
+      {
+       "stat": "Maximum",
+       "label": "waiting"
+      }
+     ],
+     [
+      "AWS/SQS",
+      "ApproximateAgeOfOldestMessage",
+      "QueueName",
+      "bookmark-file-jobs",
+      {
+       "stat": "Maximum",
+       "label": "oldest message, s"
+      }
+     ],
+     [
+      "AWS/SQS",
+      "ApproximateNumberOfMessagesVisible",
+      "QueueName",
+      "bookmark-file-jobs-dlq",
+      {
+       "stat": "Maximum",
+       "label": "dead-letter queue"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "type": "metric",
+   "x": 0,
+   "y": 24,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "Jobs by outcome (both workers)",
+    "region": "us-east-1",
+    "view": "timeSeries",
+    "stacked": false,
+    "period": 300,
+    "metrics": [
+     [
+      "Bookmark/Workers",
+      "JobsDone",
+      "Service",
+      "url-worker",
+      {
+       "stat": "Sum",
+       "label": "url-worker: JobsDone"
+      }
+     ],
+     [
+      "Bookmark/Workers",
+      "JobsFailed",
+      "Service",
+      "url-worker",
+      {
+       "stat": "Sum",
+       "label": "url-worker: JobsFailed"
+      }
+     ],
+     [
+      "Bookmark/Workers",
+      "JobsRetried",
+      "Service",
+      "url-worker",
+      {
+       "stat": "Sum",
+       "label": "url-worker: JobsRetried"
+      }
+     ],
+     [
+      "Bookmark/Workers",
+      "JobsTooSlow",
+      "Service",
+      "url-worker",
+      {
+       "stat": "Sum",
+       "label": "url-worker: JobsTooSlow"
+      }
+     ],
+     [
+      "Bookmark/Workers",
+      "ProviderPaused",
+      "Service",
+      "url-worker",
+      {
+       "stat": "Sum",
+       "label": "url-worker: ProviderPaused"
+      }
+     ],
+     [
+      "Bookmark/Workers",
+      "JobsDone",
+      "Service",
+      "file-worker",
+      {
+       "stat": "Sum",
+       "label": "file-worker: JobsDone"
+      }
+     ],
+     [
+      "Bookmark/Workers",
+      "JobsFailed",
+      "Service",
+      "file-worker",
+      {
+       "stat": "Sum",
+       "label": "file-worker: JobsFailed"
+      }
+     ],
+     [
+      "Bookmark/Workers",
+      "JobsRetried",
+      "Service",
+      "file-worker",
+      {
+       "stat": "Sum",
+       "label": "file-worker: JobsRetried"
+      }
+     ],
+     [
+      "Bookmark/Workers",
+      "JobsTooSlow",
+      "Service",
+      "file-worker",
+      {
+       "stat": "Sum",
+       "label": "file-worker: JobsTooSlow"
+      }
+     ],
+     [
+      "Bookmark/Workers",
+      "ProviderPaused",
+      "Service",
+      "file-worker",
+      {
+       "stat": "Sum",
+       "label": "file-worker: ProviderPaused"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "type": "metric",
+   "x": 12,
+   "y": 24,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "Time per finished job, ms",
+    "region": "us-east-1",
+    "view": "timeSeries",
+    "stacked": false,
+    "period": 300,
+    "metrics": [
+     [
+      "Bookmark/Workers",
+      "JobMs",
+      "Service",
+      "url-worker",
+      {
+       "stat": "p50",
+       "label": "url-worker p50"
+      }
+     ],
+     [
+      "Bookmark/Workers",
+      "JobMs",
+      "Service",
+      "url-worker",
+      {
+       "stat": "p95",
+       "label": "url-worker p95"
+      }
+     ],
+     [
+      "Bookmark/Workers",
+      "JobMs",
+      "Service",
+      "file-worker",
+      {
+       "stat": "p50",
+       "label": "file-worker p50"
+      }
+     ],
+     [
+      "Bookmark/Workers",
+      "JobMs",
+      "Service",
+      "file-worker",
+      {
+       "stat": "p95",
+       "label": "file-worker p95"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "type": "metric",
+   "x": 0,
+   "y": 30,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "Share of answers that abstained, and that came from a weak match",
+    "region": "us-east-1",
+    "view": "timeSeries",
+    "stacked": false,
+    "period": 300,
+    "metrics": [
+     [
+      "Bookmark/Api",
+      "Abstained",
+      "Service",
+      "query-service",
+      {
+       "stat": "Average",
+       "label": "abstained"
+      }
+     ],
+     [
+      "Bookmark/Api",
+      "LowConfidence",
+      "Service",
+      "query-service",
+      {
+       "stat": "Average",
+       "label": "low confidence"
+      }
+     ]
+    ]
+   }
+  }
+ ]
+}

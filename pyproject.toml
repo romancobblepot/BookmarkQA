@@ -1,0 +1,53 @@
+[project]
+name = "webpage-crawler"
+version = "0.1.0"
+requires-python = ">=3.12"
+# One dependency group per Docker image (docker/*.Dockerfile installs only its own: `uv sync --frozen --no-dev --no-default-groups --group <name>`),
+# so no image carries another one's packages. `default-groups` below installs all of them here, so a plain `uv run` sees everything.
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "moto[dynamodb]>=5.0",  # simulates DynamoDB for the chat store tests (no AWS call)
+]
+# docker/worker.Dockerfile: the URL and file workers (python -m indexer.worker urls|files).
+worker = [
+    "boto3>=1.45.2",
+    "curl-cffi>=0.17.1",
+    "httpx>=0.29.0",
+    "huggingface-hub>=1.16.1",
+    "langchain-text-splitters>=1.2.0",
+    "playwright>=1.65.3",
+    "pypdf>=7.3.1",
+    "redis>=8.2.1",
+    "tokenizers>=0.23.3",
+    "trafilatura>=2.4.0",
+]
+# docker/ingest-api.Dockerfile: the ingestion API (python -m indexer.ingest_service); S3 and SQS, and the login check.
+ingest-api = [
+    "boto3>=1.45.2",
+    "pyjwt[crypto]>=2.10.0",  # checks the Cognito access token (indexer.auth)
+]
+# docker/query.Dockerfile: the query service (python -m indexer.service); hosted models and Pinecone over httpx, Redis for the cache.
+query = [
+    "aws-opentelemetry-distro>=0.20.0",
+    "boto3>=1.45.2",  # the AWS distro signs its trace requests with botocore ("Sigv4 Auth requires botocore to be enabled")  # sends the request traces to CloudWatch/X-Ray (indexer.telemetry); off unless the task definition turns it on
+    "httpx>=0.29.0",
+    "pyjwt[crypto]>=2.10.0",  # checks the Cognito access token (indexer.auth)
+    "redis>=8.2.1",
+]
+# Only the local tools and evals (the local embedding model, Chroma, the judges); in no image.
+full = [
+    "anthropic>=2.20.0",
+    "chromadb>=1.5.9",
+    "deepeval>=4.3.1",
+    "sentence-transformers>=6.3.0",
+]
+
+[tool.uv]
+default-groups = ["dev", "worker", "ingest-api", "query", "full"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]

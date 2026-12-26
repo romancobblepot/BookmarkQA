@@ -1,0 +1,70 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LogInToEcr",
+      "Effect": "Allow",
+      "Action": "ecr:GetAuthorizationToken",
+      "Resource": "*"
+    },
+    {
+      "Sid": "PushAndCheckOurThreeImages",
+      "Effect": "Allow",
+      "Action": [
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:InitiateLayerUpload",
+        "ecr:UploadLayerPart",
+        "ecr:CompleteLayerUpload",
+        "ecr:PutImage",
+        "ecr:BatchGetImage",
+        "ecr:GetDownloadUrlForLayer",
+        "ecr:DescribeImages"
+      ],
+      "Resource": [
+        "arn:aws:ecr:us-east-1:579432667635:repository/webpage-worker",
+        "arn:aws:ecr:us-east-1:579432667635:repository/webpage-ingest-api",
+        "arn:aws:ecr:us-east-1:579432667635:repository/webpage-query"
+      ]
+    },
+    {
+      "Sid": "RegisterTaskDefinitions",
+      "Effect": "Allow",
+      "Action": [
+        "ecs:RegisterTaskDefinition",
+        "ecs:DescribeTaskDefinition"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "UpdateOurFourServices",
+      "Effect": "Allow",
+      "Action": [
+        "ecs:UpdateService",
+        "ecs:DescribeServices"
+      ],
+      "Resource": [
+        "arn:aws:ecs:us-east-1:579432667635:service/bookmark-cluster/ingest-api",
+        "arn:aws:ecs:us-east-1:579432667635:service/bookmark-cluster/query-service",
+        "arn:aws:ecs:us-east-1:579432667635:service/bookmark-cluster/url-worker",
+        "arn:aws:ecs:us-east-1:579432667635:service/bookmark-cluster/file-worker"
+      ]
+    },
+    {
+      "Sid": "HandOurFiveRolesToEcsOnly",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": [
+        "arn:aws:iam::579432667635:role/bookmark-ecs-execution-role",
+        "arn:aws:iam::579432667635:role/bookmark-ingest-api-role",
+        "arn:aws:iam::579432667635:role/bookmark-query-service-role",
+        "arn:aws:iam::579432667635:role/bookmark-url-worker-role",
+        "arn:aws:iam::579432667635:role/bookmark-file-worker-role"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "ecs-tasks.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+[
+ {
+  "page": "5_table_heavy/03_en-wikipedia-org-wiki-List-of-HTTP-status-codes.txt",
+  "retriever": {
+   "query": "Which numeric reply tells a client that its submission was taken on board but the work is still pending?",
+   "ideal_answer": "202 Accepted: the request has been accepted for processing, but the processing has not been completed.",
+   "evidence": [
+    "202 Accepted The request has been accepted for processing, but the processing has not been completed."
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/03_en-wikipedia-org-wiki-List-of-HTTP-status-codes.txt",
+  "retriever": {
+   "query": "Which reply code is meant for when a client hammers an API faster than it is allowed to?",
+   "ideal_answer": "429 Too Many Requests (RFC 6585): the user has sent too many requests in a given amount of time. It is intended for use with rate-limiting schemes.",
+   "evidence": [
+    "429 Too Many Requests (RFC 6585) The user has sent too many requests in a given amount of time. Intended for use with rate-limiting schemes."
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/05_en-wikipedia-org-wiki-List-of-chemical-elements.txt",
+  "retriever": {
+   "query": "According to the list of elements, how heavy is carbon and which block of the periodic table does it sit in?",
+   "ideal_answer": "Carbon (atomic number 6, symbol C) is in group 14 and period 2, in the p-block, with an atomic weight of 12.011.",
+   "evidence": [
+    "6 | C | Carbon | [q] | 14 | 2 | p-block | 12.011"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/05_en-wikipedia-org-wiki-List-of-chemical-elements.txt",
+  "retriever": {
+   "query": "At what temperature in kelvin does the main metal in steel melt and then boil, per the table of elements?",
+   "ideal_answer": "Iron (Fe, atomic number 26) has a melting point of 1811 K and a boiling point of 3134 K.",
+   "evidence": [
+    "26 | Fe | Iron | [ak] | 8 | 4 | d-block | 55.845 | 7.874 | 1811 | 3134"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/10_www-postgresql-org-docs-current-errcodes-appendix-html.txt",
+  "retriever": {
+   "query": "What five-character code does the database send back when I try to insert a duplicate into a column that must stay distinct?",
+   "ideal_answer": "23505, condition name unique_violation.",
+   "evidence": [
+    "23505 | unique_violation"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/06_en-wikipedia-org-wiki-List-of-tallest-buildings.txt",
+  "retriever": {
+   "query": "Which skyscraper is the loftiest on the list, how many floors does it have, and where does it stand?",
+   "ideal_answer": "Burj Khalifa in Dubai, United Arab Emirates: 828 m (2,717 ft), 163 floors plus 2 below ground, completed in 2010.",
+   "evidence": [
+    "1 | Burj Khalifa | 828 | 2,717 | 163 (+ 2 below ground) | | Dubai | United Arab Emirates | 2010"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/17_www-iban-com-country-codes.txt",
+  "retriever": {
+   "query": "On the ISO country code list, what two-letter, three-letter and numeric codes does Germany have?",
+   "ideal_answer": "Germany: alpha-2 DE, alpha-3 DEU, numeric 276.",
+   "evidence": [
+    "Germany | DE | DEU | 276"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/17_www-iban-com-country-codes.txt",
+  "retriever": {
+   "query": "What codes does the ISO 3166 table give for Japan, in the two-letter, three-letter and number forms?",
+   "ideal_answer": "Japan: alpha-2 JP, alpha-3 JPN, numeric 392.",
+   "evidence": [
+    "Japan | JP | JPN | 392"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/19_learn-microsoft-com-en-us-windows-win32-debug-system-error-codes-0-499.txt",
+  "retriever": {
+   "query": "In the Windows system error code list, which constant and number does the system report when a file can't be located?",
+   "ideal_answer": "ERROR_FILE_NOT_FOUND, code 2 (0x2): the system cannot find the file specified.",
+   "evidence": [
+    "ERROR_FILE_NOT_FOUND 2 (0x2) The system cannot find the file specified."
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/19_learn-microsoft-com-en-us-windows-win32-debug-system-error-codes-0-499.txt",
+  "retriever": {
+   "query": "Which Windows error constant and number corresponds to being refused permission to open something?",
+   "ideal_answer": "ERROR_ACCESS_DENIED, code 5 (0x5): access is denied.",
+   "evidence": [
+    "ERROR_ACCESS_DENIED 5 (0x5) Access is denied."
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/01_en-wikipedia-org-wiki-List-of-countries-by-GDP-nominal.txt",
+  "retriever": {
+   "query": "On the list of countries by nominal GDP, what are the American economy's figures from the IMF, World Bank and UN, in millions of US dollars?",
+   "ideal_answer": "United States: IMF (2026) 32,642,373; World Bank (2025) 30,769,700; United Nations (2024) 29,298,000 million US$.",
+   "evidence": [
+    "United States | 32,642,373 | 30,769,700 | 29,298,000"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/14_www-w3schools-com-tags-ref-httpmessages-asp.txt",
+  "retriever": {
+   "query": "Which HTTP message tells a visitor that the server won't answer because they haven't logged in successfully yet?",
+   "ideal_answer": "401 Unauthorized: the request was a legal request, but the server is refusing to respond to it; for use when authentication is possible but has failed or not yet been provided.",
+   "evidence": [
+    "401 Unauthorized | The request was a legal request, but the server is refusing to respond to it. For use when authentication is possible but has failed or not yet been provided"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/06_en-wikipedia-org-wiki-List-of-tallest-buildings.txt",
+  "retriever": {
+   "query": "On the list of tallest buildings, how high is Shanghai's twisted tower and how many floors does it have?",
+   "ideal_answer": "Shanghai Tower: 632 m (2,073 ft), 128 floors plus 5 below ground, completed in 2015.",
+   "evidence": [
+    "3 | Shanghai Tower | 632 | 2,073 | 128 (+ 5 below ground) | | Shanghai | China | 2015 | Tallest building in East Asia, tallest twisted building in the world; second tallest by floor count"
+   ]
+  }
+ },
+ {
+  "page": "5_table_heavy/06_en-wikipedia-org-wiki-List-of-tallest-buildings.txt",
+  "retriever": {
+   "query": "Which tower in Kuala Lumpur is the tallest in Southeast Asia, how high is it and when was it completed?",
+   "ideal_answer": "Merdeka Maybank Tower: 678.9 m (2,227 ft), 118 floors plus 5 below ground, completed in 2024.",
+   "evidence": [
+    "2 | Merdeka Maybank Tower | 678.9 | 2,227 | 118 (+ 5 below ground) | | Kuala Lumpur | Malaysia | 2024 | Tallest building in Southeast Asia"
+   ]
+  }
+ }
+]

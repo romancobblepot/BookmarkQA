@@ -1,0 +1,74 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadUrlJobs",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:ReceiveMessage",
+        "sqs:DeleteMessage"
+      ],
+      "Resource": "arn:aws:sqs:us-east-1:579432667635:bookmark-url-jobs"
+    },
+    {
+      "Sid": "DeleteAllChatsOfADeletedTenant",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:Query",
+        "dynamodb:BatchWriteItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:579432667635:table/bookmark-chats",
+        "arn:aws:dynamodb:us-east-1:579432667635:table/bookmark-chats/index/GSI1"
+      ]
+    },
+    {
+      "Sid": "WritePageStatusOfAllTenants",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:PutItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query",
+        "dynamodb:BatchWriteItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:579432667635:table/bookmark-page-status"
+      ]
+    },
+    {
+      "Sid": "DeleteStagedFilesOfADeletedTenant",
+      "Effect": "Allow",
+      "Action": "s3:DeleteObject",
+      "Resource": "arn:aws:s3:::bookmark-qa-staging-579432667635/staging/*"
+    },
+    {
+      "Sid": "DeleteTheOutlineOfADeletedTenant",
+      "Effect": "Allow",
+      "Action": "s3:DeleteObject",
+      "Resource": "arn:aws:s3:::bookmark-qa-staging-579432667635/outline/*"
+    },
+    {
+      "Sid": "ListStagedFilesOfADeletedTenant",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::bookmark-qa-staging-579432667635",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": "staging/*"
+        }
+      }
+    },
+    {
+      "Sid": "DeleteTheRowsOfUploadedFilesOfADeletedTenant",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DeleteItem",
+        "dynamodb:Query",
+        "dynamodb:BatchWriteItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:579432667635:table/bookmark-files"
+      ]
+    }
+  ]
+}
