@@ -146,15 +146,21 @@ jobs:
       - name: Wait until the services are stable
         run: aws ecs wait services-stable --cluster "$CLUSTER" --services $(echo "$SERVICES" | jq -r '.[]')
 
-      - name: The API answers (/health, and the Server header says nothing about the software)
+      - name: The API answers (a bad token gets 401 from both services, and the Server header says nothing about the software)
         run: |
+          # The load balancer forwards only the API paths, so /health is not reachable from outside (it answers 404 itself). A request with a made-up
+          # token passes the firewall and reaches the service, which must refuse it with 401 (11.263). One path per service: GET /pages (query), POST /bookmarks (ingest).
           set -uo pipefail
+          check() {  # name, method, path, body
+            code="$(curl -sS -o /dev/null -D "$RUNNER_TEMP/h.txt" -w '%{http_code}' -X "$2" -H 'Authorization: Bearer deploy-check-not-a-token' -H 'Content-Type: application/json' ${4:+--data "$4"} "https://api.bookmarkqa.com$3" || true)"
+            [ "$code" = "401" ] && grep -qi '^server: server' "$RUNNER_TEMP/h.txt" && { echo "$1: 401, server header ok"; return 0; }
+            echo "$1: status $code"; return 1
+          }
           for attempt in 1 2 3 4 5 6; do
-            code="$(curl -sS -o /dev/null -D "$RUNNER_TEMP/headers.txt" -w '%{http_code}' https://api.bookmarkqa.com/health || true)"
-            if [ "$code" = "200" ] && grep -qi '^server: server' "$RUNNER_TEMP/headers.txt"; then echo "health ok (attempt $attempt)"; exit 0; fi
-            echo "attempt $attempt: status $code"; sleep 10
+            if check query-service GET /pages && check ingest-api POST /bookmarks '{"bookmarks":[]}'; then exit 0; fi
+            echo "attempt $attempt failed"; sleep 10
           done
-          echo "the API did not answer as expected"; cat "$RUNNER_TEMP/headers.txt" || true; exit 1
+          echo "the API did not answer as expected"; cat "$RUNNER_TEMP/h.txt" || true; exit 1
 
       - name: Tag this commit as deployed
         if: ${{ needs.plan.outputs.build == 'true' }}
