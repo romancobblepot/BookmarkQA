@@ -56,7 +56,7 @@
         <button id="account-menu-button" type="button" class="nav-button account-button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" data-icon="user" data-icon-end="chevron">Account</button>
       </div>
     </aside>
-    <button id="sidebar-expand" type="button" class="icon-button sidebar-expand" aria-label="Expand sidebar" title="Expand sidebar" aria-controls="sidebar" data-icon="panel"></button>
+    <button id="sidebar-expand" type="button" class="icon-button sidebar-expand" aria-label="Expand sidebar" title="Expand sidebar" aria-controls="sidebar" data-icon="panel" data-icon-phone="menu"></button>
     <main class="main">
       <section id="account-panel" class="bookmarks-panel account-panel" aria-labelledby="account-title" hidden>
         <div class="panel-head">
@@ -136,6 +136,7 @@
       <div id="messages" class="messages" role="log" aria-live="polite"></div>
       <div id="banner" class="banner" role="alert" hidden></div>
       <form id="composer" class="composer">
+        <button id="jump-down" type="button" class="jump-down" aria-label="Scroll to the latest message" title="Scroll to the latest message" data-icon="arrowdown" hidden></button>
         <div class="composer-box">
           <textarea id="input" rows="2" placeholder="Ask about your bookmarks & files" aria-label="Your question" dir="auto"></textarea>
           <div class="composer-row">

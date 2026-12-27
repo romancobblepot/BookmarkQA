@@ -704,6 +704,31 @@ function scrollDown() {
   box.scrollTop = box.scrollHeight;
 }
 
+// The round arrow above the message bar: shown in an open chat that is scrolled up (the same 80 px as the auto-follow above), never on the welcome page.
+// It is re-checked when the chat scrolls, when its content changes (a streaming answer, another chat) and when the window is resized.
+function updateJumpButton() {
+  const box = $("messages");
+  $("jump-down").hidden = Boolean(box.querySelector(".welcome")) || nearBottom();
+}
+
+function wireJumpButton() {
+  const box = $("messages");
+  let queued = false;
+  const later = () => {  // at most once a frame, so a streaming answer does not make it work harder
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; updateJumpButton(); });
+  };
+  box.addEventListener("scroll", later, { passive: true });
+  window.addEventListener("resize", later);
+  new MutationObserver(later).observe(box, { childList: true, subtree: true, characterData: true });
+  $("jump-down").addEventListener("click", () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    box.scrollTo({ top: box.scrollHeight, behavior: reduced ? "auto" : "smooth" });
+  });
+  later();
+}
+
 // An ordered list: the numbers are the ones the answer's [n] links use (the server numbers the pages in the order they first appear in `sources`, 11.266).
 function sourceList(sources) {
   const seen = new Set();
@@ -943,9 +968,16 @@ function start() {
   for (const node of document.querySelectorAll("[data-icon], [data-icon-end]")) {  // the icons of the sidebar buttons (icons.js)
     if (node.querySelector(".icon")) continue;
     if (node.dataset.icon) node.prepend(icon(node.dataset.icon));
+    if (node.dataset.iconPhone) {  // a second icon for a phone-sized window; style.css shows one of the two
+      const phoneIcon = icon(node.dataset.iconPhone);
+      phoneIcon.classList.add("icon-phone");
+      node.querySelector(".icon")?.classList.add("icon-wide");
+      node.append(phoneIcon);
+    }
     if (node.dataset.iconEnd) node.append(el("span", { class: "chevron" }, icon(node.dataset.iconEnd)));
   }
   wireSessionMenu();
+  wireJumpButton();
   wireUsage();
   wireSidebarResize();
   wireSidebarCollapse();

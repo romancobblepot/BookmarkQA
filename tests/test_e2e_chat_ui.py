@@ -168,3 +168,83 @@ def test_when_usage_cannot_be_read_the_popup_says_so_and_shows_no_bars(page, sit
         expect(page.locator(".usage-row")).to_have_count(0)
     finally:
         api.usage_status = 200
+
+
+def test_on_a_phone_the_chat_menu_opens_in_front_of_the_drawer_and_its_items_can_be_tapped(browser, site):
+    context = browser.new_context(viewport={"width": 390, "height": 800}, is_mobile=True, has_touch=True)  # the sidebar is a drawer here (z-index 30)
+    page = context.new_page()
+    page.goto(f"{site}/callback?code=alice")
+    expect(page.locator("#app")).to_be_visible()
+    expect(page.locator("#sidebar-expand .icon-phone")).to_be_visible()  # a phone shows three lines on the open button ...
+    expect(page.locator("#sidebar-expand .icon-wide")).to_be_hidden()
+    page.tap("#sidebar-expand")
+    expect(page.locator("#sidebar")).to_be_visible()
+    open_chat_menu(page, "what is speculative decoding")
+    menu = page.locator("#session-menu")
+    expect(menu).to_be_visible()
+    box = menu.bounding_box()
+    in_front = page.evaluate("([x, y]) => document.getElementById('session-menu').contains(document.elementFromPoint(x, y))", [box["x"] + box["width"] / 2, box["y"] + 12])
+    assert in_front, "the drawer covers the menu"
+    page.get_by_role("menuitem", name="Pin", exact=True).tap()
+    expect(page.locator("#pinned-list").get_by_role("button", name="what is speculative decoding")).to_be_visible()
+    context.close()
+
+
+def test_on_a_wide_window_the_open_button_keeps_the_panel_icon_not_the_three_lines(page):
+    shown = page.evaluate("(sel) => getComputedStyle(document.querySelector(sel)).display", "#sidebar-expand .icon-phone")
+    assert shown == "none"
+    assert page.evaluate("(sel) => getComputedStyle(document.querySelector(sel)).display", "#sidebar-expand .icon-wide") != "none"
+
+
+TALL = "() => { const box = document.getElementById('messages'); const pad = document.createElement('div'); pad.id = 'test-pad'; pad.style.height = '3000px'; box.append(pad); box.scrollTop = 0; }"
+AT_BOTTOM = "() => { const box = document.getElementById('messages'); return box.scrollHeight - box.scrollTop - box.clientHeight < 80; }"
+
+
+def check_the_jump_button(page):
+    button = page.locator("#jump-down")
+    open_first_chat(page)
+    expect(button).to_be_hidden()  # a short chat is at its bottom
+    page.evaluate(TALL)  # a long chat, scrolled to its top
+    expect(button).to_be_visible()
+    box, composer = button.bounding_box(), page.locator(".composer-box").bounding_box()
+    assert box["y"] + box["height"] <= composer["y"], "the button sits above the message bar"
+    page.evaluate("() => { const box = document.getElementById('messages'); box.scrollTop = box.scrollHeight - box.clientHeight - 40; }")
+    expect(button).to_be_hidden()  # within 80 px of the bottom: no button
+    page.evaluate("() => { document.getElementById('messages').scrollTop = 0; }")
+    expect(button).to_be_visible()
+    button.click() if page.viewport_size["width"] > 700 else button.tap()
+    page.wait_for_function(AT_BOTTOM)  # it scrolled to the bottom (smoothly)
+    expect(button).to_be_hidden()
+    page.evaluate("() => { document.getElementById('test-pad').remove(); }")
+
+
+def test_on_a_wide_window_the_arrow_button_shows_when_the_chat_is_scrolled_up_and_takes_you_to_the_bottom(page):
+    expect(page.locator("#jump-down")).to_be_hidden()  # the welcome page never shows it
+    check_the_jump_button(page)
+    page.click("#new-chat")
+    expect(page.locator(".welcome")).to_be_visible()
+    expect(page.locator("#jump-down")).to_be_hidden()
+
+
+def test_on_a_phone_the_arrow_button_shows_when_the_chat_is_scrolled_up_and_takes_you_to_the_bottom(browser, site):
+    context = browser.new_context(viewport={"width": 390, "height": 800}, is_mobile=True, has_touch=True)
+    page = context.new_page()
+    page.goto(f"{site}/callback?code=alice")
+    expect(page.locator("#app")).to_be_visible()
+    page.tap("#sidebar-expand")
+    page.get_by_role("button", name="what is speculative decoding").first.tap()  # a chat opened from the drawer: it closes
+    expect(page.locator(".answer-body")).to_be_visible()
+    check_the_jump_button_phone(page)
+    context.close()
+
+
+def check_the_jump_button_phone(page):
+    button = page.locator("#jump-down")
+    expect(button).to_be_hidden()
+    page.evaluate(TALL)
+    expect(button).to_be_visible()
+    box, composer = button.bounding_box(), page.locator(".composer-box").bounding_box()
+    assert box["y"] + box["height"] <= composer["y"]
+    button.tap()
+    page.wait_for_function(AT_BOTTOM)
+    expect(button).to_be_hidden()

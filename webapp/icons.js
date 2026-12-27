@@ -15,6 +15,8 @@ const PATHS = {
   user: ["M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M4 21c0-4 4-6 8-6s8 2 8 6"],
   chevron: ["M6 15l6-6 6 6"],
   dots: ["M5 12h.01", "M12 12h.01", "M19 12h.01"],
+  arrowdown: ["M12 5v14", "M5 12l7 7 7-7"],  // the jump-to-the-latest-message button
+  menu: ["M4 6h16", "M4 12h16", "M4 18h16"],  // three lines: the open-the-drawer button on a phone
   panel: ["M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z", "M9 4v16"],
   send: ["M12 19V5", "M5 12l7-7 7 7"],
   copy: ["M8 8h11v12H8z", "M16 8V4H5v12h3"],
