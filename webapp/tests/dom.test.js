@@ -21,6 +21,13 @@ test("a link gets its safe address, rel, target and the address as title", () =>
   assert.deepEqual(a.attributes, { href: "https://example.com/p", rel: "noopener noreferrer nofollow", target: "_blank", title: "https://example.com/p" });
 });
 
+test("a link whose text is only a number is a citation chip; any other link is not", () => {
+  const link = (md) => elements(draw(parseMarkdown(md))).find((e) => e.tag === "a");
+  assert.equal(link("see [2](https://example.com/p)").attributes.class, "cite");
+  assert.equal(link("see [2](https://example.com/p)").attributes["aria-label"], "Source 2");
+  for (const md of ["[page 2](https://example.com/p)", "[123](https://example.com/p)", "[**2**](https://example.com/p)"]) assert.equal(link(md).attributes.class, undefined, md);
+});
+
 test("a link tree with a bad address becomes plain text", () => {
   for (const href of ["javascript:alert(1)", "data:text/html,x", "//evil.com", "", "https://u:p@evil.com", undefined]) {
     const fragment = draw([node("p", {}, [node("a", { href }, ["click"])])]);
