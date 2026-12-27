@@ -168,3 +168,29 @@ def test_when_usage_cannot_be_read_the_popup_says_so_and_shows_no_bars(page, sit
         expect(page.locator(".usage-row")).to_have_count(0)
     finally:
         api.usage_status = 200
+
+
+def test_on_a_phone_the_chat_menu_opens_in_front_of_the_drawer_and_its_items_can_be_tapped(browser, site):
+    context = browser.new_context(viewport={"width": 390, "height": 800}, is_mobile=True, has_touch=True)  # the sidebar is a drawer here (z-index 30)
+    page = context.new_page()
+    page.goto(f"{site}/callback?code=alice")
+    expect(page.locator("#app")).to_be_visible()
+    expect(page.locator("#sidebar-expand .icon-phone")).to_be_visible()  # a phone shows three lines on the open button ...
+    expect(page.locator("#sidebar-expand .icon-wide")).to_be_hidden()
+    page.tap("#sidebar-expand")
+    expect(page.locator("#sidebar")).to_be_visible()
+    open_chat_menu(page, "what is speculative decoding")
+    menu = page.locator("#session-menu")
+    expect(menu).to_be_visible()
+    box = menu.bounding_box()
+    in_front = page.evaluate("([x, y]) => document.getElementById('session-menu').contains(document.elementFromPoint(x, y))", [box["x"] + box["width"] / 2, box["y"] + 12])
+    assert in_front, "the drawer covers the menu"
+    page.get_by_role("menuitem", name="Pin", exact=True).tap()
+    expect(page.locator("#pinned-list").get_by_role("button", name="what is speculative decoding")).to_be_visible()
+    context.close()
+
+
+def test_on_a_wide_window_the_open_button_keeps_the_panel_icon_not_the_three_lines(page):
+    shown = page.evaluate("(sel) => getComputedStyle(document.querySelector(sel)).display", "#sidebar-expand .icon-phone")
+    assert shown == "none"
+    assert page.evaluate("(sel) => getComputedStyle(document.querySelector(sel)).display", "#sidebar-expand .icon-wide") != "none"

@@ -943,6 +943,12 @@ function start() {
   for (const node of document.querySelectorAll("[data-icon], [data-icon-end]")) {  // the icons of the sidebar buttons (icons.js)
     if (node.querySelector(".icon")) continue;
     if (node.dataset.icon) node.prepend(icon(node.dataset.icon));
+    if (node.dataset.iconPhone) {  // a second icon for a phone-sized window; style.css shows one of the two
+      const phoneIcon = icon(node.dataset.iconPhone);
+      phoneIcon.classList.add("icon-phone");
+      node.querySelector(".icon")?.classList.add("icon-wide");
+      node.append(phoneIcon);
+    }
     if (node.dataset.iconEnd) node.append(el("span", { class: "chevron" }, icon(node.dataset.iconEnd)));
   }
   wireSessionMenu();
