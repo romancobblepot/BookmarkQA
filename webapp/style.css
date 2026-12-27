@@ -107,7 +107,13 @@ body.resizing { cursor: col-resize; user-select: none; }
 .raw { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
 
 .banner { margin: 0 20px 8px; padding: 8px 12px; border-radius: 6px; background: var(--bad-bg); color: var(--bad); }
-.composer { padding: 8px 20px 18px; max-width: 820px; width: 100%; margin: 0 auto; }
+.composer { position: relative; padding: 8px 20px 18px; max-width: 820px; width: 100%; margin: 0 auto; }
+/* The round "back to the latest message" button, centred just above the message bar (shown by app.js when the chat is scrolled up). */
+.jump-down { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 6; display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; border-radius: 50%; background: var(--paper); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 2px 8px var(--shadow); }
+.jump-down[hidden] { display: none; }
+.jump-down:hover { background: var(--hover); }
+.jump-down .icon { width: 18px; height: 18px; }
 .composer-box { border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 1px 6px var(--shadow); padding: 10px 12px 8px 16px; }
 .composer-box:focus-within { border-color: var(--accent); }
 .composer textarea { width: 100%; font: inherit; border: 0; outline: 0; padding: 4px 0; resize: none; background: transparent; color: var(--ink); }

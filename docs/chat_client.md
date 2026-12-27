@@ -81,3 +81,6 @@ Token needed. How much of each limit the account has used and when each window r
 ```
 
 `tokens` is what chats and `/query` use (router, title and answer tokens, input and output), `jobs` is one per address sent to `/bookmarks` or `/bookmarks/remove`, `uploads` one per uploaded file. A window with no limit is left out. `resets_at` (seconds since 1970) is `null` while no window is running (nothing used in it yet, or the last one ended), and then `used` is 0. Use `now` (the server's clock) for "renews in N minutes", not the device clock. 401 without a valid token; 503 `{"error": "usage unavailable"}` when the counters cannot be read (hide the bars); 404 when the deployment has no limits.
+
+## Scroll-to-latest button
+A round arrow-down button (`#jump-down`, inside the message bar's form, placed just above it) shows when an open chat is scrolled more than 80 px away from its bottom (the same threshold the streaming auto-follow uses). It never shows on the welcome page, and it is hidden with the message bar on the My bookmarks and My files screens. Clicking it scrolls smoothly to the bottom (instantly with reduced motion); the auto-follow of a streaming answer then works again. Checked again on scroll, resize and any change of the chat's content (`wireJumpButton` in `app.js`).
