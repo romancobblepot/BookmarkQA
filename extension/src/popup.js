@@ -2,7 +2,7 @@
 
 import { DEFAULT_API } from "./auth.js";
 import { lastCheckText, readState } from "./hosted.js";
-import { DEFAULTS, isLocal, listFolders, originPattern, parseSites, poster, safeLink, timeAgo } from "./lib.js";
+import { DEFAULTS, DEVELOPER_SETTINGS, effectiveSettings, isLocal, listFolders, originPattern, parseSites, poster, safeLink, timeAgo } from "./lib.js";
 
 const $ = (id) => document.getElementById(id);
 let settings;
@@ -158,6 +158,18 @@ async function showSettings() {
 
 async function save(event) {
   event.preventDefault();
+  if (!DEVELOPER_SETTINGS) { // server type, address and token are fixed: only the exclusions are saved
+    const next = {
+      excluded_folders: [...$("folders").querySelectorAll("input:checked")].map((box) => box.value),
+      excluded_sites: parseSites($("sites").value),
+    };
+    await chrome.storage.local.set(next);
+    settings = { ...settings, ...next };
+    $("sites").value = next.excluded_sites.join("\n");
+    $("saved").textContent = "Saved. Applies at the next check, within a minute.";
+    await Promise.all([showServer(), showAccount()]);
+    return;
+  }
   const server_url = $("server").value.trim();
   let origin;
   try {
@@ -192,7 +204,8 @@ async function save(event) {
 }
 
 async function start() {
-  settings = await chrome.storage.local.get(DEFAULTS);
+  settings = effectiveSettings(await chrome.storage.local.get(DEFAULTS)); // a saved server type, address or token is ignored unless DEVELOPER_SETTINGS
+  $("server-settings").hidden = !DEVELOPER_SETTINGS;
   $("settings").addEventListener("submit", save);
   $("reconcile").addEventListener("click", askReconcile);
   $("retry-missing").addEventListener("click", askRetry);

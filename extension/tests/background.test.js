@@ -55,11 +55,12 @@ const ask = (message, sender = { id: EXTENSION_ID }) => new Promise((resolve) =>
   if (!keptOpen) resolve("not handled");
 });
 const tick = async () => { await handlers.alarm({ name: "sync" }); };
-const apiCalls = () => requests.filter((request) => request.host === "127.0.0.1:8767");
+const apiCalls = () => requests.filter((request) => request.host === "api.bookmarkqa.com"); // always the hosted API, whatever was saved earlier
 
 test("before signing in nothing is sent and the popup is told why", async () => {
-  stores.local.set("protocol", "hosted");
-  stores.local.set("server_url", API);
+  stores.local.set("protocol", "receiver"); // an old saved choice of the local test receiver ...
+  stores.local.set("server_url", API); // ... and its address must be ignored: the hosted API is always used
+  stores.local.set("token", "dev");
 
   await tick();
 
