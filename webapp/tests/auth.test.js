@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { authorizeUrl, base64url, beginLogin, challengeFor, finishLogin, logoutUrl, randomString } from "../auth.js";
-import { CLIENT_ID, COGNITO_DOMAIN, REDIRECT_URI, SIGN_OUT_URI } from "../config.js";
+import { addressesFor, CLIENT_ID, COGNITO_DOMAIN, REDIRECT_URI, SIGN_OUT_URI } from "../config.js";
 
 function fakeStorage() {
   const map = new Map();
@@ -85,4 +85,10 @@ test("the sign-out address returns to the registered sign-out address", () => {
   assert.equal(url.searchParams.get("client_id"), CLIENT_ID);
   assert.equal(url.searchParams.get("logout_uri"), SIGN_OUT_URI);
   assert.equal(SIGN_OUT_URI, "http://localhost:3000/");
+});
+
+test("the sign-in and sign-out addresses follow the page's own address, and without a page they are the local ones", () => {
+  assert.deepEqual(addressesFor("https://www.bookmarkqa.com"), { redirect: "https://www.bookmarkqa.com/callback", signOut: "https://www.bookmarkqa.com/" });
+  assert.deepEqual(addressesFor("http://localhost:3000"), { redirect: "http://localhost:3000/callback", signOut: "http://localhost:3000/" });
+  assert.equal(REDIRECT_URI, "http://localhost:3000/callback");  // node has no page
 });
