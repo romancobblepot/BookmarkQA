@@ -127,6 +127,14 @@ GENERATE_REASONING = False
 ROUTER_MODEL = os.environ.get("INDEXER_ROUTER_MODEL", GENERATE_MODEL)
 ROUTER_MAX_TOKENS = 300  # the reply is one small JSON object
 ROUTER_MESSAGE_CHARS = 2000  # a longer message is cut here before it goes to the router (the full message still goes to the pipeline)
+# The chat title (11.271, user 2026-12-27 T1-T5): after the first answer of a chat a small model call (the router's model and provider, so the same
+# OpenRouter data_collection "deny") writes a short title from the first message and the first TITLE_ANSWER_CHARS of the answer. Not counted against the
+# token limits (it always follows a counted turn). The reply is cut to TITLE_WORDS words and TITLE_MAX_CHARS characters in code, whatever the model says.
+TITLE_MAX_TOKENS = 40
+TITLE_MESSAGE_CHARS = 500
+TITLE_ANSWER_CHARS = 300
+TITLE_WORDS = 6
+TITLE_MAX_CHARS = 60
 # The order the generator reads the chunks in: "rank" = by reranker score, best first (the default, user 2026-12-15, 11.64); "page" = the
 # best-ranked page first, and within a page its chunks in page order (11.60); "ties" = rank order with near-ties in page order (11.61).
 # Override with INDEXER_CONTEXT_ORDER. The three scored the same within noise (11.60 to 11.63).

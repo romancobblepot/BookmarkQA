@@ -353,3 +353,15 @@ def test_a_lease_is_not_a_turn_not_a_session_and_goes_with_the_session(made):
     assert len(store.list_sessions(A)["sessions"]) == 1 and store.append_turn(A, session, turn(2)) == 2  # holding it does not stop the owner's own write
     assert store.delete_session(A, session) == 4  # the session item, two turns and the lease
     assert raw(client, A, session, "LOCK") is None
+
+
+def test_retitle_changes_the_title_only_while_it_is_the_expected_one(made):
+    store = made[0]()
+    session = store.create_session(A, turn(1))
+    assert store.retitle(A, session, "A better title", "question 1") is True
+    assert store.get_session(A, session)["title"] == "A better title"
+    assert store.retitle(A, session, "Another", "question 1") is False  # the title is no longer the first-message one
+    store.rename(A, session, "Mine")
+    assert store.retitle(A, session, "Another", "A better title") is False and store.get_session(A, session)["title"] == "Mine"
+    assert store.retitle(A, session, "   ", "Mine") is False
+    assert store.retitle(B, session, "Other tenant", "Mine") is False  # another tenant's id: nothing exists there

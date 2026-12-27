@@ -533,6 +533,21 @@ function wireSessionMenu() {
 
 // The sidebar can be made wider or narrower: drag the line on its right edge, or focus it and use the arrow keys; a double click gives the default back.
 // The width is remembered in this browser.
+function wireSidebarCollapse() {
+  const app = $("app");
+  const set = (collapsed, { save = true, focus = false } = {}) => {
+    app.classList.toggle("sidebar-collapsed", collapsed);
+    closeSessionMenu();
+    if (save) { try { localStorage.setItem("sidebar_collapsed", collapsed ? "1" : "0"); } catch { /* the choice is just not remembered */ } }
+    if (focus) $(collapsed ? "sidebar-expand" : "sidebar-collapse").focus();
+  };
+  $("sidebar-collapse").addEventListener("click", () => set(true, { focus: true }));
+  $("sidebar-expand").addEventListener("click", () => set(false, { focus: true }));
+  let saved = null;
+  try { saved = localStorage.getItem("sidebar_collapsed"); } catch { /* ignore */ }
+  set(saved === "1", { save: false });
+}
+
 function wireSidebarResize() {
   const handle = $("sidebar-resizer"), sidebar = document.querySelector(".sidebar");
   const apply = (wanted, save = false) => {
@@ -810,6 +825,7 @@ function start() {
   }
   wireSessionMenu();
   wireSidebarResize();
+  wireSidebarCollapse();
   const setAccountMenu = (open) => { $("account-menu").hidden = !open; $("account-menu-button").setAttribute("aria-expanded", String(open)); };
   $("account-menu-button").addEventListener("click", (event) => { event.stopPropagation(); setAccountMenu($("account-menu").hidden); });
   $("account-menu").addEventListener("click", () => setAccountMenu(false));  // an item closes the menu (its own action has run first)

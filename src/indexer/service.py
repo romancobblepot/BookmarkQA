@@ -527,12 +527,12 @@ def main() -> None:
     print("response cache: " + ("off (REDIS_URL is not set)" if cache is None else
                                 "on" if cache.ping() else "on, but Redis does not answer: queries run without it"), flush=True)
     pipeline.cache = cache
-    from indexer.chat import Router
+    from indexer.chat import Router, Titler
     from indexer.chat_service import ChatEngine
     from indexer.chat_store import make_chat_store
 
     store = make_chat_store()
-    chat = ChatEngine(store, pipeline, Router(client=pipeline.client)) if store is not None else None
+    chat = ChatEngine(store, pipeline, Router(client=pipeline.client), Titler(client=pipeline.client)) if store is not None else None
     print("chat: " + ("off (INDEXER_CHAT_TABLE is not set)" if chat is None else "on, POST /chat and /chat/sessions"), flush=True)
     from indexer.outline import make_outlines, reader, removed_reader
     from indexer.page_status import make_page_status

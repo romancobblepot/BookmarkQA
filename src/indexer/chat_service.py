@@ -27,7 +27,7 @@ from collections.abc import Iterator
 from contextlib import closing
 
 from indexer import chat_context, telemetry
-from indexer.chat_store import CHUNK_ID, PAGE_ID, DuplicateMessage, SessionNotFound, TooManySessions, TurnConflict, message_hash
+from indexer.chat_store import CHUNK_ID, PAGE_ID, TITLE_CHARS, DuplicateMessage, SessionNotFound, TooManySessions, TurnConflict, message_hash
 from indexer.config import CACHE_VERSION, CHAT_CONTEXT_TURNS
 from indexer.generate import ABSTAIN, chunk_labels, distinct_pages, link_citations
 
@@ -81,8 +81,8 @@ class ChatEngine:
     """`store` is an indexer.chat_store.ChatStore; `pipeline` has `.rag`, `.generator`, `.index`, `.cache` and `.candidates_for(tenant_id)` (indexer.service.Pipeline);
     `router` is an indexer.chat.Router."""
 
-    def __init__(self, store, pipeline, router) -> None:
-        self.store, self.pipeline, self.router = store, pipeline, router
+    def __init__(self, store, pipeline, router, titler=None) -> None:
+        self.store, self.pipeline, self.router, self.titler = store, pipeline, router, titler  # titler: indexer.chat.Titler, or None for no model titles
         self._busy: set[tuple[str, str]] = set()
         self._sending: set[tuple[str, str]] = set()  # (tenant, message id) of the messages being answered by this process
         self._lock = threading.Lock()
@@ -272,8 +272,32 @@ class ChatEngine:
             yield "error", {"error": "could not save the turn"}
             return
         yield "done", self._done(session_id, number, stored)
+        if first and turn.session_id is None:  # the title comes after `done`: the answer is complete on the screen first (11.271)
+            title = self._title(tenant_id, session_id, message, "" if abstained else answer)
+            if title:
+                yield "title", {"session_id": session_id, "title": title}
 
     # -- the steps -----------------------------------------------------------------------------------------------------------------
+    def _title(self, tenant_id: str, session_id: str, message: str, answer: str) -> str | None:
+        """A model-written title for a chat that has just got its first answer, stored only if the title is still the first-message one. None: no
+        model, a failed call or a rename in the meantime (the existing title stays). Never raises, never counts against the token limits."""
+        if self.titler is None:
+            return None
+        try:
+            title = self.titler.title(message, answer)
+            if self.titler.last:
+                telemetry.note(title_prompt_tokens=self.titler.last.get("prompt_tokens", 0), title_completion_tokens=self.titler.last.get("completion_tokens", 0),
+                               title_cost=self.titler.last.get("cost", 0.0))
+            if not title:
+                telemetry.note(title="none")
+                return None
+            changed = self.store.retitle(tenant_id, session_id, title, message.strip()[:TITLE_CHARS])
+            telemetry.note(title="set" if changed else "kept")
+            return title if changed else None
+        except (Exception, SystemExit) as error:
+            telemetry.note(title_error=type(error).__name__)
+            return None
+
     def _winner(self, tenant_id: str, message: str, message_id: str) -> dict | None:
         try:
             return self._stored(tenant_id, None, message, message_id)

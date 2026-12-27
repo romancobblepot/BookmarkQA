@@ -15,6 +15,15 @@ button.small { font-size: 13px; padding: 2px 8px; color: var(--muted); }
 
 .app { display: grid; grid-template-columns: var(--sidebar-width, 280px) 1fr; height: 100vh; }
 .sidebar { position: relative; border-right: 1px solid var(--line); background: var(--soft); padding: 10px; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.sidebar-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 2px 4px 10px; }
+.brand { font-weight: 700; font-size: 15px; }
+.sidebar-head .icon-button .icon { width: 20px; height: 20px; }
+.sidebar-head .icon-button, .sidebar-expand { padding: 6px; }
+.icon-button.sidebar-expand { display: none; position: fixed; top: 10px; left: 10px; z-index: 7; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(0, 0, 0, .1); }
+.sidebar-expand .icon { width: 20px; height: 20px; }
+.app.sidebar-collapsed { grid-template-columns: 1fr; }
+.app.sidebar-collapsed .sidebar { display: none; }
+.app.sidebar-collapsed .icon-button.sidebar-expand { display: inline-flex; }
 .icon { width: 18px; height: 18px; flex: none; }
 .nav-button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 8px; color: var(--ink); }
 .nav-button:hover { background: var(--hover); }

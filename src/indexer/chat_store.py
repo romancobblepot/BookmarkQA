@@ -428,6 +428,21 @@ class ChatStore:
         self.client.update_item(TableName=self.table, Key={"PK": {"S": _pk(tenant, session)}, "SK": {"S": "META"}}, UpdateExpression="SET title = :t",
                                 ConditionExpression="attribute_exists(PK)", ExpressionAttributeValues={":t": {"S": title.strip()[:TITLE_CHARS]}})
 
+    def retitle(self, tenant: str, session: str, title: str, expected: str) -> bool:
+        """Replace the title only while it still is `expected` (the first-message title): a rename made in the meantime is kept. True when changed (11.271)."""
+        title = title.strip()[:TITLE_CHARS]
+        if not title:
+            return False
+        try:
+            self.client.update_item(TableName=self.table, Key={"PK": {"S": _pk(tenant, session)}, "SK": {"S": "META"}}, UpdateExpression="SET title = :t",
+                                    ConditionExpression="attribute_exists(PK) AND title = :old",
+                                    ExpressionAttributeValues={":t": {"S": title}, ":old": {"S": expected.strip()[:TITLE_CHARS]}})
+        except ClientError as error:
+            if error.response["Error"]["Code"] == "ConditionalCheckFailedException":
+                return False
+            raise
+        return True
+
     def delete_session(self, tenant: str, session: str) -> int:
         """Every item of the session; returns how many (0 when there is no such session for this tenant)."""
         keys, start = [], None
