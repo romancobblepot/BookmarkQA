@@ -9,7 +9,7 @@ import {
   summaryLine,
 } from "./bookmarks_view.js";
 import {
-  buildFileList, checkSelection, confirmText, deleteLabel, isSettling as filesSettling, noticeText, pruneSelection, readFiles, selectableIds, summaryLine as filesSummaryLine,
+  buildFileList, checkSelection, confirmText, deleteLabel, isSettling as filesSettling, noticeText, pruneSelection, readFiles, selectableIds, sourceLabel, summaryLine as filesSummaryLine,
 } from "./files_view.js";
 import { MAX_MESSAGE_CHARS, TOKEN_MARGIN_MS } from "./config.js";
 import { render } from "./dom.js";
@@ -507,7 +507,7 @@ function sourceList(sources) {
   for (const source of sources ?? []) {
     if (!source?.url || seen.has(source.url)) continue;
     seen.add(source.url);
-    const label = (source.title || source.url).slice(0, 200);
+    const label = sourceLabel(source, state.files?.files);
     const href = safeHref(source.url);
     items.push(el("li", {}, href ? el("a", { text: label, attrs: { href, target: "_blank", rel: "noopener noreferrer nofollow", title: href } }) : document.createTextNode(label)));
   }

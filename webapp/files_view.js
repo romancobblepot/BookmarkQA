@@ -133,6 +133,21 @@ export function summaryLine(list) {
 /** The name a file is shown with. */
 export const displayName = (item) => item.named ? item.name : (item.title || NOT_NAMED);
 
+const UPLOAD_PREFIX = "upload://";
+const FALLBACK_TITLE = "Uploaded PDF";  // the title the server gives a PDF that has no title, heading or readable first line (ingest.py DEFAULT_TITLE)
+
+/** The text to show for a source in the Sources list (11.267). An uploaded PDF's source address is `upload://<file id>`; `files` is the list the page holds.
+ *  A real title and a file name: "title (file name)" (just the title when the name is the same or unknown); only the fallback title: the file's name from the
+ *  list (else what the list shows for it); a file that is no longer listed: its title. Any other source: its title, else its address. At most 200 characters. */
+export function sourceLabel(source, files) {
+  const url = String(source?.url ?? ""), title = String(source?.title ?? "");
+  if (!url.startsWith(UPLOAD_PREFIX)) return (title || url).slice(0, 200);
+  const item = (files ?? []).find((file) => file.id === url.slice(UPLOAD_PREFIX.length));
+  const name = item?.named ? item.name : "";
+  if (title && title !== FALLBACK_TITLE) return (name && name !== title ? `${title} (${name})` : title).slice(0, 200);
+  return (item ? displayName(item) : title || url).slice(0, 200);
+}
+
 /** The words after a file's badge: why it failed, and for a retry which attempt it was. "" when there is nothing to say. */
 export function reasonText(item, maxTries = DEFAULT_MAX_TRIES) {
   if (item.state === "retrying") return `${item.reason || "no reason was recorded"}${item.tries ? ` (attempt ${item.tries} of ${maxTries})` : ""}`;

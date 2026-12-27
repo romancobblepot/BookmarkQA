@@ -9,7 +9,7 @@ S3 tells the queue that `staging/{tenant_id}/{file id}.pdf` exists (`parse_s3_ev
   4. raises that page's own counter in the cache when an existing page's chunks were deleted or written again (new chunks of a new page change nothing, 11.142),
   5. deletes the staged file (also after a PDF that can never be indexed; the reason is in the result, not in the log of its text).
 
-The page has no URL, so its address is `upload://{file id}`; its title is the PDF's own, else its first heading, else "Uploaded PDF";
+The page has no URL, so its address is `upload://{file id}`; its title is the PDF's own, else its first heading, else the first line of its text that reads like words (11.267), else "Uploaded PDF";
 its category is `pdfs`. A permanent failure (not a PDF, no text, unreadable) is returned as a result, not raised: retrying cannot
 help. Anything else (S3, Pinecone, the embedding API) is raised, so the queue delivers the job again. The tenant comes from the S3 key,
 which only the service writes.
@@ -112,7 +112,19 @@ def pdf_title(data: bytes, markdown: str) -> str:
     for line in markdown.splitlines():
         if line.startswith("#") and line.lstrip("#").strip():
             return line.lstrip("#").strip()[:200]
-    return DEFAULT_TITLE
+    return first_line_title(markdown) or DEFAULT_TITLE
+
+
+def first_line_title(markdown: str) -> str:
+    """A PDF with no title of its own and no heading is named by the first line of its text that reads like words (11.267): at least 4 letters, at least half of
+    the line letters (so a page number, a date, a table row, a web address or a code fence is passed over), at most 100 characters. "" when there is none in the
+    first 30 lines. The line is a guess: it can be a running header."""
+    for line in markdown.splitlines()[:30]:
+        text = " ".join(re.sub(r"^[\s>*+-]+|[*_`]+", "", line).split())
+        letters = sum(ch.isalpha() for ch in text)
+        if letters >= 4 and letters * 2 >= len(text) and not text.startswith(("http", "|")) and text.isprintable():
+            return text[:100].rstrip()
+    return ""
 
 
 def now_ms() -> int:
