@@ -12,7 +12,9 @@ import {
   buildFileList, checkSelection, confirmText, deleteLabel, isSettling as filesSettling, noticeText, pruneSelection, readFiles, selectableIds, sourceLabel, summaryLine as filesSummaryLine,
 } from "./files_view.js";
 import { MAX_MESSAGE_CHARS, TOKEN_MARGIN_MS } from "./config.js";
+import { groupSessions } from "./chats_view.js";
 import { render } from "./dom.js";
+import { icon } from "./icons.js";
 import { parseMarkdown, safeHref } from "./markdown.js";
 import { buildUploadList, UploadQueue, uploadSummary } from "./uploader.js";
 
@@ -30,6 +32,10 @@ function el(tag, options = {}, ...children) {
 }
 
 const button = (text, onClick, cls = "") => el("button", { class: cls, text, attrs: { type: "button" }, on: { click: onClick } });
+
+/** A button that is only an icon: the label is for screen readers and the tooltip. It does not pass the click on to the row it sits in. */
+const iconButton = (label, name, onClick, cls = "") => el("button", { class: `icon-button ${cls}`.trim(), attrs: { type: "button", "aria-label": label, title: label },
+  on: { click: (event) => { event.stopPropagation(); onClick(); } } }, icon(name));
 
 // ---------------------------------------------------------------- sign-in
 
@@ -454,16 +460,23 @@ async function refreshSessions() {
     return fail(error);
   }
   const list = $("sessions");
-  list.replaceChildren(...state.sessions.map(sessionItem));
-  if (!state.sessions.length) list.append(el("li", { class: "empty", text: state.showArchived ? "No archived chats." : "No chats yet." }));
+  list.replaceChildren();
+  if (!state.sessions.length) {
+    list.append(el("li", { class: "empty", text: state.showArchived ? "No archived chats." : "No chats yet." }));
+    return;
+  }
+  for (const group of groupSessions(state.sessions)) {  // under headings: Today, Yesterday, Previous 7 days, ... (chats_view.js)
+    list.append(el("li", { class: "group-label", text: group.label }), ...group.items.map(sessionItem));
+  }
 }
 
 function sessionItem(session) {
+  const title = session.title || "(untitled)";
   const actions = el("span", { class: "actions" },
-    button("Rename", () => rename(session), "small"),
-    button(session.archived ? "Unarchive" : "Archive", () => archive(session), "small"),
-    button("Delete", () => remove(session), "small"));
-  const open = button(session.title || "(untitled)", () => openSession(session.session_id), "open");
+    iconButton("Rename", "pencil", () => rename(session)),
+    iconButton(session.archived ? "Unarchive" : "Archive", session.archived ? "unarchive" : "archive", () => archive(session)),
+    iconButton("Delete", "trash", () => remove(session), "danger-icon"));
+  const open = el("button", { class: "open", text: title, attrs: { type: "button", title }, on: { click: () => openSession(session.session_id) } });
   return el("li", { class: session.session_id === state.sessionId ? "session active" : "session" }, open, actions);
 }
 
@@ -695,6 +708,16 @@ function start() {
   $("cancel-remove").addEventListener("click", () => { $("bookmarks-confirm").hidden = true; });
   $("confirm-remove").addEventListener("click", removeSelectedBookmarks);
   $("sign-out").addEventListener("click", signOut);
+  for (const node of document.querySelectorAll("[data-icon], [data-icon-end]")) {  // the icons of the sidebar buttons (icons.js)
+    if (node.querySelector(".icon")) continue;
+    if (node.dataset.icon) node.prepend(icon(node.dataset.icon));
+    if (node.dataset.iconEnd) node.append(el("span", { class: "chevron" }, icon(node.dataset.iconEnd)));
+  }
+  const setAccountMenu = (open) => { $("account-menu").hidden = !open; $("account-menu-button").setAttribute("aria-expanded", String(open)); };
+  $("account-menu-button").addEventListener("click", (event) => { event.stopPropagation(); setAccountMenu($("account-menu").hidden); });
+  $("account-menu").addEventListener("click", () => setAccountMenu(false));  // an item closes the menu (its own action has run first)
+  document.addEventListener("click", (event) => { if (!$("account-menu").hidden && !$("account-menu").contains(event.target)) setAccountMenu(false); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !$("account-menu").hidden) { setAccountMenu(false); $("account-menu-button").focus(); } });
   $("stop").addEventListener("click", () => state.controller?.abort());
   $("show-archived").addEventListener("change", (event) => { state.showArchived = event.target.checked; refreshSessions(); });
   $("composer").addEventListener("submit", (event) => { event.preventDefault(); send(); });

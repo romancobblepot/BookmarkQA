@@ -18,13 +18,23 @@
 
   <div id="app" class="app" hidden>
     <aside class="sidebar">
-      <button id="new-chat" type="button" class="primary">New chat</button>
-      <button id="show-bookmarks" type="button">My bookmarks</button>
-      <button id="show-files" type="button">My files</button>
-      <label class="archived-switch"><input id="show-archived" type="checkbox"> Show archived</label>
+      <button id="new-chat" type="button" class="nav-button primary" data-icon="plus">New chat</button>
+      <nav class="nav" aria-label="Your knowledge">
+        <button id="show-bookmarks" type="button" class="nav-button" data-icon="bookmark">My bookmarks</button>
+        <button id="show-files" type="button" class="nav-button" data-icon="file">My files</button>
+      </nav>
+      <div class="sessions-head">
+        <span class="sessions-title">Chats</span>
+        <label class="archived-switch"><input id="show-archived" type="checkbox"> Show archived</label>
+      </div>
       <ul id="sessions" class="sessions"></ul>
-      <button id="sign-out" type="button" class="small">Sign out</button>
-      <button id="show-account" type="button" class="small danger">Delete my account…</button>
+      <div class="account">
+        <div id="account-menu" class="menu" role="menu" hidden>
+          <button id="sign-out" type="button" role="menuitem" class="nav-button" data-icon="logout">Sign out</button>
+          <button id="show-account" type="button" role="menuitem" class="nav-button danger-item" data-icon="trash">Delete my account…</button>
+        </div>
+        <button id="account-menu-button" type="button" class="nav-button account-button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" data-icon="user" data-icon-end="chevron">Account</button>
+      </div>
     </aside>
     <main class="main">
       <section id="account-panel" class="bookmarks-panel account-panel" aria-labelledby="account-title" hidden>

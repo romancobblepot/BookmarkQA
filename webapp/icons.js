@@ -1,0 +1,32 @@
+// Small line icons for the buttons (11.269). Drawn as SVG elements with createElementNS, so nothing is parsed from text and the page's CSP (no inline style)
+// is not touched: the look comes from style.css (`.icon`). Every icon is decoration: the button that holds it carries the label (aria-label and title).
+const NS = "http://www.w3.org/2000/svg";
+
+const PATHS = {
+  plus: ["M12 5v14", "M5 12h14"],
+  bookmark: ["M6 3h12v18l-6-4-6 4z"],
+  file: ["M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z", "M14 3v5h5"],
+  pencil: ["M4 20h4L19 9l-4-4L4 16z", "M13.5 6.5l4 4"],
+  archive: ["M4 7h16v3H4z", "M5 10v9h14v-9", "M10 14h4"],
+  unarchive: ["M4 7h16v3H4z", "M5 10v9h14v-9", "M12 17v-5", "M9.5 14.5L12 12l2.5 2.5"],
+  trash: ["M4 7h16", "M10 11v6", "M14 11v6", "M6 7l1 13h10l1-13", "M9 7V4h6v3"],
+  user: ["M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M4 21c0-4 4-6 8-6s8 2 8 6"],
+  chevron: ["M6 15l6-6 6 6"],
+  logout: ["M9 21H5V3h4", "M16 17l5-5-5-5", "M21 12H9"],
+};
+
+/** The SVG element for `name` (a key of PATHS); an unknown name gives an empty icon, so a typo shows as a gap and not as an error. */
+export function icon(name) {
+  const svg = document.createElementNS(NS, "svg");
+  for (const [key, value] of Object.entries({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", class: "icon" })) {
+    svg.setAttribute(key, value);
+  }
+  for (const d of PATHS[name] ?? []) {
+    const path = document.createElementNS(NS, "path");
+    path.setAttribute("d", d);
+    svg.append(path);
+  }
+  return svg;
+}
+
+export const ICON_NAMES = Object.keys(PATHS);

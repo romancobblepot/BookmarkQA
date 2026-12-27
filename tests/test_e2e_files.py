@@ -909,6 +909,7 @@ WORDS = "delete my account and all my data"
 
 
 def open_account(page):
+    page.click("#account-menu-button")  # the account menu holds sign out and delete (11.269)
     page.click("#show-account")
     expect(page.locator("#account-panel")).to_be_visible()
     expect(page.locator("#confirm-delete-account")).to_be_disabled()
