@@ -1,0 +1,10 @@
+{
+  // Cloudflare static hosting for the web app (no code, no build): serves the webapp/ folder.
+  // "/callback" (the sign-in return address) must show the app, hence the single-page setting.
+  "name": "bookmarkqa",
+  "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "./webapp",
+    "not_found_handling": "single-page-application"
+  }
+}
