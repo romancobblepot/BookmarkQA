@@ -353,3 +353,91 @@ def test_a_lease_is_not_a_turn_not_a_session_and_goes_with_the_session(made):
     assert len(store.list_sessions(A)["sessions"]) == 1 and store.append_turn(A, session, turn(2)) == 2  # holding it does not stop the owner's own write
     assert store.delete_session(A, session) == 4  # the session item, two turns and the lease
     assert raw(client, A, session, "LOCK") is None
+
+
+def test_retitle_changes_the_title_only_while_it_is_the_expected_one(made):
+    store = made[0]()
+    session = store.create_session(A, turn(1))
+    assert store.retitle(A, session, "A better title", "question 1") is True
+    assert store.get_session(A, session)["title"] == "A better title"
+    assert store.retitle(A, session, "Another", "question 1") is False  # the title is no longer the first-message one
+    store.rename(A, session, "Mine")
+    assert store.retitle(A, session, "Another", "A better title") is False and store.get_session(A, session)["title"] == "Mine"
+    assert store.retitle(A, session, "   ", "Mine") is False
+    assert store.retitle(B, session, "Other tenant", "Mine") is False  # another tenant's id: nothing exists there
+
+
+def test_pinned_chats_list_first_count_as_active_keep_their_pin_through_new_turns_and_archiving_unpins(made):
+    store = made[0](max_active=3)
+    a, b, c = (store.create_session(A, turn(n)) for n in (1, 2, 3))
+    store.set_pinned(A, a, True)
+    listed = store.list_sessions(A)["sessions"]
+    assert [(s["session_id"], s["pinned"]) for s in listed] == [(a, True), (c, False), (b, False)]  # pinned first, then newest first
+    assert store.count_active(A) == 3
+    with pytest.raises(TooManySessions):
+        store.create_session(A, turn(4))  # a pinned chat is an active chat
+    store.append_turn(A, a, turn(9))
+    assert store.list_sessions(A)["sessions"][0]["session_id"] == a and store.get_session(A, a)["pinned"] is True  # a new turn does not unpin
+    store.set_pinned(A, a, False)
+    assert [s["pinned"] for s in store.list_sessions(A)["sessions"]] == [False, False, False]
+    store.set_pinned(A, a, True)
+    store.set_archived(A, a, True)  # archiving unpins
+    assert store.get_session(A, a)["pinned"] is False
+    assert [s["session_id"] for s in store.list_sessions(A, archived=True)["sessions"]] == [a]
+    with pytest.raises(ValueError, match="archived"):
+        store.set_pinned(A, a, True)
+    assert store.count_active(A) == 2
+    with pytest.raises(SessionNotFound):
+        store.set_pinned(B, b, True)  # another tenant's chat
+
+
+def test_the_pinned_chats_come_on_the_first_page_only_and_the_cursor_pages_go_through_the_rest(made):
+    store = made[0](max_active=10)
+    ids = [store.create_session(A, turn(n)) for n in range(1, 6)]
+    store.set_pinned(A, ids[0], True)
+    store.set_pinned(A, ids[1], True)
+    first = store.list_sessions(A, limit=2)
+    assert [s["session_id"] for s in first["sessions"]] == [ids[1], ids[0], ids[4], ids[3]] and first["cursor"]  # 2 pinned + 2 of the rest
+    second = store.list_sessions(A, limit=2, cursor=first["cursor"])
+    assert [(s["session_id"], s["pinned"]) for s in second["sessions"]] == [(ids[2], False)] and second["cursor"] is None
+
+
+def test_a_chat_that_was_pinned_while_its_answer_was_written_keeps_the_pin_and_the_turn_is_stored(made):
+    store = made[0]()
+    session = store.create_session(A, turn(1))
+    real, calls = store._meta, []
+
+    def stale_first(tenant, session_id):  # the first read is taken, then the person pins the chat before the turn is written
+        meta = real(tenant, session_id)
+        if not calls:
+            calls.append(1)
+            store.set_pinned(tenant, session_id, True)
+        return meta
+
+    store._meta = stale_first
+    try:
+        assert store.append_turn(A, session, turn(2)) == 2
+    finally:
+        store._meta = real
+    assert store.get_session(A, session)["pinned"] is True and store.get_session(A, session)["turn_count"] == 2
+    assert [(s["session_id"], s["pinned"]) for s in store.list_sessions(A)["sessions"]] == [(session, True)]  # listed as pinned: the list key was rewritten
+
+
+def test_a_chat_archived_while_its_answer_was_written_stays_archived(made):
+    store = made[0]()
+    session = store.create_session(A, turn(1))
+    real, calls = store._meta, []
+
+    def stale_first(tenant, session_id):
+        meta = real(tenant, session_id)
+        if not calls:
+            calls.append(1)
+            store.set_archived(tenant, session_id, True)
+        return meta
+
+    store._meta = stale_first
+    try:
+        store.append_turn(A, session, turn(2))
+    finally:
+        store._meta = real
+    assert store.list_sessions(A)["sessions"] == [] and [s["session_id"] for s in store.list_sessions(A, archived=True)["sessions"]] == [session]

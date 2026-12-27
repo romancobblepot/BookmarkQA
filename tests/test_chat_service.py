@@ -539,7 +539,7 @@ def test_the_sessions_can_be_listed_opened_renamed_archived_and_deleted_by_their
     for question in ("What is one?", "What is two?"):
         ids.append(server.events(call("POST", "/chat", {"message": question}, raw=True)[1])[-1][1]["session_id"])
     status, body, _ = call("GET", "/chat/sessions")
-    assert status == 200 and [s["session_id"] for s in body["sessions"]] == ids[::-1] and set(body["sessions"][0]) == {"session_id", "title", "archived", "turn_count", "created_at", "updated_at"}
+    assert status == 200 and [s["session_id"] for s in body["sessions"]] == ids[::-1] and set(body["sessions"][0]) == {"session_id", "title", "archived", "pinned", "turn_count", "created_at", "updated_at"}
     status, body, _ = call("GET", f"/chat/sessions/{ids[0]}")
     turn = body["turns"][0]
     assert status == 200 and body["session"]["title"] == "What is one?" and turn["searched"] and turn["sources"][0]["title"] == "Page One"
@@ -666,3 +666,91 @@ def test_a_rate_limit_before_the_first_piece_is_retried_and_a_failure_after_it_i
     assert seen == ["part"]  # what was given out stays given out; the caller sees the error
     with pytest.raises(RuntimeError, match="no text"):
         list(ApiGenerator(client=StreamClient(StreamResponse(200, [chunk_line(""), "data: [DONE]"]))).stream_generate("q", ["c"]))
+
+
+# -- the model-written title after the first answer (11.271) ---------------------------------------------------------------------------
+class FakeTitler:
+    def __init__(self, title="Speculative decoding explained", fail=False, between=None):
+        self.title_text, self.fail, self.between, self.calls, self.last = title, fail, between, [], {"prompt_tokens": 90, "completion_tokens": 6, "cost": 0.00002}
+
+    def title(self, message, answer=""):
+        self.calls.append((message, answer))
+        if self.fail:
+            raise RuntimeError("the model is down")
+        if self.between:
+            self.between()
+        return self.title_text
+
+
+def titled(world, titler):
+    return ChatEngine(world.store, world.pipeline, world.router, titler)
+
+
+def test_the_first_answer_of_a_chat_gets_a_model_title_after_done_and_it_is_stored(world):
+    titler = FakeTitler()
+    events = run(titled(world, titler), A, None, "What is one?")
+    assert names(events) == ["meta", "delta", "delta", "done", "title"]  # the title comes after the complete answer
+    done, title = events[3][1], events[4][1]
+    assert title == {"session_id": done["session_id"], "title": "Speculative decoding explained"}
+    assert world.store.get_session(A, done["session_id"])["title"] == "Speculative decoding explained"
+    assert titler.calls == [("What is one?", done["answer"])]
+
+
+def test_a_follow_up_a_replay_and_a_chat_without_a_titler_get_no_title_call(world):
+    titler = FakeTitler()
+    engine = titled(world, titler)
+    first = run(engine, A, None, "What is one?")
+    session = first[3][1]["session_id"]
+    follow = run(engine, A, session, "and two?")
+    assert "title" not in names(follow) and len(titler.calls) == 1
+    assert "title" not in names(run(world.engine, A, None, "A different question?"))  # the plain engine has no titler
+
+
+def test_a_failing_title_call_keeps_the_first_message_title_and_the_chat_still_works(world):
+    events = run(titled(world, FakeTitler(fail=True)), A, None, "What is one?")
+    assert names(events) == ["meta", "delta", "delta", "done"]
+    assert world.store.get_session(A, events[3][1]["session_id"])["title"] == "What is one?"
+
+
+def test_a_rename_made_before_the_title_arrives_is_kept(world):
+    holder = {}
+    titler = FakeTitler(between=lambda: world.store.rename(A, holder["id"], "My own name"))
+    engine = titled(world, titler)
+    turn = engine.open(A, None, "What is one?")
+    events = []
+    for event in engine.run(turn):
+        events.append(event)
+        if event[0] == "done":
+            holder["id"] = event[1]["session_id"]
+    assert "title" not in names(events)
+    assert world.store.get_session(A, holder["id"])["title"] == "My own name"
+
+
+def test_an_abstained_first_answer_sends_the_model_the_message_only(world):
+    world.pipeline.found = []
+    titler = FakeTitler()
+    run(titled(world, titler), A, None, "Something I never saved?")
+    assert titler.calls == [("Something I never saved?", "")]
+
+
+def test_a_chat_can_be_pinned_and_unpinned_and_pinned_chats_come_first_and_an_archived_chat_cannot_be_pinned(server):
+    call, ids = server.call, []
+    for question in ("What is one?", "What is two?", "What is three?"):
+        ids.append(server.events(call("POST", "/chat", {"message": question}, raw=True)[1])[-1][1]["session_id"])
+    assert [s["pinned"] for s in call("GET", "/chat/sessions")[1]["sessions"]] == [False, False, False]
+    assert call("PATCH", f"/chat/sessions/{ids[0]}", {"pinned": True})[1]["pinned"] is True
+    listed = call("GET", "/chat/sessions")[1]["sessions"]
+    assert [(s["session_id"], s["pinned"]) for s in listed] == [(ids[0], True), (ids[2], False), (ids[1], False)]  # pinned first, then newest first
+    follow = server.events(call("POST", "/chat", {"message": "and more?", "session_id": ids[0]}, raw=True)[1])[-1][1]
+    assert follow["turn"] == 2 and call("GET", "/chat/sessions")[1]["sessions"][0]["session_id"] == ids[0]  # a new turn keeps it pinned
+    assert call("GET", f"/chat/sessions/{ids[0]}")[1]["session"]["pinned"] is True
+    assert call("PATCH", f"/chat/sessions/{ids[0]}", {"pinned": False})[1]["pinned"] is False
+    assert call("PATCH", f"/chat/sessions/{ids[0]}", {"pinned": True, "title": "Kept"})[1]["title"] == "Kept"
+    assert call("PATCH", f"/chat/sessions/{ids[0]}", {"archived": True})[1]["pinned"] is False  # archiving unpins
+    assert call("PATCH", f"/chat/sessions/{ids[0]}", {"pinned": True})[0] == 400  # an archived chat cannot be pinned
+    assert call("PATCH", f"/chat/sessions/{ids[1]}", {"archived": True, "pinned": True})[0] == 400
+    assert call("PATCH", f"/chat/sessions/{ids[0]}", {"archived": False, "pinned": True})[1]["pinned"] is True  # back from the archive, and pinned
+    for bad in ({"pinned": "yes"}, {"pinned": 1}, {"pinned": None}):
+        assert call("PATCH", f"/chat/sessions/{ids[1]}", bad)[0] == 400, bad
+    assert call("PATCH", f"/chat/sessions/{ids[0]}", {"pinned": True}, token="bob")[0] == 404  # another tenant's chat
+    assert [s["pinned"] for s in call("GET", "/chat/sessions", token="bob")[1]["sessions"]] == []

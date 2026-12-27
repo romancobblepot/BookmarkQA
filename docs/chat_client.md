@@ -22,6 +22,8 @@ still answering your last message), 503 storage unavailable. **Otherwise** `200 
 | `done` | `{"session_id", "turn", "answer", "searched", "cached", "sources", "confidence"?, "replayed"?}` | the turn is stored: replace the text with `answer`, keep `session_id`, show `sources` (empty when `searched` is false; `confidence` only when it searched; `"low"` = say the pages hold little on this) |
 | `error` | `{"error": "internal error" \| "conflict" \| "could not save the turn"}` | the stream ends and nothing was stored: show it, let the user resend |
 
+**Chat title.** A new chat starts with its first message as the title. After the first answer, once `done` has been sent, the server asks a small model for a short title and, if it succeeds and the chat was not renamed meanwhile, stores it and sends one more event: `title` with `{"session_id", "title"}`. A client that reads the stream to its end and then reloads the chat list needs nothing else; a failed call sends no event and the first-message title stays.
+
 **Links in the answer.** While the answer streams, a page the answer points to shows as a bare number such as `[2]`. The `answer` in `done` has those numbers as Markdown links, `[2](https://page-address)`: replace the streamed text with it and render it as Markdown (allow http and https only, open links in a new tab with `rel="noopener noreferrer nofollow"`). Number *n* is the *n*-th distinct page in `sources`, so number the Sources list in order of first appearance of each `url`. The model never sees or writes an address: the server makes the links, and a number that is not a page of that answer is removed. A turn that did not search has `sources: []` but its answer can still carry links to the pages it was answered from.
 
 Lines starting with `:` are keep-alive comments (every 15 s while the server is working): ignore them. A browser cannot use `EventSource` here (it cannot send the
@@ -56,12 +58,26 @@ async function sendMessage(message, messageId, sessionId, token, on) {   // on =
 
 ## Sessions
 
-- `GET /chat/sessions?archived=false&limit=20&cursor=` newest first, 1 to 50: `{"sessions": [{session_id, title, archived, turn_count, created_at, updated_at}], "cursor"}`.
+- `GET /chat/sessions?archived=false&limit=20&cursor=` newest first, 1 to 50: `{"sessions": [{session_id, title, archived, pinned, turn_count, created_at, updated_at}], "cursor"}`. The active list starts with all the pinned chats (`pinned: true`, newest first) on the first page, so that page can hold more than `limit`; pages after it (with a cursor) hold unpinned chats only.
 - `GET /chat/sessions/{id}?limit=50&cursor=` the turns, oldest first: `{"session", "turns": [{turn, created_at, user_message, standalone_question, answer, searched, abstained, sources, confidence?}], "cursor"}`.
-- `PATCH /chat/sessions/{id}` `{"title"?, "archived"?}`: 200 with the session; 409 if un-archiving would make eleven active chats.
+- `PATCH /chat/sessions/{id}` `{"title"?, "archived"?, "pinned"?}`: 200 with the session; 409 if un-archiving would make eleven active chats; 400 for pinning an archived chat (archiving a chat unpins it; `{"archived": false, "pinned": true}` does both, in that order).
 - `DELETE /chat/sessions/{id}`: 200 `{"deleted": true}`, 404 if there is none. Another user's session is always a 404.
 - A session nobody writes to for 180 days is deleted; the 20 newest turns stay until then, older turns after 30 days.
 
 ## Limits (429)
 
 Every account has a token budget for chat and queries together: **100,000 tokens an hour and 600,000 a day** (about 28 messages an hour). Each window starts with the account's first message after the previous window ended. Over a budget the answer is `429` before anything is streamed: header `Retry-After` (seconds) and body `{"error": "You have reached your hourly limit. Try again in 12 minutes.", "retry_after": 720, "resets_at": 1766750400}`; show the `error` text, do not resend automatically. A resend of a message that was already stored (same `message_id`) is never charged. `Retry-After` is readable from another origin. Details: crawler_architecture.md 11.211, 11.212.
+
+
+## Usage: `GET /usage`
+
+Token needed. How much of each limit the account has used and when each window renews; it only reads, it never charges and never starts a window.
+
+```
+{"now": 1800000000,
+ "meters": {"tokens":  {"hour": {"used": 42000, "limit": 100000, "resets_at": 1800002460}, "day": {"used": 180000, "limit": 600000, "resets_at": 1800068400}},
+            "jobs":    {"hour": {...}, "day": {...}},
+            "uploads": {"hour": {...}}}}
+```
+
+`tokens` is what chats and `/query` use (router, title and answer tokens, input and output), `jobs` is one per address sent to `/bookmarks` or `/bookmarks/remove`, `uploads` one per uploaded file. A window with no limit is left out. `resets_at` (seconds since 1970) is `null` while no window is running (nothing used in it yet, or the last one ended), and then `used` is 0. Use `now` (the server's clock) for "renews in N minutes", not the device clock. 401 without a valid token; 503 `{"error": "usage unavailable"}` when the counters cannot be read (hide the bars); 404 when the deployment has no limits.

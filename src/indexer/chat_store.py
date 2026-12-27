@@ -5,7 +5,7 @@ One table, on-demand, every key starts with the tenant id, which comes only from
   a session's partition   PK = T#<tenant>#S#<session>
     SK = META             the session: title, archived, turn_count, created_at, updated_at, and GSI1PK / GSI1SK
     SK = TURN#000001 ...  a turn: the message, the standalone question, the answer, the confidence, the chunk ids, the sources
-  GSI1 (a tenant's sessions, newest first)   GSI1PK = T#<tenant>   GSI1SK = A#<updated_at>#<session> (active) or X#... (archived)
+  GSI1 (a tenant's sessions, newest first)   GSI1PK = T#<tenant>   GSI1SK = A#<updated_at>#<session> (active), P#... (active and pinned, 11.279) or X#... (archived)
                                              only META items carry them, so the index lists sessions and never turns.
 
 No chunk text is stored: a turn holds chunk ids (the texts are fetched from Pinecone by id when a later turn needs them) and the source addresses
@@ -195,8 +195,14 @@ class ChatStore:
             raise ValueError("bad cursor")
         return key
 
-    def _gsi_sk(self, archived: bool, updated_at: str, session: str) -> str:
-        return f"{'X' if archived else 'A'}#{updated_at}#{session}"
+    def _gsi_sk(self, archived: bool, updated_at: str, session: str, pinned: bool = False) -> str:
+        return f"{'X' if archived else 'P' if pinned else 'A'}#{updated_at}#{session}"
+
+    @staticmethod
+    def _state_guard(archived: bool, pinned: bool) -> str:
+        """The condition that the archived and pinned flags are still what the caller read (a chat without the attribute counts as not set)."""
+        return ("archived = :arch" if archived else "(attribute_not_exists(archived) OR archived = :arch)") + " AND " + \
+               ("pinned = :pin" if pinned else "(attribute_not_exists(pinned) OR pinned = :pin)")
 
     # -- reading -------------------------------------------------------------------------------------------------------------------
     def _meta(self, tenant: str, session: str) -> dict:
@@ -239,30 +245,49 @@ class ChatStore:
         turns = [self._public(i) for i in self._live(tenant, [self._dec(i) for i in found.get("Items", [])])]
         return {"session": meta, "turns": turns, "cursor": self._cursor_out(found.get("LastEvaluatedKey"))}
 
-    def list_sessions(self, tenant: str, *, archived: bool = False, limit: int = 20, cursor: str | None = None) -> dict:
-        """The tenant's sessions, newest first; the active ones, or the archived ones."""
-        args = {"TableName": self.table, "IndexName": "GSI1", "ScanIndexForward": False, "Limit": limit,
-                "KeyConditionExpression": "GSI1PK = :t AND begins_with(GSI1SK, :p)",
-                "ExpressionAttributeValues": {":t": {"S": _tenant_key(tenant)}, ":p": {"S": "X#" if archived else "A#"}}}
-        start = self._cursor_in(cursor, tenant)
+    def _query_sessions(self, tenant: str, prefix: str, limit: int | None, start: dict | None) -> dict:
+        args = {"TableName": self.table, "IndexName": "GSI1", "ScanIndexForward": False, "KeyConditionExpression": "GSI1PK = :t AND begins_with(GSI1SK, :p)",
+                "ExpressionAttributeValues": {":t": {"S": _tenant_key(tenant)}, ":p": {"S": prefix}}}
+        if limit is not None:
+            args["Limit"] = limit
         if start:
             args["ExclusiveStartKey"] = start
-        found = self.client.query(**args)
-        items = [self._public(i) for i in (self._dec(i) for i in found.get("Items", [])) if i.get("tenant_id") == tenant]
-        return {"sessions": items, "cursor": self._cursor_out(found.get("LastEvaluatedKey"))}
+        return self.client.query(**args)
+
+    def list_sessions(self, tenant: str, *, archived: bool = False, limit: int = 20, cursor: str | None = None) -> dict:
+        """The tenant's sessions, newest first; the active ones, or the archived ones. The active ones start with all the pinned ones (`pinned` true) on the first
+        page, so a page can hold more than `limit`; the pages after it (with a cursor) hold the unpinned ones only (11.279)."""
+        start = self._cursor_in(cursor, tenant)
+        mine = lambda found: [self._dec(i) for i in found.get("Items", []) if self._dec(i).get("tenant_id") == tenant]  # noqa: E731
+        pinned: list[dict] = []
+        if not archived and not start:
+            begin = None
+            while True:  # a tenant has few active chats (CHAT_MAX_ACTIVE_SESSIONS), so this is one request
+                found = self._query_sessions(tenant, "P#", None, begin)
+                pinned += [{**self._public(i), "pinned": True} for i in mine(found)]
+                begin = found.get("LastEvaluatedKey")
+                if not begin:
+                    break
+        found = self._query_sessions(tenant, "X#" if archived else "A#", limit, start)
+        rest = [{**self._public(i), "pinned": False} for i in mine(found)]
+        return {"sessions": pinned + rest, "cursor": self._cursor_out(found.get("LastEvaluatedKey"))}
 
     def count_active(self, tenant: str) -> int:
-        total, start = 0, None
-        while True:
-            args = {"TableName": self.table, "IndexName": "GSI1", "Select": "COUNT", "KeyConditionExpression": "GSI1PK = :t AND begins_with(GSI1SK, :p)",
-                    "ExpressionAttributeValues": {":t": {"S": _tenant_key(tenant)}, ":p": {"S": "A#"}}}
-            if start:
-                args["ExclusiveStartKey"] = start
-            found = self.client.query(**args)
-            total += found["Count"]
-            start = found.get("LastEvaluatedKey")
-            if not start:
-                return total
+        """The active chats, pinned or not."""
+        total = 0
+        for prefix in ("A#", "P#"):
+            start = None
+            while True:
+                args = {"TableName": self.table, "IndexName": "GSI1", "Select": "COUNT", "KeyConditionExpression": "GSI1PK = :t AND begins_with(GSI1SK, :p)",
+                        "ExpressionAttributeValues": {":t": {"S": _tenant_key(tenant)}, ":p": {"S": prefix}}}
+                if start:
+                    args["ExclusiveStartKey"] = start
+                found = self.client.query(**args)
+                total += found["Count"]
+                start = found.get("LastEvaluatedKey")
+                if not start:
+                    break
+        return total
 
     # -- writing -------------------------------------------------------------------------------------------------------------------
     def _turn_item(self, tenant: str, session: str, number: int, turn: dict, now: float) -> dict:
@@ -340,7 +365,7 @@ class ChatStore:
         iso = self._iso(now)
         idle_end = int(now) + self.idle_seconds
         meta = {"PK": _pk(tenant, session), "SK": "META", "tenant_id": tenant, "session_id": session, "title": (title or turn["user_message"]).strip()[:TITLE_CHARS],
-                "archived": False, "turn_count": 1, "created_at": iso, "updated_at": iso, "GSI1PK": _tenant_key(tenant), "GSI1SK": self._gsi_sk(False, iso, session),
+                "archived": False, "pinned": False, "turn_count": 1, "created_at": iso, "updated_at": iso, "GSI1PK": _tenant_key(tenant), "GSI1SK": self._gsi_sk(False, iso, session),
                 "expires_at": idle_end}
         first = {**self._turn_item(tenant, session, 1, turn, now), "expires_at": idle_end}
         items = [{"Put": {"TableName": self.table, "Item": self._enc(meta), "ConditionExpression": "attribute_not_exists(PK)"}},
@@ -358,21 +383,34 @@ class ChatStore:
 
     def append_turn(self, tenant: str, session: str, turn: dict, *, expected_turn: int | None = None, message_id: str | None = None) -> int:
         """Add the next turn; returns its number. `expected_turn` is the number the caller believes is next (last read turn + 1): a different one, or
-        another request writing the same number first, is TurnConflict. A turn that falls out of the newest CHAT_KEEP_NEWEST_TURNS gets its expiry."""
+        another request writing the same number first, is TurnConflict. A turn that falls out of the newest CHAT_KEEP_NEWEST_TURNS gets its expiry.
+        The list key written with the turn carries the chat's archived and pinned flags; if the chat was pinned, unpinned or archived between the read and the
+        write (a person can do that while an answer is being written) the write is refused and tried once more with the new flags (11.279)."""
         turn = clean_turn(turn)
         meta = self._meta(tenant, session)
+        try:
+            return self._append_turn(tenant, session, turn, meta, expected_turn, message_id)
+        except TurnConflict:
+            fresh = self._meta(tenant, session)
+            flags = lambda m: (bool(m.get("archived")), bool(m.get("pinned")))  # noqa: E731
+            if fresh["turn_count"] == meta["turn_count"] and flags(fresh) != flags(meta):
+                return self._append_turn(tenant, session, turn, fresh, expected_turn, message_id)
+            raise
+
+    def _append_turn(self, tenant: str, session: str, turn: dict, meta: dict, expected_turn: int | None, message_id: str | None) -> int:
         number, now = meta["turn_count"] + 1, self.clock()
         if expected_turn is not None and expected_turn != number:
             raise TurnConflict(f"the next turn is {number}")
         iso = self._iso(now)
-        archived = bool(meta.get("archived"))
+        archived, pinned = bool(meta.get("archived")), bool(meta.get("pinned"))
         idle_end = int(now) + self.idle_seconds
         items = [
             {"Put": {"TableName": self.table, "Item": self._enc({**self._turn_item(tenant, session, number, turn, now), "expires_at": idle_end}),
                      "ConditionExpression": "attribute_not_exists(PK)"}},
             {"Update": {"TableName": self.table, "Key": {"PK": {"S": _pk(tenant, session)}, "SK": {"S": "META"}},
-                        "UpdateExpression": "SET turn_count = :n, updated_at = :u, GSI1SK = :g, expires_at = :e", "ConditionExpression": "turn_count = :prev",
-                        "ExpressionAttributeValues": {":n": {"N": str(number)}, ":prev": {"N": str(number - 1)}, ":u": {"S": iso}, ":g": {"S": self._gsi_sk(archived, iso, session)},
+                        "UpdateExpression": "SET turn_count = :n, updated_at = :u, GSI1SK = :g, expires_at = :e", "ConditionExpression": "turn_count = :prev AND " + self._state_guard(archived, pinned),
+                        "ExpressionAttributeValues": {":n": {"N": str(number)}, ":prev": {"N": str(number - 1)}, ":u": {"S": iso}, ":g": {"S": self._gsi_sk(archived, iso, session, pinned)},
+                                                      ":arch": {"BOOL": archived}, ":pin": {"BOOL": pinned},
                                                       ":e": {"N": str(idle_end)}}}}]
         if number > self.keep_newest:  # the turn that just left the newest window expires CHAT_TURN_DAYS after it was written
             items.append({"Update": {"TableName": self.table, "Key": {"PK": {"S": _pk(tenant, session)}, "SK": {"S": f"TURN#{number - self.keep_newest:06d}"}},
@@ -412,14 +450,26 @@ class ChatStore:
             pass
 
     def set_archived(self, tenant: str, session: str, archived: bool) -> None:
+        """Archive or bring back a chat. An archived chat is never pinned: archiving unpins it (11.279)."""
         meta = self._meta(tenant, session)
         if bool(meta.get("archived")) == archived:
             return
         if not archived and self.count_active(tenant) >= self.max_active:  # bringing one back counts like a new one
             raise TooManySessions(tenant)
         self.client.update_item(TableName=self.table, Key={"PK": {"S": _pk(tenant, session)}, "SK": {"S": "META"}},
-                                UpdateExpression="SET archived = :a, GSI1SK = :g", ConditionExpression="attribute_exists(PK)",
-                                ExpressionAttributeValues={":a": {"BOOL": archived}, ":g": {"S": self._gsi_sk(archived, meta["updated_at"], session)}})
+                                UpdateExpression="SET archived = :a, pinned = :p, GSI1SK = :g", ConditionExpression="attribute_exists(PK)",
+                                ExpressionAttributeValues={":a": {"BOOL": archived}, ":p": {"BOOL": False}, ":g": {"S": self._gsi_sk(archived, meta["updated_at"], session)}})
+
+    def set_pinned(self, tenant: str, session: str, pinned: bool) -> None:
+        """Pin or unpin an active chat (11.279). An archived chat cannot be pinned (ValueError). Pinned chats keep their order by last activity."""
+        meta = self._meta(tenant, session)
+        if pinned and meta.get("archived"):
+            raise ValueError("an archived chat cannot be pinned")
+        if bool(meta.get("pinned")) == pinned:
+            return
+        self.client.update_item(TableName=self.table, Key={"PK": {"S": _pk(tenant, session)}, "SK": {"S": "META"}},
+                                UpdateExpression="SET pinned = :p, GSI1SK = :g", ConditionExpression="attribute_exists(PK) AND (attribute_not_exists(archived) OR archived = :no)",
+                                ExpressionAttributeValues={":p": {"BOOL": pinned}, ":no": {"BOOL": False}, ":g": {"S": self._gsi_sk(False, meta["updated_at"], session, pinned)}})
 
     def rename(self, tenant: str, session: str, title: str) -> None:
         self._meta(tenant, session)
@@ -427,6 +477,21 @@ class ChatStore:
             raise ValueError("a title is needed")
         self.client.update_item(TableName=self.table, Key={"PK": {"S": _pk(tenant, session)}, "SK": {"S": "META"}}, UpdateExpression="SET title = :t",
                                 ConditionExpression="attribute_exists(PK)", ExpressionAttributeValues={":t": {"S": title.strip()[:TITLE_CHARS]}})
+
+    def retitle(self, tenant: str, session: str, title: str, expected: str) -> bool:
+        """Replace the title only while it still is `expected` (the first-message title): a rename made in the meantime is kept. True when changed (11.271)."""
+        title = title.strip()[:TITLE_CHARS]
+        if not title:
+            return False
+        try:
+            self.client.update_item(TableName=self.table, Key={"PK": {"S": _pk(tenant, session)}, "SK": {"S": "META"}}, UpdateExpression="SET title = :t",
+                                    ConditionExpression="attribute_exists(PK) AND title = :old",
+                                    ExpressionAttributeValues={":t": {"S": title}, ":old": {"S": expected.strip()[:TITLE_CHARS]}})
+        except ClientError as error:
+            if error.response["Error"]["Code"] == "ConditionalCheckFailedException":
+                return False
+            raise
+        return True
 
     def delete_session(self, tenant: str, session: str) -> int:
         """Every item of the session; returns how many (0 when there is no such session for this tenant)."""

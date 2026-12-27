@@ -3,16 +3,18 @@
 // are only ever written with textContent; the answer goes through markdown.js and dom.js.
 import { beginLogin, finishLogin, logoutUrl } from "./auth.js";
 import { CONFIRMATION, DONE_TEXT, failureText, matches } from "./account_view.js";
-import { ApiError, deleteAccount, deleteSession, getFiles, getOutline, getSession, listSessions, removeFiles, removePages, renameSession, sendMessage, setArchived, uploadFile } from "./api.js";
+import { ApiError, deleteAccount, deleteSession, getFiles, getOutline, getSession, listSessions, removeFiles, removePages, getUsage, renameSession, sendMessage, setArchived, setPinned, uploadFile } from "./api.js";
 import {
   buildTree, confirmText as removeConfirmText, filterChoices, filterOutline, filterState, isSettling, NO_OUTLINE_MESSAGE, pruneSelection as pruneBookmarks, readOutline, removeLabel, selectableUrls,
-  summaryLine,
-} from "./bookmarks_view.js";
+  summaryLine, welcomeLine } from "./bookmarks_view.js";
 import {
-  buildFileList, checkSelection, confirmText, deleteLabel, isSettling as filesSettling, noticeText, pruneSelection, readFiles, selectableIds, sourceLabel, summaryLine as filesSummaryLine,
-} from "./files_view.js";
+  buildFileList, checkSelection, confirmText, deleteLabel, isSettling as filesSettling, noticeText, pruneSelection, readFiles, selectableIds, sourceLabel, summaryLine as filesSummaryLine, sourceSite, welcomeFilesLine } from "./files_view.js";
 import { MAX_MESSAGE_CHARS, TOKEN_MARGIN_MS } from "./config.js";
+import { clampSidebarWidth, SIDEBAR, splitPinned } from "./chats_view.js";
 import { render } from "./dom.js";
+import { icon } from "./icons.js";
+import { applyTheme, savedTheme } from "./theme.js";
+import { nextReset, readUsage, usageGroups } from "./usage_view.js";
 import { parseMarkdown, safeHref } from "./markdown.js";
 import { buildUploadList, UploadQueue, uploadSummary } from "./uploader.js";
 
@@ -30,6 +32,10 @@ function el(tag, options = {}, ...children) {
 }
 
 const button = (text, onClick, cls = "") => el("button", { class: cls, text, attrs: { type: "button" }, on: { click: onClick } });
+
+/** A button that is only an icon: the label is for screen readers and the tooltip. It does not pass the click on to the row it sits in. */
+const iconButton = (label, name, onClick, cls = "", extra = {}) => el("button", { class: `icon-button ${cls}`.trim(), attrs: { type: "button", "aria-label": label, title: label, ...extra },
+  on: { click: (event) => { event.stopPropagation(); onClick(event.currentTarget); } } }, icon(name));
 
 // ---------------------------------------------------------------- sign-in
 
@@ -101,6 +107,7 @@ function closeBookmarks() {
   clearTimeout(refreshTimer);
   $("bookmarks-panel").hidden = true;
   document.querySelector(".main").classList.remove("showing-bookmarks");
+  drawWelcome();
   $("input").focus();
 }
 
@@ -213,7 +220,7 @@ async function removeSelectedBookmarks() {
   $("bookmarks-confirm").hidden = true;
   try {
     await removePages(state.token, urls);
-    bookmarksNotice(`Removing ${urls.length} bookmark${urls.length === 1 ? "" : "s"} from your knowledge. ${urls.length === 1 ? "It stays" : "They stay"} in your browser.`);
+    bookmarksNotice(`Removing ${urls.length} bookmark${urls.length === 1 ? "" : "s"} from your knowledge base. ${urls.length === 1 ? "It stays" : "They stay"} in your browser.`);
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) return tokenExpired();
     bookmarksNotice(`Not everything could be removed: ${error.message}. The list shows what is left.`);
@@ -252,6 +259,7 @@ function closeFiles() {
   clearTimeout(filesTimer);
   $("files-panel").hidden = true;
   document.querySelector(".main").classList.remove("showing-files");
+  drawWelcome();
   $("input").focus();
 }
 
@@ -453,18 +461,214 @@ async function refreshSessions() {
   } catch (error) {
     return fail(error);
   }
+  closeSessionMenu();
+  $("sessions-title").textContent = state.showArchived ? "Archived" : "Recents";
   const list = $("sessions");
-  list.replaceChildren(...state.sessions.map(sessionItem));
-  if (!state.sessions.length) list.append(el("li", { class: "empty", text: state.showArchived ? "No archived chats." : "No chats yet." }));
+  list.replaceChildren();
+  if (!state.sessions.length) {
+    $("pinned").hidden = true;
+    $("pinned-list").replaceChildren();
+    list.append(el("li", { class: "empty", text: state.showArchived ? "No archived chats." : "No chats yet." }));
+    return;
+  }
+  const { pinned, recent } = splitPinned(state.sessions);  // the pinned chats have their own section above Recents (11.279)
+  $("pinned").hidden = !pinned.length;
+  $("pinned-list").replaceChildren(...pinned.map(sessionItem));
+  list.append(...recent.map(sessionItem));
 }
 
 function sessionItem(session) {
-  const actions = el("span", { class: "actions" },
-    button("Rename", () => rename(session), "small"),
-    button(session.archived ? "Unarchive" : "Archive", () => archive(session), "small"),
-    button("Delete", () => remove(session), "small"));
-  const open = button(session.title || "(untitled)", () => openSession(session.session_id), "open");
+  const title = session.title || "(untitled)";
+  const actions = el("span", { class: "actions" }, iconButton("Chat options", "dots", (dots) => openSessionMenu(dots, session), "", { "aria-haspopup": "menu", "aria-expanded": "false" }));
+  const open = el("button", { class: "open", text: title, attrs: { type: "button", title }, on: { click: () => openSession(session.session_id) } });
   return el("li", { class: session.session_id === state.sessionId ? "session active" : "session" }, open, actions);
+}
+
+// The options of one chat, in a menu next to its three dots (Rename, Archive or Unarchive, Delete). One menu element is shared; it is placed with fixed
+// coordinates so the scrolling list does not clip it, and flips upward near the bottom of the window.
+let sessionMenuFor = null;  // {session, dots}
+
+function closeSessionMenu({ refocus = false } = {}) {
+  const menu = $("session-menu");
+  if (menu.hidden) return;
+  menu.hidden = true;
+  if (sessionMenuFor) {
+    sessionMenuFor.dots.setAttribute("aria-expanded", "false");
+    sessionMenuFor.dots.closest(".session")?.classList.remove("menu-open");
+    if (refocus) sessionMenuFor.dots.focus();
+  }
+  sessionMenuFor = null;
+}
+
+function openSessionMenu(dots, session) {
+  const wasOpenHere = sessionMenuFor?.session.session_id === session.session_id;
+  closeSessionMenu();
+  if (wasOpenHere) return;
+  const choose = (action) => () => { closeSessionMenu(); action(); };
+  const item = (label, name, action, cls = "") => el("button", { class: `nav-button ${cls}`.trim(), attrs: { type: "button", role: "menuitem" }, on: { click: choose(action) } }, icon(name), label);
+  const menu = $("session-menu");
+  menu.replaceChildren(...(session.archived ? [] : [item(session.pinned ? "Unpin" : "Pin", session.pinned ? "unpin" : "pin", () => pin(session))]),
+    item("Rename", "pencil", () => rename(session)),
+    item(session.archived ? "Unarchive" : "Archive", session.archived ? "unarchive" : "archive", () => archive(session)),
+    item("Delete", "trash", () => remove(session), "danger-item"));
+  menu.hidden = false;
+  const box = dots.getBoundingClientRect(), height = menu.offsetHeight, width = menu.offsetWidth;
+  const top = box.bottom + 4 + height > window.innerHeight - 8 ? Math.max(8, box.top - height - 4) : box.bottom + 4;
+  menu.style.top = `${top}px`;
+  menu.style.left = `${Math.max(8, Math.min(box.right - width, window.innerWidth - width - 8))}px`;
+  dots.setAttribute("aria-expanded", "true");
+  dots.closest(".session")?.classList.add("menu-open");
+  sessionMenuFor = { session, dots };
+  menu.querySelector("button").focus();
+}
+
+function wireSessionMenu() {
+  const menu = $("session-menu");
+  document.addEventListener("click", (event) => { if (!menu.hidden && !menu.contains(event.target)) closeSessionMenu(); });
+  document.addEventListener("keydown", (event) => {
+    if (menu.hidden) return;
+    if (event.key === "Escape") { closeSessionMenu({ refocus: true }); return; }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const items = [...menu.querySelectorAll("button")], at = items.indexOf(document.activeElement);
+      items[(at + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus();
+    }
+  });
+  $("sessions").addEventListener("scroll", () => closeSessionMenu(), { passive: true });
+  window.addEventListener("resize", () => closeSessionMenu());
+}
+
+// The sidebar can be made wider or narrower: drag the line on its right edge, or focus it and use the arrow keys; a double click gives the default back.
+// The width is remembered in this browser.
+function wireSidebarCollapse() {
+  const app = $("app"), phone = window.matchMedia("(max-width: 700px)");
+  // On a phone the sidebar is a drawer (style.css): the same two buttons open and close it, and choosing something in it closes it.
+  const setDrawer = (open, { focus = false } = {}) => {
+    app.classList.toggle("drawer-open", open);
+    $("drawer-backdrop").hidden = !open;
+    $("sidebar-expand").setAttribute("aria-expanded", String(open));
+    closeSessionMenu();
+    if (focus) $(open ? "sidebar-collapse" : "sidebar-expand").focus();
+  };
+  $("drawer-backdrop").addEventListener("click", () => setDrawer(false, { focus: true }));
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && app.classList.contains("drawer-open") && $("account-menu").hidden && $("session-menu").hidden) setDrawer(false, { focus: true }); });
+  document.querySelector(".sidebar").addEventListener("click", (event) => {
+    if (phone.matches && event.target.closest("#new-chat, #show-bookmarks, #show-files, #show-account, #show-usage, #sign-out, .session .open")) setDrawer(false);
+  });
+  phone.addEventListener("change", () => setDrawer(false));
+  const set = (collapsed, { save = true, focus = false } = {}) => {
+    app.classList.toggle("sidebar-collapsed", collapsed);
+    closeSessionMenu();
+    if (save) { try { localStorage.setItem("sidebar_collapsed", collapsed ? "1" : "0"); } catch { /* the choice is just not remembered */ } }
+    if (focus) $(collapsed ? "sidebar-expand" : "sidebar-collapse").focus();
+  };
+  $("sidebar-collapse").addEventListener("click", () => (phone.matches ? setDrawer(false, { focus: true }) : set(true, { focus: true })));
+  $("sidebar-expand").addEventListener("click", () => (phone.matches ? setDrawer(true, { focus: true }) : set(false, { focus: true })));
+  let saved = null;
+  try { saved = localStorage.getItem("sidebar_collapsed"); } catch { /* ignore */ }
+  set(saved === "1", { save: false });
+}
+
+function wireSidebarResize() {
+  const handle = $("sidebar-resizer"), sidebar = document.querySelector(".sidebar");
+  const apply = (wanted, save = false) => {
+    const width = clampSidebarWidth(wanted, window.innerWidth);
+    document.documentElement.style.setProperty("--sidebar-width", `${width}px`);
+    handle.setAttribute("aria-valuenow", String(width));
+    if (save) { try { localStorage.setItem("sidebar_width", String(width)); } catch { /* storage may be off: the width just is not remembered */ } }
+    return width;
+  };
+  handle.setAttribute("aria-valuemin", String(SIDEBAR.min));
+  let saved = null;
+  try { saved = localStorage.getItem("sidebar_width"); } catch { /* ignore */ }
+  apply(saved === null ? SIDEBAR.default : saved);
+  let width = Number(handle.getAttribute("aria-valuenow"));
+  handle.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    handle.setPointerCapture(event.pointerId);
+    document.body.classList.add("resizing");
+  });
+  handle.addEventListener("pointermove", (event) => {
+    if (!handle.hasPointerCapture(event.pointerId)) return;
+    width = apply(event.clientX - sidebar.getBoundingClientRect().left);
+  });
+  const stop = (event) => {
+    if (!handle.hasPointerCapture(event.pointerId)) return;
+    handle.releasePointerCapture(event.pointerId);
+    document.body.classList.remove("resizing");
+    apply(width, true);
+  };
+  handle.addEventListener("pointerup", stop);
+  handle.addEventListener("pointercancel", stop);
+  handle.addEventListener("dblclick", () => { width = apply(SIDEBAR.default, true); });
+  handle.addEventListener("keydown", (event) => {
+    const step = event.shiftKey ? 48 : 16;
+    if (event.key === "ArrowLeft") width = apply(width - step, true);
+    else if (event.key === "ArrowRight") width = apply(width + step, true);
+    else if (event.key === "Home") width = apply(SIDEBAR.default, true);
+    else return;
+    event.preventDefault();
+  });
+}
+
+// ---------------------------------------------------------------- the usage popup (B3)
+
+let usageState = null, usageTimer = null;  // {usage, at}: the reply and when it came (performance.now), so the time since can be added to the server's clock
+const usageNow = () => usageState.usage.now + (performance.now() - usageState.at) / 1000;
+
+function drawUsage() {
+  const box = $("usage-rows");
+  const groups = usageGroups(usageState.usage, usageNow());
+  box.replaceChildren(...groups.map((group) => el("section", { class: "usage-group" }, el("h3", { text: group.title }), ...group.rows.map((row) => {
+    const fill = el("div", { class: `usage-fill ${row.level}` });
+    fill.style.width = `${row.percent > 0 ? Math.max(row.percent, 2) : 0}%`;  // a sliver is still visible; the style goes through the DOM, the page allows no style attribute
+    return el("div", { class: "usage-row" },
+      el("div", { class: "usage-line" }, el("span", { class: "usage-label", text: row.label }), el("span", { class: "usage-percent", text: `${row.percent}%` })),
+      el("div", { class: "usage-track", attrs: { role: "progressbar", "aria-label": `${group.title}, ${row.label}`, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(row.percent), title: row.tip } }, fill),
+      el("div", { class: "usage-renew", text: row.renew }));
+  }))));
+}
+
+async function loadUsage() {
+  if (!tokenOk()) return;
+  try {
+    const usage = readUsage(await getUsage(state.token));
+    if (!usage) throw new Error("not a usage reply");
+    usageState = { usage, at: performance.now() };
+    drawUsage();
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) { $("usage-dialog").close(); return tokenExpired(); }
+    usageState = null;
+    $("usage-rows").replaceChildren(el("p", { class: "usage-message", text: "Usage is not available right now." }));
+  }
+}
+
+function openUsage() {
+  const dialog = $("usage-dialog");
+  if (dialog.open) return;
+  $("usage-rows").replaceChildren(el("p", { class: "usage-message", text: "Loading…" }));
+  dialog.showModal();
+  loadUsage();
+  // while it is open: the times move on every 15 seconds, and a window that has ended is asked for again
+  usageTimer = setInterval(() => {
+    if (!usageState) return;
+    const next = nextReset(usageState.usage);
+    if (next !== null && next <= usageNow()) loadUsage(); else drawUsage();
+  }, 15_000);
+}
+
+function wireUsage() {
+  const dialog = $("usage-dialog");
+  $("show-usage").addEventListener("click", openUsage);
+  $("usage-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });  // the dimmed area around the box
+  dialog.addEventListener("close", () => { clearInterval(usageTimer); usageTimer = null; });  // also on Escape
+}
+
+async function pin(session) {
+  if (!tokenOk()) return;
+  try { await setPinned(state.token, session.session_id, !session.pinned); } catch (error) { return fail(error); }
+  refreshSessions();
 }
 
 async function rename(session) {
@@ -509,15 +713,49 @@ function sourceList(sources) {
     seen.add(source.url);
     const label = sourceLabel(source, state.files?.files);
     const href = safeHref(source.url);
-    items.push(el("li", {}, href ? el("a", { text: label, attrs: { href, target: "_blank", rel: "noopener noreferrer nofollow", title: href } }) : document.createTextNode(label)));
+    const site = sourceSite(source);
+    items.push(el("li", {}, href ? el("a", { text: label, attrs: { href, target: "_blank", rel: "noopener noreferrer nofollow", title: href } }) : document.createTextNode(label),
+      ...(site ? [" ", el("span", { class: "source-site", text: site })] : [])));
   }
   return items.length ? el("div", { class: "sources" }, el("div", { class: "sources-title", text: "Sources" }), el("ol", {}, ...items)) : null;
+}
+
+/** Copy an answer to the clipboard as Markdown (its page links are Markdown links already) and show a tick on the button for a moment (C1). */
+async function copyAnswer(text, node) {
+  let label = "Copied";
+  try { await navigator.clipboard.writeText(text); } catch { label = "Could not copy"; }
+  node.replaceChildren(icon(label === "Copied" ? "check" : "copy"));
+  node.setAttribute("aria-label", label);
+  node.title = label;
+  setTimeout(() => { node.replaceChildren(icon("copy")); node.setAttribute("aria-label", "Copy answer"); node.title = "Copy answer"; }, 1800);
+}
+
+/** The welcome of an empty chat: what to ask, how much is in the knowledge base and a way to My bookmarks and My files (C4). Redrawn whenever the chat is empty again. */
+function drawWelcome() {
+  const box = $("messages");
+  box.querySelector(".welcome")?.remove();
+  if (state.sessionId !== null || state.sending || box.querySelector(".turn")) return;
+  const lines = [welcomeLine(state.outline), welcomeFilesLine(state.files)].filter(Boolean);
+  box.append(el("div", { class: "welcome" }, el("h2", { text: "Ask about your bookmarks & files" }), ...lines.map((line) => el("p", { text: line })),
+    el("div", { class: "welcome-links" }, button("Open My bookmarks", openBookmarks, "welcome-link"), button("Open My files", openFiles, "welcome-link"))));
+}
+
+/** The bookmark list and the file list for the welcome lines only: quiet requests at sign-in; a failure just leaves that line out (the views have their own loading). */
+async function loadOutlineQuiet() {
+  if (!tokenOk()) return;
+  await Promise.all([
+    getOutline(state.token).then((reply) => { state.outline = readOutline(reply); }).catch(() => {}),
+    getFiles(state.token).then((reply) => { state.files = readFiles(reply); }).catch(() => {}),
+  ]);
+  drawWelcome();
 }
 
 /** One question and its answer on the screen. Returns handles for the stream: add text, finish, or fail. */
 function addTurn({ user, answer = "", sources = [], confidence = null, finished = false }) {
   const body = el("div", { class: "answer-body" });
   const note = el("div", { class: "note" });
+  const copy = iconButton("Copy answer", "copy", (node) => copyAnswer(turn.text, node), "copy-button");
+  const actions = el("div", { class: "answer-actions", attrs: { hidden: "" } }, copy);
   const raw = el("pre", { class: "raw", attrs: { hidden: "" } });
   const extras = el("div", { class: "extras" });
   const toggle = button("Show source text", () => {
@@ -527,7 +765,8 @@ function addTurn({ user, answer = "", sources = [], confidence = null, finished 
   toggle.hidden = true;
   const root = el("div", { class: "turn" },
     el("div", { class: "user", text: user, attrs: { dir: "auto" } }),
-    el("div", { class: "assistant" }, body, note, extras, toggle, raw));
+    el("div", { class: "assistant" }, body, note, actions, extras, toggle, raw));
+  $("messages").querySelector(".welcome")?.remove();
   $("messages").append(root);
 
   const turn = {
@@ -538,23 +777,28 @@ function addTurn({ user, answer = "", sources = [], confidence = null, finished 
       if (stick) scrollDown();
     },
     add(chunk) {
+      if (!turn.text) turn.status("");  // the first words: the waiting text goes
       turn.text += chunk;
       if (turn.queued) return;
       turn.queued = true;
       requestAnimationFrame(() => { turn.queued = false; turn.draw(); });
     },
-    clear() { turn.text = ""; body.replaceChildren(); },
-    searching(on) { note.textContent = on ? "Searching your pages…" : ""; },
+    clear() { turn.text = ""; body.replaceChildren(); turn.status("Thinking…"); },
+    /** The waiting text above the answer, pulsing softly; "" removes it (C2). */
+    status(text) { note.textContent = text; note.classList.toggle("pulse", Boolean(text)); },
     finish({ answer: text, sources: list, confidence: level }) {
       turn.text = text;
       turn.draw();
+      turn.status("");
       note.textContent = level === "low" ? "Your saved pages hold little on this, so the answer may be incomplete." : "";
       extras.replaceChildren(...[sourceList(list)].filter(Boolean));
       raw.textContent = text;
+      actions.hidden = false;
       toggle.hidden = false;
     },
   };
   if (finished) turn.finish({ answer, sources, confidence });
+  else turn.status("Thinking…");
   return turn;
 }
 
@@ -566,9 +810,10 @@ function newChat() {
   state.sessionId = null;
   state.retry = null;
   clearMessages();
+  drawWelcome();
   $("banner").hidden = true;
   $("input").focus();
-  document.querySelectorAll("#sessions .active").forEach((node) => node.classList.remove("active"));
+  document.querySelectorAll(".sessions .active").forEach((node) => node.classList.remove("active"));
 }
 
 async function openSession(id) {
@@ -635,7 +880,7 @@ async function send() {
   try {
     const done = await sendMessage({
       token: state.token, message: text, messageId, sessionId: state.sessionId, signal: state.controller.signal,
-      on: { meta: (data) => turn.searching(data.searched), delta: (data) => turn.add(data.text), reset: () => turn.clear() },
+      on: { meta: (data) => turn.status(data.searched ? "Searching your pages…" : "Writing…"), delta: (data) => turn.add(data.text), reset: () => turn.clear() },
     });
     state.sessionId = done.session_id;
     state.retry = null;
@@ -695,6 +940,25 @@ function start() {
   $("cancel-remove").addEventListener("click", () => { $("bookmarks-confirm").hidden = true; });
   $("confirm-remove").addEventListener("click", removeSelectedBookmarks);
   $("sign-out").addEventListener("click", signOut);
+  for (const node of document.querySelectorAll("[data-icon], [data-icon-end]")) {  // the icons of the sidebar buttons (icons.js)
+    if (node.querySelector(".icon")) continue;
+    if (node.dataset.icon) node.prepend(icon(node.dataset.icon));
+    if (node.dataset.iconEnd) node.append(el("span", { class: "chevron" }, icon(node.dataset.iconEnd)));
+  }
+  wireSessionMenu();
+  wireUsage();
+  wireSidebarResize();
+  wireSidebarCollapse();
+  const showTheme = (choice) => { for (const node of document.querySelectorAll("[data-theme-choice]")) node.setAttribute("aria-pressed", String(node.dataset.themeChoice === choice)); };
+  showTheme(savedTheme());
+  for (const node of document.querySelectorAll("[data-theme-choice]")) {
+    node.addEventListener("click", (event) => { event.stopPropagation(); showTheme(applyTheme(node.dataset.themeChoice, { save: true })); });  // the menu stays open
+  }
+  const setAccountMenu = (open) => { $("account-menu").hidden = !open; $("account-menu-button").setAttribute("aria-expanded", String(open)); };
+  $("account-menu-button").addEventListener("click", (event) => { event.stopPropagation(); setAccountMenu($("account-menu").hidden); });
+  $("account-menu").addEventListener("click", () => setAccountMenu(false));  // an item closes the menu (its own action has run first)
+  document.addEventListener("click", (event) => { if (!$("account-menu").hidden && !$("account-menu").contains(event.target)) setAccountMenu(false); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !$("account-menu").hidden) { setAccountMenu(false); $("account-menu-button").focus(); } });
   $("stop").addEventListener("click", () => state.controller?.abort());
   $("show-archived").addEventListener("change", (event) => { state.showArchived = event.target.checked; refreshSessions(); });
   $("composer").addEventListener("submit", (event) => { event.preventDefault(); send(); });
@@ -706,6 +970,8 @@ function start() {
   sessionStorage.removeItem("draft");
   refreshSessions();
   if (draft?.sessionId) openSession(draft.sessionId);
+  drawWelcome();
+  loadOutlineQuiet();
   if (draft?.text) { $("input").value = draft.text; $("banner").textContent = "You were signed in again. Your message is back in the box."; $("banner").hidden = false; }
   updateCount();
 }

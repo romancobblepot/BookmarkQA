@@ -36,6 +36,10 @@ function append(parent, node, doc, depth) {
     element.setAttribute("rel", "noopener noreferrer nofollow");
     element.setAttribute("target", "_blank");
     element.setAttribute("title", href);  // the real destination is always visible on hover
+    if (node.children.length === 1 && typeof node.children[0] === "string" && /^\d{1,2}$/.test(node.children[0])) {  // [2](address): a citation, drawn as a small chip (11.275)
+      element.setAttribute("class", "cite");
+      element.setAttribute("aria-label", `Source ${node.children[0]}`);
+    }
   }
   if (typeof attrs.class === "string" && CLASS.test(attrs.class)) element.setAttribute("class", attrs.class);
   if (node.tag === "ol" && /^\d{1,9}$/.test(attrs.start ?? "")) element.setAttribute("start", attrs.start);

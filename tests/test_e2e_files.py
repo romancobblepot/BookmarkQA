@@ -361,7 +361,7 @@ def choose_files(page, paths, button="#upload-files"):
 
 
 def settle(page, world, expected_in_knowledge):
-    """Let the file worker run, and ask for the list again until it shows what is in the knowledge."""
+    """Let the file worker run, and ask for the list again until it shows what is in the knowledge base."""
     world.pump()
     page.click("#refresh-files")
     expect(page.locator("#files-body .badge.indexed")).to_have_count(expected_in_knowledge)
@@ -390,7 +390,7 @@ def test_the_upload_button_opens_the_browsers_file_dialog_and_the_files_end_up_i
     assert sorted(names(page)) == ["paper1.pdf", "paper2.pdf", "paper3.pdf"]
     assert len(page.uploads) == 3 and all(r.headers["content-type"] == "application/pdf" for r in page.uploads)
     settle(page, world, 3)
-    expect(page.locator("#files-summary")).to_have_text("3 files (at most 200) · 3 in your knowledge · 0 waiting to be indexed · 0 failed to index")
+    expect(page.locator("#files-summary")).to_have_text("3 files (at most 200) · 3 in your knowledge base · 0 waiting to be indexed · 0 failed to index")
     assert sorted(r["name"] for r in world.rows(user)) == ["paper1.pdf", "paper2.pdf", "paper3.pdf"]
     assert {r["title"] for r in world.rows(user)} == {"Title 1", "Title 2", "Title 3"}
     assert not any(key.startswith("staging/") for key in world.s3.objects)  # the PDF itself is not kept after indexing
@@ -557,7 +557,7 @@ def test_deleting_files_asks_first_and_the_file_worker_removes_what_was_chosen(p
     expect(page.locator("#delete-files")).to_have_text("Delete selected (2)")
     page.click("#delete-files")
     expect(page.locator("#files-confirm")).to_be_visible()
-    expect(page.locator("#files-confirm-text")).to_have_text("Delete 2 files? They will be removed from your knowledge.")
+    expect(page.locator("#files-confirm-text")).to_have_text("Delete 2 files? They will be removed from your knowledge base.")
     page.click("#cancel-delete")  # no: nothing happens
     expect(page.locator("#files-confirm")).to_be_hidden()
     assert not any("remove_url" in body for body in world.sqs.bodies("files")) and len(world.rows(user)) == 4
@@ -574,9 +574,9 @@ def test_deleting_files_asks_first_and_the_file_worker_removes_what_was_chosen(p
     page.click("#refresh-files")
     expect(page.locator("#files-body .file-row")).to_have_count(2)
     assert sorted(names(page)) == ["f2.pdf", "f4.pdf"]
-    assert not world.chunks_of(tenant, ids["f1.pdf"]) and not world.chunks_of(tenant, ids["f3.pdf"])  # gone from the knowledge
+    assert not world.chunks_of(tenant, ids["f1.pdf"]) and not world.chunks_of(tenant, ids["f3.pdf"])  # gone from the knowledge base
     assert world.chunks_of(tenant, ids["f2.pdf"]) and world.chunks_of(tenant, ids["f4.pdf"])  # the others stay
-    expect(page.locator("#files-summary")).to_have_text("2 files (at most 200) · 2 in your knowledge · 0 waiting to be indexed · 0 failed to index")
+    expect(page.locator("#files-summary")).to_have_text("2 files (at most 200) · 2 in your knowledge base · 0 waiting to be indexed · 0 failed to index")
 
 
 def test_select_all_deletes_everything_and_the_selection_survives_a_refresh(page, world, user, tmp_path):
@@ -597,7 +597,7 @@ def test_select_all_deletes_everything_and_the_selection_survives_a_refresh(page
     assert not row(page, "s2.pdf").locator("input").is_checked() and row(page, "s1.pdf").locator("input").is_checked()
     all_box.check()
     page.click("#delete-files")
-    expect(page.locator("#files-confirm-text")).to_have_text("Delete 3 files? They will be removed from your knowledge.")
+    expect(page.locator("#files-confirm-text")).to_have_text("Delete 3 files? They will be removed from your knowledge base.")
     page.click("#confirm-delete")
     expect(page.locator("#files-body .badge.removing")).to_have_count(3)
     world.pump()
@@ -687,7 +687,7 @@ def test_a_failed_file_is_shown_with_its_reason_and_can_be_deleted(page, world, 
     page.click("#refresh-files")
     expect(page.locator("#files-body .badge.failed")).to_have_count(1)
     expect(row(page, "scan.pdf")).to_contain_text("the PDF could not be read")
-    expect(page.locator("#files-summary")).to_contain_text("1 in your knowledge · 0 waiting to be indexed · 1 failed to index")
+    expect(page.locator("#files-summary")).to_contain_text("1 in your knowledge base · 0 waiting to be indexed · 1 failed to index")
     row(page, "scan.pdf").locator("input").check()
     page.click("#delete-files")
     page.click("#confirm-delete")
@@ -812,13 +812,13 @@ def test_removing_bookmarks_asks_first_the_url_worker_removes_them_and_the_exten
     bookmark(page, "Notes B").locator("input").check()
     expect(page.locator("#remove-bookmarks")).to_have_text("Remove selected (2)")
     page.click("#remove-bookmarks")
-    expect(page.locator("#bookmarks-confirm-text")).to_have_text("Remove 2 bookmarks from your knowledge? They stay in your browser; the extension will not send them again.")
+    expect(page.locator("#bookmarks-confirm-text")).to_have_text("Remove 2 bookmarks from your knowledge base? They stay in your browser; the extension will not send them again.")
     page.click("#cancel-remove")  # no: nothing happens
     expect(page.locator("#bookmarks-confirm")).to_be_hidden()
     assert world.sqs.bodies("urls") == [] and world.status.read(tenant) == {}
     page.click("#remove-bookmarks")
     page.click("#confirm-remove")
-    expect(page.locator("#bookmarks-notice")).to_contain_text("Removing 2 bookmarks from your knowledge.")
+    expect(page.locator("#bookmarks-notice")).to_contain_text("Removing 2 bookmarks from your knowledge base.")
     expect(page.locator("#bookmarks-body .badge.removing")).to_have_count(2)  # still in the index until the worker has run
     expect(page.locator("#remove-bookmarks")).to_have_text("Remove selected (0)")
     messages = [json.loads(b) for b in world.sqs.bodies("urls")]
@@ -830,7 +830,7 @@ def test_removing_bookmarks_asks_first_the_url_worker_removes_them_and_the_exten
     expect(page.locator("#bookmarks-body .badge.removed")).to_have_count(2)
     expect(bookmark(page, "Guide A")).to_contain_text("removed by you · stays in your browser")
     expect(bookmark(page, "Guide A").locator("input")).to_have_count(0)  # nothing more to remove there
-    expect(page.locator("#bookmarks-summary")).to_contain_text("1 in your knowledge")
+    expect(page.locator("#bookmarks-summary")).to_contain_text("1 in your knowledge base")
     expect(page.locator("#bookmarks-summary")).to_contain_text("2 removed by you")
     assert not world.in_index(user, A) and not world.in_index(user, B) and world.in_index(user, C)
     assert {o.get_attribute("value") for o in page.locator("#bookmarks-filter option").all()} >= {"all", "indexed", "removed"}
@@ -909,6 +909,7 @@ WORDS = "delete my account and all my data"
 
 
 def open_account(page):
+    page.click("#account-menu-button")  # the account menu holds sign out and delete (11.269)
     page.click("#show-account")
     expect(page.locator("#account-panel")).to_be_visible()
     expect(page.locator("#confirm-delete-account")).to_be_disabled()
@@ -1006,3 +1007,46 @@ def test_the_panel_closes_when_another_part_of_the_page_is_opened(page, world, u
     page.click("#new-chat")
     expect(page.locator("#account-panel")).to_be_hidden()
     expect(page.locator(".messages")).to_be_visible()
+
+
+def test_the_theme_switch_follows_the_device_until_a_choice_is_made_and_the_choice_is_remembered(page):
+    html = page.locator("html")
+    expect(html).not_to_have_attribute("data-theme", re.compile(".*"))  # default: the device decides
+    page.click("#account-menu-button")
+    expect(page.locator('[data-theme-choice="system"]')).to_have_attribute("aria-pressed", "true")
+    page.click('[data-theme-choice="dark"]')
+    expect(html).to_have_attribute("data-theme", "dark")
+    expect(page.locator("#account-menu")).to_be_visible()  # choosing a theme leaves the menu open
+    dark_page = page.evaluate("getComputedStyle(document.body).backgroundColor")
+    page.click('[data-theme-choice="light"]')
+    expect(html).to_have_attribute("data-theme", "light")
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") != dark_page
+    page.click('[data-theme-choice="dark"]')
+    page.reload()
+    expect(html).to_have_attribute("data-theme", "dark")  # remembered, and applied before the app shows
+    page.click("#account-menu-button")
+    expect(page.locator('[data-theme-choice="dark"]')).to_have_attribute("aria-pressed", "true")
+    page.click('[data-theme-choice="system"]')
+    expect(html).not_to_have_attribute("data-theme", re.compile(".*"))
+
+
+def test_on_a_phone_the_sidebar_is_a_drawer_behind_the_menu_button_and_choosing_something_closes_it(page):
+    page.set_viewport_size({"width": 390, "height": 844})
+    sidebar, backdrop = page.locator("#sidebar"), page.locator("#drawer-backdrop")
+    expect(sidebar).not_to_be_visible()  # closed at first, and the page is not wider than the screen
+    assert page.evaluate("document.documentElement.scrollWidth") <= 390
+    page.click("#sidebar-expand")
+    expect(sidebar).to_be_visible()
+    expect(backdrop).to_be_visible()
+    page.click("#sidebar-collapse")  # the sidebar's own button closes it here, it does not collapse the desktop sidebar
+    expect(sidebar).not_to_be_visible()
+    page.click("#sidebar-expand")
+    page.mouse.click(380, 400)  # the backdrop, right of the drawer
+    expect(sidebar).not_to_be_visible()
+    page.click("#sidebar-expand")
+    page.click("#show-files")
+    expect(sidebar).not_to_be_visible()  # choosing a section closes the drawer
+    expect(page.locator("#files-panel")).to_be_visible()
+    page.click("#sidebar-expand")
+    page.keyboard.press("Escape")
+    expect(sidebar).not_to_be_visible()

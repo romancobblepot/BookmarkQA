@@ -6,26 +6,57 @@
   <meta name="referrer" content="no-referrer">
   <!-- Only this page's own files, and only these two services (the API and Cognito's sign-in). No inline script or style, no frames, no forms. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.bookmarkqa.com https://us-east-1qq6e2ugns.auth.us-east-1.amazoncognito.com; base-uri 'none'; form-action 'none'">
-  <title>Bookmark chat</title>
+  <title>BookmarkQA</title>
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="theme.js"></script>
 </head>
 <body>
   <div id="sign-in" class="sign-in" hidden>
-    <h1>Bookmark chat</h1>
+    <h1>BookmarkQA</h1>
     <p id="sign-in-message"></p>
     <button id="sign-in-button" type="button">Sign in</button>
   </div>
 
   <div id="app" class="app" hidden>
-    <aside class="sidebar">
-      <button id="new-chat" type="button" class="primary">New chat</button>
-      <button id="show-bookmarks" type="button">My bookmarks</button>
-      <button id="show-files" type="button">My files</button>
-      <label class="archived-switch"><input id="show-archived" type="checkbox"> Show archived</label>
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+    <aside id="sidebar" class="sidebar">
+      <div id="sidebar-resizer" class="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="Resize the sidebar" tabindex="0"></div>
+      <div class="sidebar-head">
+        <span class="brand">BookmarkQA</span>
+        <button id="sidebar-collapse" type="button" class="icon-button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-controls="sidebar" data-icon="panel"></button>
+      </div>
+      <button id="new-chat" type="button" class="nav-button primary" data-icon="plus">New chat</button>
+      <nav class="nav" aria-label="Your knowledge base">
+        <button id="show-bookmarks" type="button" class="nav-button" data-icon="bookmark">My bookmarks</button>
+        <button id="show-files" type="button" class="nav-button" data-icon="file">My files</button>
+      </nav>
+      <div id="pinned" class="pinned" hidden>
+        <div class="sessions-title">Pinned</div>
+        <ul id="pinned-list" class="sessions"></ul>
+      </div>
+      <div class="sessions-head">
+        <span id="sessions-title" class="sessions-title">Recents</span>
+        <label class="archived-switch"><input id="show-archived" type="checkbox"> Show archived</label>
+      </div>
       <ul id="sessions" class="sessions"></ul>
-      <button id="sign-out" type="button" class="small">Sign out</button>
-      <button id="show-account" type="button" class="small danger">Delete my account…</button>
+      <div class="account">
+        <div id="account-menu" class="menu" role="menu" hidden>
+          <div class="theme-row" role="group" aria-label="Colour theme">
+            <span class="theme-label">Theme</span>
+            <div class="segmented">
+              <button type="button" class="theme-choice" data-theme-choice="system" aria-pressed="false" title="Follow the device">Device</button>
+              <button type="button" class="theme-choice" data-theme-choice="light" aria-pressed="false">Light</button>
+              <button type="button" class="theme-choice" data-theme-choice="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
+          <button id="show-usage" type="button" role="menuitem" class="nav-button" data-icon="chart">Usage</button>
+          <button id="sign-out" type="button" role="menuitem" class="nav-button" data-icon="logout">Sign out</button>
+          <button id="show-account" type="button" role="menuitem" class="nav-button danger-item" data-icon="trash">Delete my account…</button>
+        </div>
+        <button id="account-menu-button" type="button" class="nav-button account-button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" data-icon="user" data-icon-end="chevron">Account</button>
+      </div>
     </aside>
+    <button id="sidebar-expand" type="button" class="icon-button sidebar-expand" aria-label="Expand sidebar" title="Expand sidebar" aria-controls="sidebar" data-icon="panel"></button>
     <main class="main">
       <section id="account-panel" class="bookmarks-panel account-panel" aria-labelledby="account-title" hidden>
         <div class="panel-head">
@@ -33,7 +64,7 @@
         </div>
         <p>This deletes, for good:</p>
         <ul>
-          <li>every page in your knowledge (your indexed bookmarks) and every PDF you uploaded;</li>
+          <li>every page in your knowledge base (your indexed bookmarks) and every PDF you uploaded;</li>
           <li>all your chats;</li>
           <li>your login.</li>
         </ul>
@@ -66,7 +97,7 @@
           <button id="cancel-remove" type="button" class="small">Cancel</button>
         </p>
         <div id="bookmarks-body" class="bookmarks-body"></div>
-        <p class="footnote">These are the bookmarks the answers are built from: all of yours except the folders and sites you excluded in the extension. Tick a bookmark that is in your knowledge to remove it from there; it stays in your browser and the extension will not send it again (to bring it back, delete the bookmark in the browser and add it again). Uploaded PDFs are under “My files”. “Not processed yet” means the page has not been tried even once. Pages that failed before reasons were recorded also show as “not processed yet” until the extension’s “Retry pages not indexed” sends them again.</p>
+        <p class="footnote">These are the bookmarks the answers are built from: all of yours except the folders and sites you excluded in the extension. Tick a bookmark that is in your knowledge base to remove it from there; it stays in your browser and the extension will not send it again (to bring it back, delete the bookmark in the browser and add it again). Uploaded PDFs are under “My files”. “Not processed yet” means the page has not been tried even once. Pages that failed before reasons were recorded also show as “not processed yet” until the extension’s “Retry pages not indexed” sends them again.</p>
       </section>
       <section id="files-panel" class="bookmarks-panel files-panel" aria-labelledby="files-title" hidden>
         <div class="panel-head">
@@ -100,20 +131,35 @@
           <button id="cancel-delete" type="button" class="small">Cancel</button>
         </p>
         <div id="files-body" class="bookmarks-body"></div>
-        <p class="footnote">Only PDF files, up to 25 MB each, 100 at a time and 200 in all. A folder is uploaded only if every file in it is a PDF (system files like .DS_Store are ignored). The file itself is not kept: its text is added to your knowledge and the name stays here so you can find it. Deleting a file removes it from your knowledge in the background.</p>
+        <p class="footnote">Only PDF files, up to 25 MB each, 100 at a time and 200 in all. A folder is uploaded only if every file in it is a PDF (system files like .DS_Store are ignored). The file itself is not kept: its text is added to your knowledge base and the name stays here so you can find it. Deleting a file removes it from your knowledge base in the background.</p>
       </section>
       <div id="messages" class="messages" role="log" aria-live="polite"></div>
       <div id="banner" class="banner" role="alert" hidden></div>
       <form id="composer" class="composer">
-        <textarea id="input" rows="3" placeholder="Ask about your bookmarks" aria-label="Your question" dir="auto"></textarea>
-        <div class="composer-row">
-          <span id="count" class="count"></span>
-          <button id="stop" type="button" class="small" hidden>Stop</button>
-          <button id="send" type="submit" class="primary">Send</button>
+        <div class="composer-box">
+          <textarea id="input" rows="2" placeholder="Ask about your bookmarks & files" aria-label="Your question" dir="auto"></textarea>
+          <div class="composer-row">
+            <span id="count" class="count"></span>
+            <button id="stop" type="button" class="small" hidden>Stop</button>
+            <button id="send" type="submit" class="primary send-button" aria-label="Send" title="Send (Enter)" data-icon="send"></button>
+          </div>
         </div>
       </form>
     </main>
   </div>
+
+  <div id="session-menu" class="menu session-menu" role="menu" aria-label="Chat options" hidden></div>
+
+  <dialog id="usage-dialog" class="usage-dialog" aria-labelledby="usage-title">
+    <div class="usage-body">
+      <div class="usage-head">
+        <h2 id="usage-title">Usage</h2>
+        <button id="usage-close" type="button" class="icon-button" aria-label="Close" title="Close" data-icon="close"></button>
+      </div>
+      <p class="usage-intro">What your account has used. Each allowance starts with your first use and renews by itself.</p>
+      <div id="usage-rows" class="usage-rows" aria-live="polite"></div>
+    </div>
+  </dialog>
 
   <script type="module" src="app.js"></script>
 </body>
