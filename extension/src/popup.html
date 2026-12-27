@@ -62,14 +62,16 @@
   <details>
     <summary>Settings</summary>
     <form id="settings" novalidate>
-      <label class="field">Server type
-        <select id="protocol">
-          <option value="receiver">Local test receiver</option>
-          <option value="hosted">Hosted API (sends only new and removed addresses)</option>
-        </select>
-      </label>
-      <label class="field">Server address <input type="url" id="server"></label>
-      <label class="field" id="token-field">Token (test receiver only) <input type="password" id="token" autocomplete="off"></label>
+      <div id="server-settings" hidden> <!-- shown only when DEVELOPER_SETTINGS is on (lib.js) -->
+        <label class="field">Server type
+          <select id="protocol">
+            <option value="receiver">Local test receiver</option>
+            <option value="hosted">Hosted API (sends only new and removed addresses)</option>
+          </select>
+        </label>
+        <label class="field">Server address <input type="url" id="server"></label>
+        <label class="field" id="token-field">Token (test receiver only) <input type="password" id="token" autocomplete="off"></label>
+      </div>
       <fieldset>
         <legend>Folders never sent</legend>
         <div id="folders"></div>

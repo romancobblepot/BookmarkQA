@@ -1,14 +1,26 @@
 // Shared by the background script and the popup. No Chrome APIs, so it can be tested.
 
-// The local test receiver, until you save your own server in the popup.
+import { DEFAULT_API } from "./auth.js";
+
+// false: the popup does not show Server type, Server address or Token, and the extension always uses the hosted API.
+// true (set by hand, for development only): those three settings are shown and used, e.g. for the local test receiver.
+export const DEVELOPER_SETTINGS = false;
+
+export const HOSTED = {
+  server_url: DEFAULT_API,
+  token: "", // the hosted API uses the signed-in token (auth.js), never a typed one
+  protocol: "hosted", // "hosted": the API of crawler_architecture.md 11.168 (hosted.js); "receiver": the local test receiver (developer only)
+};
+
 export const DEFAULTS = {
-  server_url: "http://127.0.0.1:8765",
-  token: "dev",
+  ...HOSTED,
   enabled: true,
   excluded_folders: [], // Chrome folder IDs, so renaming a folder keeps it excluded
   excluded_sites: [],
-  protocol: "receiver", // "hosted": the API of crawler_architecture.md 11.168 (hosted.js); "receiver": the local test receiver
 };
+
+/** The settings to use: anything saved earlier for server type, address or token is ignored unless DEVELOPER_SETTINGS is on. */
+export const effectiveSettings = (stored, developer = DEVELOPER_SETTINGS) => (developer ? stored : { ...stored, ...HOSTED });
 
 const LOCAL_HOSTS = new Set(["127.0.0.1", "localhost"]);
 const REPLY_TIMEOUT_MS = 25_000; // Chrome may stop the background script after 30 s

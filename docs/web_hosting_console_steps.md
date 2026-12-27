@@ -2,11 +2,12 @@
 
 Static files, no build: the `webapp/` folder of the `main` branch. **Cloudflare Pages is the plan; do these steps only after the user's yes to it** (Cloudflare's proxy then sees the requests for the page files and the one-time sign-in code in the return address; chat, bookmark and token traffic goes straight to `api.bookmarkqa.com` and AWS). The console labels may differ a little from the names here.
 
-## 1. Cloudflare Pages
-1. Cloudflare dashboard > **Workers & Pages** > **Create** > **Pages** > **Connect to Git**; allow Cloudflare to read the repo `romancobblepot/BookmarkQA` (public).
-2. Project name `bookmarkqa`. **Production branch: `main`.** Framework preset: none. **Build command: empty.** **Build output directory: `webapp`.** Save and deploy.
-3. Project > **Settings > Builds** (branch control): **turn preview deployments off** (their random addresses are not registered in Cognito or CORS, so sign-in cannot work there).
-4. Project > **Custom domains** > add `www.bookmarkqa.com`. Cloudflare creates the CNAME itself (this one record is proxied, orange cloud; leave the `api` record on **DNS only**).
+## 1. Cloudflare (as done on 2026-12-27)
+Cloudflare's console now creates a Workers-style project (static assets), not the classic Pages one. The repo file `wrangler.jsonc` (root) tells it to serve `./webapp` and to show the app for unknown paths such as `/callback`.
+1. Cloudflare dashboard > **Workers & Pages** > **Create** > connect the repo `romancobblepot/BookmarkQA` (public). Project name `bookmarkqa`.
+2. **Builds > Production:** branch `main`, build command none, deploy command `npx wrangler deploy` (the default).
+3. **Builds > Previews Base:** turn **Builds for Preview branches** off, and leave Preview URLs disabled (their random addresses are not registered in Cognito or CORS, so sign-in cannot work there).
+4. **Settings > Domains & Routes > Add > Custom domain** `www.bookmarkqa.com` (not "route"). Cloudflare creates the proxied record itself; the `api` record stays **DNS only** (grey cloud).
 5. Optional: a redirect rule from `bookmarkqa.com` to `https://www.bookmarkqa.com` (otherwise the bare name shows nothing).
 
 ## 2. Cognito (app client `560q8sd1sg7kjbv37ko8tufpju`)

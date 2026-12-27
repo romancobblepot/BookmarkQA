@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Bookmark watcher",
-  "version": "0.6.2",
+  "version": "0.6.3",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmUhlafxyGLdHw8u2APfRIB9OLUOcVWyyBlcOsXFmMEmWVml8J4ZyLdL2wWn8N4ZC1bnRXXv+H4KPtjKRf2iRfwcCKHeCmL2jRJAFqPmuJmxL1xoqXQxf5SBtSAr+TKFXRkrO3nlno+TWUMZvT84NpvvA0zJsYNR9hGmF1SYn51Mi5zyY9p4PBPaI16srXTixN9lseAt13oqQer7kF9+jpB257mDwe9xyZOuKibejo//rBdL6KkSKoVpaYrOn5P2wvsGlwT2rbKf3EYUVpgKM8G+wz/29+dg/lVF/xQuyr73aUTROc457pPguOmjC5RafoHZgF5o1M+qyZ9iqw4dALQIDAQAB",
   "description": "Sends your bookmark list to your own server.",
   "minimum_chrome_version": "126",
   "permissions": ["bookmarks", "storage", "alarms", "identity"],
-  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*", "https://us-east-1qq6e2ugns.auth.us-east-1.amazoncognito.com/*"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*", "https://api.bookmarkqa.com/*", "https://us-east-1qq6e2ugns.auth.us-east-1.amazoncognito.com/*"],
   "optional_host_permissions": ["https://*/*"],
   "action": { "default_title": "Bookmark watcher", "default_popup": "popup.html" },
   "background": { "service_worker": "background.js", "type": "module" }

@@ -2,7 +2,7 @@
 
 import { createAuth } from "./auth.js";
 import { hostedPager, hostedPoster, hostedSyncOnce } from "./hosted.js";
-import { DEFAULTS, poster, syncOnce } from "./lib.js";
+import { DEFAULTS, effectiveSettings, poster, syncOnce } from "./lib.js";
 import { outlinePutter } from "./outline.js";
 
 const ALARM = "sync";
@@ -22,7 +22,7 @@ async function sync() {
   running = true;
   const now = new Date().toISOString();
   try {
-    const settings = await chrome.storage.local.get(DEFAULTS);
+    const settings = effectiveSettings(await chrome.storage.local.get(DEFAULTS)); // server type, address and token are fixed unless DEVELOPER_SETTINGS
     const getTree = () => chrome.bookmarks.getTree();
     const result = settings.protocol === "hosted"
       ? await hostedSyncOnce({

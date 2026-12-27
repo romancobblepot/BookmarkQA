@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
-  hashList, listBookmarks, listFolders, originPattern, parseSites, poster, safeLink, syncOnce, timeAgo,
+  DEFAULTS, DEVELOPER_SETTINGS, effectiveSettings, hashList, listBookmarks, listFolders, originPattern, parseSites, poster, safeLink, syncOnce, timeAgo,
 } from "../src/lib.js";
 
 const TREE = [{ id: "0", title: "", children: [
@@ -162,4 +162,18 @@ test("shows times as how long ago", () => {
     ["2026-12-10T11:59:40Z", "2026-12-10T11:55:00Z", "2026-12-10T09:00:00Z", "2026-12-07T12:00:00Z", null]
       .map((iso) => timeAgo(iso, now)),
     ["just now", "5 min ago", "3 h ago", "3 d ago", "never"]);
+});
+
+test("the server type, address and token are fixed to the hosted API for everyone", () => {
+  assert.equal(DEVELOPER_SETTINGS, false); // the shipped value: the popup does not show them
+  assert.deepEqual([DEFAULTS.protocol, DEFAULTS.server_url, DEFAULTS.token], ["hosted", "https://api.bookmarkqa.com", ""]);
+  const saved = { ...DEFAULTS, protocol: "receiver", server_url: "http://127.0.0.1:8765", token: "dev", excluded_sites: ["a.example"], enabled: false };
+  const used = effectiveSettings(saved);
+  assert.deepEqual([used.protocol, used.server_url, used.token], ["hosted", "https://api.bookmarkqa.com", ""]);
+  assert.deepEqual([used.excluded_sites, used.enabled], [["a.example"], false]); // the person's own settings stay
+});
+
+test("with the developer switch on, the saved server settings are used", () => {
+  const saved = { ...DEFAULTS, protocol: "receiver", server_url: "http://127.0.0.1:8765", token: "dev" };
+  assert.deepEqual(effectiveSettings(saved, true), saved);
 });
