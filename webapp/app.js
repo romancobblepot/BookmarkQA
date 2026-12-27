@@ -3,7 +3,7 @@
 // are only ever written with textContent; the answer goes through markdown.js and dom.js.
 import { beginLogin, finishLogin, logoutUrl } from "./auth.js";
 import { CONFIRMATION, DONE_TEXT, failureText, matches } from "./account_view.js";
-import { ApiError, deleteAccount, deleteSession, getFiles, getOutline, getSession, listSessions, removeFiles, removePages, renameSession, sendMessage, setArchived, setPinned, uploadFile } from "./api.js";
+import { ApiError, deleteAccount, deleteSession, getFiles, getOutline, getSession, listSessions, removeFiles, removePages, getUsage, renameSession, sendMessage, setArchived, setPinned, uploadFile } from "./api.js";
 import {
   buildTree, confirmText as removeConfirmText, filterChoices, filterOutline, filterState, isSettling, NO_OUTLINE_MESSAGE, pruneSelection as pruneBookmarks, readOutline, removeLabel, selectableUrls,
   summaryLine, welcomeLine } from "./bookmarks_view.js";
@@ -14,6 +14,7 @@ import { clampSidebarWidth, SIDEBAR, splitPinned } from "./chats_view.js";
 import { render } from "./dom.js";
 import { icon } from "./icons.js";
 import { applyTheme, savedTheme } from "./theme.js";
+import { nextReset, readUsage, usageGroups } from "./usage_view.js";
 import { parseMarkdown, safeHref } from "./markdown.js";
 import { buildUploadList, UploadQueue, uploadSummary } from "./uploader.js";
 
@@ -551,7 +552,7 @@ function wireSidebarCollapse() {
   $("drawer-backdrop").addEventListener("click", () => setDrawer(false, { focus: true }));
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && app.classList.contains("drawer-open") && $("account-menu").hidden && $("session-menu").hidden) setDrawer(false, { focus: true }); });
   document.querySelector(".sidebar").addEventListener("click", (event) => {
-    if (phone.matches && event.target.closest("#new-chat, #show-bookmarks, #show-files, #show-account, #sign-out, .session .open")) setDrawer(false);
+    if (phone.matches && event.target.closest("#new-chat, #show-bookmarks, #show-files, #show-account, #show-usage, #sign-out, .session .open")) setDrawer(false);
   });
   phone.addEventListener("change", () => setDrawer(false));
   const set = (collapsed, { save = true, focus = false } = {}) => {
@@ -607,6 +608,60 @@ function wireSidebarResize() {
     else return;
     event.preventDefault();
   });
+}
+
+// ---------------------------------------------------------------- the usage popup (B3)
+
+let usageState = null, usageTimer = null;  // {usage, at}: the reply and when it came (performance.now), so the time since can be added to the server's clock
+const usageNow = () => usageState.usage.now + (performance.now() - usageState.at) / 1000;
+
+function drawUsage() {
+  const box = $("usage-rows");
+  const groups = usageGroups(usageState.usage, usageNow());
+  box.replaceChildren(...groups.map((group) => el("section", { class: "usage-group" }, el("h3", { text: group.title }), ...group.rows.map((row) => {
+    const fill = el("div", { class: `usage-fill ${row.level}` });
+    fill.style.width = `${row.percent > 0 ? Math.max(row.percent, 2) : 0}%`;  // a sliver is still visible; the style goes through the DOM, the page allows no style attribute
+    return el("div", { class: "usage-row" },
+      el("div", { class: "usage-line" }, el("span", { class: "usage-label", text: row.label }), el("span", { class: "usage-percent", text: `${row.percent}%` })),
+      el("div", { class: "usage-track", attrs: { role: "progressbar", "aria-label": `${group.title}, ${row.label}`, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(row.percent), title: row.tip } }, fill),
+      el("div", { class: "usage-renew", text: row.renew }));
+  }))));
+}
+
+async function loadUsage() {
+  if (!tokenOk()) return;
+  try {
+    const usage = readUsage(await getUsage(state.token));
+    if (!usage) throw new Error("not a usage reply");
+    usageState = { usage, at: performance.now() };
+    drawUsage();
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) { $("usage-dialog").close(); return tokenExpired(); }
+    usageState = null;
+    $("usage-rows").replaceChildren(el("p", { class: "usage-message", text: "Usage is not available right now." }));
+  }
+}
+
+function openUsage() {
+  const dialog = $("usage-dialog");
+  if (dialog.open) return;
+  $("usage-rows").replaceChildren(el("p", { class: "usage-message", text: "Loading…" }));
+  dialog.showModal();
+  loadUsage();
+  // while it is open: the times move on every 15 seconds, and a window that has ended is asked for again
+  usageTimer = setInterval(() => {
+    if (!usageState) return;
+    const next = nextReset(usageState.usage);
+    if (next !== null && next <= usageNow()) loadUsage(); else drawUsage();
+  }, 15_000);
+}
+
+function wireUsage() {
+  const dialog = $("usage-dialog");
+  $("show-usage").addEventListener("click", openUsage);
+  $("usage-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });  // the dimmed area around the box
+  dialog.addEventListener("close", () => { clearInterval(usageTimer); usageTimer = null; });  // also on Escape
 }
 
 async function pin(session) {
@@ -887,6 +942,7 @@ function start() {
     if (node.dataset.iconEnd) node.append(el("span", { class: "chevron" }, icon(node.dataset.iconEnd)));
   }
   wireSessionMenu();
+  wireUsage();
   wireSidebarResize();
   wireSidebarCollapse();
   const showTheme = (choice) => { for (const node of document.querySelectorAll("[data-theme-choice]")) node.setAttribute("aria-pressed", String(node.dataset.themeChoice === choice)); };

@@ -116,3 +116,50 @@ def test_a_chat_can_be_pinned_from_its_menu_and_goes_to_the_pinned_section_and_b
     page.uncheck("#show-archived")
     expect(page.locator("#sessions").get_by_role("button", name="FastAPI path order")).to_be_visible()  # back, in Recents: it was unpinned by the archive
     expect(page.locator("#pinned")).to_be_hidden()
+
+
+def open_usage(page):
+    page.click("#account-menu-button")
+    page.get_by_role("menuitem", name="Usage", exact=True).click()
+
+
+def test_usage_is_an_account_menu_item_that_opens_a_popup_with_bars_and_renewal_times(page):
+    open_usage(page)
+    dialog = page.locator("#usage-dialog")
+    expect(dialog).to_be_visible()
+    expect(page.locator("#account-menu")).to_be_hidden()  # choosing the item closed the menu
+    expect(dialog.locator("h3")).to_have_text(["Chat", "Bookmarks sent for indexing", "File uploads"])
+    chat = dialog.locator(".usage-group").first
+    expect(chat.locator(".usage-label")).to_have_text(["This hour", "Today"])
+    expect(chat.locator(".usage-percent")).to_have_text(["42%", "30%"])
+    bar = chat.get_by_role("progressbar").first
+    expect(bar).to_have_attribute("aria-valuenow", "42")
+    expect(bar).to_have_attribute("title", "42,000 of 100,000 tokens")  # the exact numbers on hover
+    expect(chat.locator(".usage-renew").first).to_contain_text("Renews in 41 min")
+    classes = page.eval_on_selector_all(".usage-fill", "nodes => nodes.map(n => n.className)")
+    assert classes == ["usage-fill ok", "usage-fill ok", "usage-fill warn", "usage-fill ok", "usage-fill full"]  # 42, 30, 87, 17 and 100 percent
+    assert page.evaluate("document.querySelector('.usage-fill').style.width") == "42%"
+
+
+def test_the_usage_popup_closes_with_its_button_escape_and_a_click_outside(page):
+    dialog = page.locator("#usage-dialog")
+    open_usage(page)
+    page.click("#usage-close")
+    expect(dialog).to_be_hidden()
+    open_usage(page)
+    page.keyboard.press("Escape")
+    expect(dialog).to_be_hidden()
+    open_usage(page)
+    page.mouse.click(5, 400)  # the dimmed area
+    expect(dialog).to_be_hidden()
+
+
+def test_when_usage_cannot_be_read_the_popup_says_so_and_shows_no_bars(page, site):
+    api = preview_webapp.LAST_API
+    api.usage_status = 503
+    try:
+        open_usage(page)
+        expect(page.locator(".usage-message")).to_have_text("Usage is not available right now.")
+        expect(page.locator(".usage-row")).to_have_count(0)
+    finally:
+        api.usage_status = 200

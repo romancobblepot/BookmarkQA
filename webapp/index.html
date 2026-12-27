@@ -49,6 +49,7 @@
               <button type="button" class="theme-choice" data-theme-choice="dark" aria-pressed="false">Dark</button>
             </div>
           </div>
+          <button id="show-usage" type="button" role="menuitem" class="nav-button" data-icon="chart">Usage</button>
           <button id="sign-out" type="button" role="menuitem" class="nav-button" data-icon="logout">Sign out</button>
           <button id="show-account" type="button" role="menuitem" class="nav-button danger-item" data-icon="trash">Delete my account…</button>
         </div>
@@ -148,6 +149,17 @@
   </div>
 
   <div id="session-menu" class="menu session-menu" role="menu" aria-label="Chat options" hidden></div>
+
+  <dialog id="usage-dialog" class="usage-dialog" aria-labelledby="usage-title">
+    <div class="usage-body">
+      <div class="usage-head">
+        <h2 id="usage-title">Usage</h2>
+        <button id="usage-close" type="button" class="icon-button" aria-label="Close" title="Close" data-icon="close"></button>
+      </div>
+      <p class="usage-intro">What your account has used. Each allowance starts with your first use and renews by itself.</p>
+      <div id="usage-rows" class="usage-rows" aria-live="polite"></div>
+    </div>
+  </dialog>
 
   <script type="module" src="app.js"></script>
 </body>

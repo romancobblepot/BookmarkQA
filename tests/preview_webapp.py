@@ -23,6 +23,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+LAST_API = None
 WEBAPP = ROOT / "webapp"
 API = "https://api.bookmarkqa.com"
 
@@ -74,7 +75,7 @@ def make_files() -> dict:
 
 class FakeApi:
     def __init__(self, web_origin: str):
-        self.web_origin, self.sessions, self.slow_seconds = web_origin, make_sessions(), 3.0
+        self.web_origin, self.sessions, self.slow_seconds, self.usage_status = web_origin, make_sessions(), 3.0, 200
         api = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -118,7 +119,7 @@ class FakeApi:
                 if path == "/files":
                     return self.send(200, make_files())
                 if path == "/usage":  # Phase B (11.269): answered with invented numbers so the bar can be tried
-                    return self.send(200, api.usage())
+                    return self.send(api.usage_status, api.usage() if api.usage_status == 200 else {"error": "usage unavailable"})
                 self.send(404, {"error": "not found"})
 
             def do_PATCH(self):
@@ -166,11 +167,11 @@ class FakeApi:
         self.base = f"http://127.0.0.1:{self.server.server_address[1]}"
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
-    def usage(self) -> dict:
+    def usage(self) -> dict:  # invented: one of each state (ok, an hour window used up) so the popup can be photographed
         now = int(time.time())
         return {"now": now, "meters": {"tokens": {"hour": {"used": 42_000, "limit": 100_000, "resets_at": now + 41 * 60}, "day": {"used": 180_000, "limit": 600_000, "resets_at": now + 19 * 3600}},
-                                       "jobs": {"hour": {"used": 12, "limit": 100, "resets_at": now + 30 * 60}, "day": {"used": 12, "limit": 500, "resets_at": now + 19 * 3600}}}}
-
+                                       "jobs": {"hour": {"used": 870, "limit": 1_000, "resets_at": now + 30 * 60}, "day": {"used": 870, "limit": 5_000, "resets_at": now + 19 * 3600}},
+                                       "uploads": {"hour": {"used": 100, "limit": 100, "resets_at": now + 12 * 60}}}}
 
 def free_port() -> int:
     with socket.socket() as probe:
@@ -194,6 +195,8 @@ def start(workdir: Path):
     web_port = free_port()
     web_origin = f"http://localhost:{web_port}"
     api = FakeApi(web_origin)
+    global LAST_API
+    LAST_API = api  # for tests that change what the fake API answers
     build_copy(workdir, api.base)
     node = shutil.which("node") or "node"
     process = subprocess.Popen([node, "serve.mjs"], cwd=workdir, env={"PORT": str(web_port), "PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin"},
@@ -283,6 +286,12 @@ def screen_waiting(page):  # a slow answer, photographed before its first words
     page.wait_for_selector(".note.pulse")
 
 
+def screen_usage(page):  # Account menu, then Usage
+    open_account_menu(page)
+    page.click("#show-usage")
+    page.wait_for_selector(".usage-row")
+
+
 def screen_collapsed(page):
     screen_chat(page)
     page.click("#sidebar-collapse")
@@ -294,7 +303,7 @@ def screen_wide(page):
         page.keyboard.press("ArrowRight")
 
 
-SCREENS = {"chat": screen_chat, "rowmenu": screen_rowmenu, "wide": screen_wide, "empty": screen_empty, "waiting": screen_waiting, "drawer": screen_drawer, "theme_light": screen_theme_light, "theme_dark": screen_theme_dark, "collapsed": screen_collapsed, "bookmarks": screen_bookmarks, "files": screen_files, "account": screen_account, "menu": screen_menu, "empty": lambda page: None}
+SCREENS = {"chat": screen_chat, "rowmenu": screen_rowmenu, "wide": screen_wide, "usage": screen_usage, "empty": screen_empty, "waiting": screen_waiting, "drawer": screen_drawer, "theme_light": screen_theme_light, "theme_dark": screen_theme_dark, "collapsed": screen_collapsed, "bookmarks": screen_bookmarks, "files": screen_files, "account": screen_account, "menu": screen_menu, "empty": lambda page: None}
 SIZES = {"desktop": {"width": 1280, "height": 800}, "phone": {"width": 390, "height": 844}}
 
 

@@ -102,6 +102,9 @@ export const setArchived = (token, id, archived, options = {}) => request("PATCH
 
 export const setPinned = (token, id, pinned, options = {}) => request("PATCH", `/chat/sessions/${encode(id)}`, { token, body: { pinned }, ...options });
 
+/** `GET /usage`: what the account has used of each limit and when each window renews (11.280; read it with usage_view.js readUsage). */
+export const getUsage = (token, options = {}) => request("GET", "/usage", { token, ...options });
+
 export const deleteSession = (token, id, options = {}) => request("DELETE", `/chat/sessions/${encode(id)}`, { token, ...options });
 
 /** `GET /outline`: the folders and bookmark names the extension sent, each marked in the knowledge or not (11.194; read it with bookmarks_view.js readOutline). */
