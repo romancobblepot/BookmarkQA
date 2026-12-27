@@ -8,6 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.bookmarkqa.com https://us-east-1qq6e2ugns.auth.us-east-1.amazoncognito.com; base-uri 'none'; form-action 'none'">
   <title>Bookmark chat</title>
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="theme.js"></script>
 </head>
 <body>
   <div id="sign-in" class="sign-in" hidden>
@@ -35,6 +36,14 @@
       <ul id="sessions" class="sessions"></ul>
       <div class="account">
         <div id="account-menu" class="menu" role="menu" hidden>
+          <div class="theme-row" role="group" aria-label="Colour theme">
+            <span class="theme-label">Theme</span>
+            <div class="segmented">
+              <button type="button" class="theme-choice" data-theme-choice="system" aria-pressed="false" title="Follow the device">Device</button>
+              <button type="button" class="theme-choice" data-theme-choice="light" aria-pressed="false">Light</button>
+              <button type="button" class="theme-choice" data-theme-choice="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
           <button id="sign-out" type="button" role="menuitem" class="nav-button" data-icon="logout">Sign out</button>
           <button id="show-account" type="button" role="menuitem" class="nav-button danger-item" data-icon="trash">Delete my account…</button>
         </div>

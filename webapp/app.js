@@ -15,6 +15,7 @@ import { MAX_MESSAGE_CHARS, TOKEN_MARGIN_MS } from "./config.js";
 import { clampSidebarWidth, SIDEBAR } from "./chats_view.js";
 import { render } from "./dom.js";
 import { icon } from "./icons.js";
+import { applyTheme, savedTheme } from "./theme.js";
 import { parseMarkdown, safeHref } from "./markdown.js";
 import { buildUploadList, UploadQueue, uploadSummary } from "./uploader.js";
 
@@ -825,6 +826,11 @@ function start() {
   wireSessionMenu();
   wireSidebarResize();
   wireSidebarCollapse();
+  const showTheme = (choice) => { for (const node of document.querySelectorAll("[data-theme-choice]")) node.setAttribute("aria-pressed", String(node.dataset.themeChoice === choice)); };
+  showTheme(savedTheme());
+  for (const node of document.querySelectorAll("[data-theme-choice]")) {
+    node.addEventListener("click", (event) => { event.stopPropagation(); showTheme(applyTheme(node.dataset.themeChoice, { save: true })); });  // the menu stays open
+  }
   const setAccountMenu = (open) => { $("account-menu").hidden = !open; $("account-menu-button").setAttribute("aria-expanded", String(open)); };
   $("account-menu-button").addEventListener("click", (event) => { event.stopPropagation(); setAccountMenu($("account-menu").hidden); });
   $("account-menu").addEventListener("click", () => setAccountMenu(false));  // an item closes the menu (its own action has run first)

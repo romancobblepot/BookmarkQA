@@ -1007,3 +1007,24 @@ def test_the_panel_closes_when_another_part_of_the_page_is_opened(page, world, u
     page.click("#new-chat")
     expect(page.locator("#account-panel")).to_be_hidden()
     expect(page.locator(".messages")).to_be_visible()
+
+
+def test_the_theme_switch_follows_the_device_until_a_choice_is_made_and_the_choice_is_remembered(page):
+    html = page.locator("html")
+    expect(html).not_to_have_attribute("data-theme", re.compile(".*"))  # default: the device decides
+    page.click("#account-menu-button")
+    expect(page.locator('[data-theme-choice="system"]')).to_have_attribute("aria-pressed", "true")
+    page.click('[data-theme-choice="dark"]')
+    expect(html).to_have_attribute("data-theme", "dark")
+    expect(page.locator("#account-menu")).to_be_visible()  # choosing a theme leaves the menu open
+    dark_page = page.evaluate("getComputedStyle(document.body).backgroundColor")
+    page.click('[data-theme-choice="light"]')
+    expect(html).to_have_attribute("data-theme", "light")
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") != dark_page
+    page.click('[data-theme-choice="dark"]')
+    page.reload()
+    expect(html).to_have_attribute("data-theme", "dark")  # remembered, and applied before the app shows
+    page.click("#account-menu-button")
+    expect(page.locator('[data-theme-choice="dark"]')).to_have_attribute("aria-pressed", "true")
+    page.click('[data-theme-choice="system"]')
+    expect(html).not_to_have_attribute("data-theme", re.compile(".*"))

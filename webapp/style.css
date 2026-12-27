@@ -1,12 +1,13 @@
-/* Light and dark themes (the dark one follows the device: prefers-color-scheme, 11.273). Every colour is a variable. Plain CSS, no build step. */
-:root { color-scheme: light dark; --paper: #fff; --ink: #1b1f24; --muted: #5d6670; --line: #d9dee3; --soft: #f4f6f8; --accent: #1f5fbf; --accent-hover: #194f9f; --link: #1f5fbf;
-         --warn: #8a5a00; --warn-bg: #fff6df; --bad: #a3261c; --bad-bg: #fdecea; --ok: #1d6b34; --ok-bg: #e5f5ea; --hover: #e9edf1; --active: #e3ebf7;
-         --press: rgba(0, 0, 0, .09); --shadow: rgba(0, 0, 0, .14); }
-@media (prefers-color-scheme: dark) {
-  :root { --paper: #1a1c1f; --ink: #e6e8eb; --muted: #9aa3ad; --line: #343a41; --soft: #222529; --accent: #2f6fd6; --accent-hover: #3b7de6; --link: #8ab6ff;
-          --warn: #e0b25a; --warn-bg: #3a2f14; --bad: #f2897f; --bad-bg: #3d1f1c; --ok: #82d398; --ok-bg: #153020; --hover: #2c3036; --active: #2a3a55;
-          --press: rgba(255, 255, 255, .12); --shadow: rgba(0, 0, 0, .5); }
-}
+/* Light and dark themes (11.273, 11.274). Each colour is light-dark(light, dark): the device decides unless the page sets data-theme="light" or "dark"
+   on <html> (theme.js, the Theme switch in the account menu). Every colour is a variable. Plain CSS, no build step. */
+:root { color-scheme: light dark;
+        --paper: light-dark(#fff, #1a1c1f); --ink: light-dark(#1b1f24, #e6e8eb); --muted: light-dark(#5d6670, #9aa3ad); --line: light-dark(#d9dee3, #343a41);
+        --soft: light-dark(#f4f6f8, #222529); --accent: light-dark(#1f5fbf, #2f6fd6); --accent-hover: light-dark(#194f9f, #3b7de6); --link: light-dark(#1f5fbf, #8ab6ff);
+        --warn: light-dark(#8a5a00, #e0b25a); --warn-bg: light-dark(#fff6df, #3a2f14); --bad: light-dark(#a3261c, #f2897f); --bad-bg: light-dark(#fdecea, #3d1f1c);
+        --ok: light-dark(#1d6b34, #82d398); --ok-bg: light-dark(#e5f5ea, #153020); --hover: light-dark(#e9edf1, #2c3036); --active: light-dark(#e3ebf7, #2a3a55);
+        --press: light-dark(rgba(0, 0, 0, .09), rgba(255, 255, 255, .12)); --shadow: light-dark(rgba(0, 0, 0, .14), rgba(0, 0, 0, .5)); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); }
 [hidden] { display: none !important; }
@@ -65,6 +66,13 @@ button.small { font-size: 13px; padding: 2px 8px; color: var(--muted); }
 .menu { position: absolute; bottom: calc(100% - 2px); left: 0; right: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 20px var(--shadow); padding: 4px; z-index: 5; }
 .menu .danger-item { color: var(--bad); }
 .menu .danger-item:hover { background: var(--bad-bg); }
+.theme-row { padding: 6px 10px 8px; display: flex; flex-direction: column; gap: 4px; }
+.theme-label { font-size: 12px; color: var(--muted); }
+.segmented { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.segmented button { flex: 1; border: 0; border-radius: 0; padding: 4px 6px; font-size: 13px; background: none; }
+.segmented button + button { border-left: 1px solid var(--line); }
+.segmented button:hover { background: var(--hover); }
+.segmented button[aria-pressed="true"] { background: var(--active); font-weight: 600; }
 .session-menu { position: fixed; z-index: 20; min-width: 170px; right: auto; bottom: auto; }  /* placed next to the dots by app.js */
 .sidebar-resizer { position: absolute; top: 0; right: -3px; width: 7px; height: 100%; cursor: col-resize; z-index: 6; }
 .sidebar-resizer:hover, .sidebar-resizer:focus-visible, body.resizing .sidebar-resizer { background: var(--accent); opacity: .35; }

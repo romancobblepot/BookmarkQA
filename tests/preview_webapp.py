@@ -225,6 +225,16 @@ def screen_rowmenu(page):
     page.wait_for_selector("#session-menu:not([hidden])")
 
 
+def screen_theme_light(page):  # the device may be dark: the choice "Light" wins
+    open_account_menu(page)
+    page.click('[data-theme-choice="light"]')
+
+
+def screen_theme_dark(page):
+    open_account_menu(page)
+    page.click('[data-theme-choice="dark"]')
+
+
 def screen_collapsed(page):
     screen_chat(page)
     page.click("#sidebar-collapse")
@@ -236,7 +246,7 @@ def screen_wide(page):
         page.keyboard.press("ArrowRight")
 
 
-SCREENS = {"chat": screen_chat, "rowmenu": screen_rowmenu, "wide": screen_wide, "collapsed": screen_collapsed, "bookmarks": screen_bookmarks, "files": screen_files, "account": screen_account, "menu": screen_menu, "empty": lambda page: None}
+SCREENS = {"chat": screen_chat, "rowmenu": screen_rowmenu, "wide": screen_wide, "theme_light": screen_theme_light, "theme_dark": screen_theme_dark, "collapsed": screen_collapsed, "bookmarks": screen_bookmarks, "files": screen_files, "account": screen_account, "menu": screen_menu, "empty": lambda page: None}
 SIZES = {"desktop": {"width": 1280, "height": 800}, "phone": {"width": 390, "height": 844}}
 
 
