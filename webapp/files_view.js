@@ -198,3 +198,15 @@ export function batches(ids, size = REMOVE_BATCH) {
   for (let start = 0; start < ids.length; start += size) groups.push(ids.slice(start, start + size));
   return groups;
 }
+
+/** The site shown in grey after a source's title (11.278): the host of its address without "www.". Empty for an upload, for a source with no title (its label
+ *  is then the address itself) and for an address that is not http(s) or cannot be read. */
+export function sourceSite(source) {
+  if (!source?.url || source.url.startsWith(UPLOAD_PREFIX) || !String(source.title ?? "").trim()) return "";
+  try {
+    const url = new URL(source.url);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.hostname.replace(/^www\./, "") : "";
+  } catch {
+    return "";
+  }
+}

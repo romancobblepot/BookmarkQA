@@ -6,11 +6,9 @@ import { CONFIRMATION, DONE_TEXT, failureText, matches } from "./account_view.js
 import { ApiError, deleteAccount, deleteSession, getFiles, getOutline, getSession, listSessions, removeFiles, removePages, renameSession, sendMessage, setArchived, uploadFile } from "./api.js";
 import {
   buildTree, confirmText as removeConfirmText, filterChoices, filterOutline, filterState, isSettling, NO_OUTLINE_MESSAGE, pruneSelection as pruneBookmarks, readOutline, removeLabel, selectableUrls,
-  summaryLine,
-} from "./bookmarks_view.js";
+  summaryLine, welcomeLine } from "./bookmarks_view.js";
 import {
-  buildFileList, checkSelection, confirmText, deleteLabel, isSettling as filesSettling, noticeText, pruneSelection, readFiles, selectableIds, sourceLabel, summaryLine as filesSummaryLine,
-} from "./files_view.js";
+  buildFileList, checkSelection, confirmText, deleteLabel, isSettling as filesSettling, noticeText, pruneSelection, readFiles, selectableIds, sourceLabel, summaryLine as filesSummaryLine, sourceSite } from "./files_view.js";
 import { MAX_MESSAGE_CHARS, TOKEN_MARGIN_MS } from "./config.js";
 import { clampSidebarWidth, SIDEBAR } from "./chats_view.js";
 import { render } from "./dom.js";
@@ -108,6 +106,7 @@ function closeBookmarks() {
   clearTimeout(refreshTimer);
   $("bookmarks-panel").hidden = true;
   document.querySelector(".main").classList.remove("showing-bookmarks");
+  drawWelcome();
   $("input").focus();
 }
 
@@ -646,15 +645,46 @@ function sourceList(sources) {
     seen.add(source.url);
     const label = sourceLabel(source, state.files?.files);
     const href = safeHref(source.url);
-    items.push(el("li", {}, href ? el("a", { text: label, attrs: { href, target: "_blank", rel: "noopener noreferrer nofollow", title: href } }) : document.createTextNode(label)));
+    const site = sourceSite(source);
+    items.push(el("li", {}, href ? el("a", { text: label, attrs: { href, target: "_blank", rel: "noopener noreferrer nofollow", title: href } }) : document.createTextNode(label),
+      ...(site ? [" ", el("span", { class: "source-site", text: site })] : [])));
   }
   return items.length ? el("div", { class: "sources" }, el("div", { class: "sources-title", text: "Sources" }), el("ol", {}, ...items)) : null;
+}
+
+/** Copy an answer to the clipboard as Markdown (its page links are Markdown links already) and show a tick on the button for a moment (C1). */
+async function copyAnswer(text, node) {
+  let label = "Copied";
+  try { await navigator.clipboard.writeText(text); } catch { label = "Could not copy"; }
+  node.replaceChildren(icon(label === "Copied" ? "check" : "copy"));
+  node.setAttribute("aria-label", label);
+  node.title = label;
+  setTimeout(() => { node.replaceChildren(icon("copy")); node.setAttribute("aria-label", "Copy answer"); node.title = "Copy answer"; }, 1800);
+}
+
+/** The welcome of an empty chat: what to ask, how much is in the knowledge and a way to My bookmarks (C4). Redrawn whenever the chat is empty again. */
+function drawWelcome() {
+  const box = $("messages");
+  box.querySelector(".welcome")?.remove();
+  if (state.sessionId !== null || state.sending || box.querySelector(".turn")) return;
+  const line = welcomeLine(state.outline);
+  box.append(el("div", { class: "welcome" }, el("h2", { text: "Ask about your bookmarks" }), ...(line ? [el("p", { text: line })] : []),
+    button("Open My bookmarks", openBookmarks, "welcome-link")));
+}
+
+/** The bookmark list for the welcome line only: one quiet request at sign-in; a failure just leaves the line out (the bookmarks view has its own loading). */
+async function loadOutlineQuiet() {
+  if (!tokenOk()) return;
+  try { state.outline = readOutline(await getOutline(state.token)); } catch { return; }
+  drawWelcome();
 }
 
 /** One question and its answer on the screen. Returns handles for the stream: add text, finish, or fail. */
 function addTurn({ user, answer = "", sources = [], confidence = null, finished = false }) {
   const body = el("div", { class: "answer-body" });
   const note = el("div", { class: "note" });
+  const copy = iconButton("Copy answer", "copy", (node) => copyAnswer(turn.text, node), "copy-button");
+  const actions = el("div", { class: "answer-actions", attrs: { hidden: "" } }, copy);
   const raw = el("pre", { class: "raw", attrs: { hidden: "" } });
   const extras = el("div", { class: "extras" });
   const toggle = button("Show source text", () => {
@@ -664,7 +694,8 @@ function addTurn({ user, answer = "", sources = [], confidence = null, finished 
   toggle.hidden = true;
   const root = el("div", { class: "turn" },
     el("div", { class: "user", text: user, attrs: { dir: "auto" } }),
-    el("div", { class: "assistant" }, body, note, extras, toggle, raw));
+    el("div", { class: "assistant" }, body, note, actions, extras, toggle, raw));
+  $("messages").querySelector(".welcome")?.remove();
   $("messages").append(root);
 
   const turn = {
@@ -675,23 +706,28 @@ function addTurn({ user, answer = "", sources = [], confidence = null, finished 
       if (stick) scrollDown();
     },
     add(chunk) {
+      if (!turn.text) turn.status("");  // the first words: the waiting text goes
       turn.text += chunk;
       if (turn.queued) return;
       turn.queued = true;
       requestAnimationFrame(() => { turn.queued = false; turn.draw(); });
     },
-    clear() { turn.text = ""; body.replaceChildren(); },
-    searching(on) { note.textContent = on ? "Searching your pages…" : ""; },
+    clear() { turn.text = ""; body.replaceChildren(); turn.status("Thinking…"); },
+    /** The waiting text above the answer, pulsing softly; "" removes it (C2). */
+    status(text) { note.textContent = text; note.classList.toggle("pulse", Boolean(text)); },
     finish({ answer: text, sources: list, confidence: level }) {
       turn.text = text;
       turn.draw();
+      turn.status("");
       note.textContent = level === "low" ? "Your saved pages hold little on this, so the answer may be incomplete." : "";
       extras.replaceChildren(...[sourceList(list)].filter(Boolean));
       raw.textContent = text;
+      actions.hidden = false;
       toggle.hidden = false;
     },
   };
   if (finished) turn.finish({ answer, sources, confidence });
+  else turn.status("Thinking…");
   return turn;
 }
 
@@ -703,6 +739,7 @@ function newChat() {
   state.sessionId = null;
   state.retry = null;
   clearMessages();
+  drawWelcome();
   $("banner").hidden = true;
   $("input").focus();
   document.querySelectorAll("#sessions .active").forEach((node) => node.classList.remove("active"));
@@ -772,7 +809,7 @@ async function send() {
   try {
     const done = await sendMessage({
       token: state.token, message: text, messageId, sessionId: state.sessionId, signal: state.controller.signal,
-      on: { meta: (data) => turn.searching(data.searched), delta: (data) => turn.add(data.text), reset: () => turn.clear() },
+      on: { meta: (data) => turn.status(data.searched ? "Searching your pages…" : "Writing…"), delta: (data) => turn.add(data.text), reset: () => turn.clear() },
     });
     state.sessionId = done.session_id;
     state.retry = null;
@@ -861,6 +898,8 @@ function start() {
   sessionStorage.removeItem("draft");
   refreshSessions();
   if (draft?.sessionId) openSession(draft.sessionId);
+  drawWelcome();
+  loadOutlineQuiet();
   if (draft?.text) { $("input").value = draft.text; $("banner").textContent = "You were signed in again. Your message is back in the box."; $("banner").hidden = false; }
   updateCount();
 }

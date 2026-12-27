@@ -85,6 +85,17 @@ body.resizing { cursor: col-resize; user-select: none; }
 .assistant { margin-top: 16px; overflow-wrap: anywhere; line-height: 1.7; }
 .note { color: var(--warn); background: var(--warn-bg); border-radius: 6px; padding: 0 8px; margin: 6px 0; }
 .note:empty { display: none; }
+.note.pulse { background: none; color: var(--muted); padding: 0; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .note.pulse { animation: none; } }
+.answer-actions { margin-top: 6px; display: flex; gap: 2px; }
+.answer-actions .icon-button { padding: 5px; }
+.answer-actions .icon-button .icon { width: 17px; height: 17px; }
+.source-site { color: var(--muted); }
+.welcome { max-width: 520px; margin: 14vh auto 0; text-align: center; }
+.welcome h2 { font-size: 1.6em; font-weight: 600; margin: 0 0 6px; }
+.welcome p { color: var(--muted); margin: 0 0 18px; }
+.welcome-link { border-radius: 999px; padding: 7px 18px; }
 .sources { margin-top: 14px; font-size: 13px; line-height: 1.5; }
 .sources-title { color: var(--muted); font-weight: 600; font-size: 12px; }
 .sources ul, .sources ol { margin: 2px 0 0; padding-left: 24px; }

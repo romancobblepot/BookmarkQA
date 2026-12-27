@@ -4,7 +4,7 @@ import test from "node:test";
 
 import {
   batches, buildFileList, checkSelection, confirmText, counts, deleteLabel, displayName, extensionOf, formatSize, isJunk, isSettling, noticeText, NOT_NAMED, pruneSelection,
-  readFiles, reasonText, selectableIds, sourceLabel, summaryLine, MAX_FILE_BYTES,
+  readFiles, reasonText, selectableIds, sourceLabel, sourceSite, summaryLine, MAX_FILE_BYTES,
 } from "../files_view.js";
 import { elements, fakeDocument, textOf } from "./fake_dom.js";
 
@@ -291,4 +291,15 @@ test("an upload source shows its title and file name, the file name when the tit
   assert.equal(sourceLabel({ url: "upload://f1", title: "Attention Is All You Need" }, undefined), "Attention Is All You Need");  // the list is not loaded
   assert.equal(sourceLabel({ url: "https://e.com/a", title: "A page" }, files), "A page");
   assert.equal(sourceLabel({ url: "https://e.com/a", title: "" }, files), "https://e.com/a");
+});
+
+test("the site after a source title is the host without www, and empty where it would only repeat or confuse", () => {
+  assert.equal(sourceSite({ url: "https://www.example.com/a/b?x=1", title: "A page" }), "example.com");
+  assert.equal(sourceSite({ url: "http://docs.example.org/p", title: "A page" }), "docs.example.org");
+  assert.equal(sourceSite({ url: "https://example.com/p", title: "" }), "");  // no title: the label is the address itself
+  assert.equal(sourceSite({ url: "https://example.com/p" }), "");
+  assert.equal(sourceSite({ url: `upload://${"a".repeat(32)}`, title: "A PDF" }), "");
+  assert.equal(sourceSite({ url: "javascript:alert(1)", title: "x" }), "");
+  assert.equal(sourceSite({ url: "not a url", title: "x" }), "");
+  assert.equal(sourceSite(null), "");
 });

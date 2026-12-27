@@ -240,3 +240,13 @@ export function summaryLine(outline, now = Date.now()) {
   }
   return parts.join(" · ");
 }
+
+/** The line under the welcome heading of an empty chat (11.278): how many bookmarks are in the knowledge, or why not. "" when the list could not be read. */
+export function welcomeLine(outline) {
+  if (!outline) return "";
+  if (outline.folders === null) return NO_OUTLINE_MESSAGE;
+  const found = summarize(outline.folders);
+  if (found.ready > 0) return `${found.ready} bookmark${found.ready === 1 ? " is" : "s are"} in your knowledge.`;
+  if (found.total > 0) return "None of your bookmarks are in your knowledge yet.";
+  return "Your bookmark list is empty.";
+}

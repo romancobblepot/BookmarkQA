@@ -74,7 +74,7 @@ def make_files() -> dict:
 
 class FakeApi:
     def __init__(self, web_origin: str):
-        self.web_origin, self.sessions = web_origin, make_sessions()
+        self.web_origin, self.sessions, self.slow_seconds = web_origin, make_sessions(), 3.0
         api = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -137,7 +137,24 @@ class FakeApi:
             def do_POST(self):
                 if self.path.split("?")[0] != "/chat":
                     return self.send(404, {"error": "not found"})
-                self.body()
+                payload = self.body()
+                if "slow" in str(payload.get("message", "")).lower():  # a slow answer: the waiting text shows for a while before the first words
+                    self.send_response(200)
+                    self.send_header("Access-Control-Allow-Origin", api.web_origin)
+                    self.send_header("Content-Type", "text/event-stream")
+                    self.send_header("Connection", "close")
+                    self.end_headers()
+
+                    def write(name, data):
+                        self.wfile.write(f"event: {name}\ndata: {json.dumps(data)}\n\n".encode())
+                        self.wfile.flush()
+
+                    write("meta", {"turn": 2, "searched": True})
+                    time.sleep(api.slow_seconds)
+                    for i in range(0, len(ANSWER), 40):
+                        write("delta", {"text": ANSWER[i:i + 40]})
+                    write("done", {"session_id": hexid(1), "turn": 2, "answer": ANSWER, "searched": True, "cached": False, "sources": SOURCES, "confidence": "high"})
+                    return
                 events = [("meta", {"turn": 2, "searched": True})] + [("delta", {"text": ANSWER[i:i + 40]}) for i in range(0, len(ANSWER), 40)]
                 events.append(("done", {"session_id": hexid(1), "turn": 2, "answer": ANSWER, "searched": True, "cached": False, "sources": SOURCES, "confidence": "high"}))
                 self.send(200, "".join(f"event: {name}\ndata: {json.dumps(data)}\n\n" for name, data in events).encode(), "text/event-stream")
@@ -252,6 +269,17 @@ def screen_drawer(page):  # phone width: the menu button opens the drawer
     page.wait_for_timeout(350)
 
 
+def screen_empty(page):  # a new chat: the welcome
+    ensure_sidebar(page)
+    page.click("#new-chat")
+
+
+def screen_waiting(page):  # a slow answer, photographed before its first words
+    page.fill("#input", "a slow question")
+    page.press("#input", "Enter")
+    page.wait_for_selector(".note.pulse")
+
+
 def screen_collapsed(page):
     screen_chat(page)
     page.click("#sidebar-collapse")
@@ -263,7 +291,7 @@ def screen_wide(page):
         page.keyboard.press("ArrowRight")
 
 
-SCREENS = {"chat": screen_chat, "rowmenu": screen_rowmenu, "wide": screen_wide, "drawer": screen_drawer, "theme_light": screen_theme_light, "theme_dark": screen_theme_dark, "collapsed": screen_collapsed, "bookmarks": screen_bookmarks, "files": screen_files, "account": screen_account, "menu": screen_menu, "empty": lambda page: None}
+SCREENS = {"chat": screen_chat, "rowmenu": screen_rowmenu, "wide": screen_wide, "empty": screen_empty, "waiting": screen_waiting, "drawer": screen_drawer, "theme_light": screen_theme_light, "theme_dark": screen_theme_dark, "collapsed": screen_collapsed, "bookmarks": screen_bookmarks, "files": screen_files, "account": screen_account, "menu": screen_menu, "empty": lambda page: None}
 SIZES = {"desktop": {"width": 1280, "height": 800}, "phone": {"width": 390, "height": 844}}
 
 

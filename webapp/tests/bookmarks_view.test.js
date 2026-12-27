@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { getOutline } from "../api.js";
 import {
-  buildTree, confirmText, counts, displayTitle, filterChoices, filterOutline, filterState, isSettling, pruneSelection, readOutline, reasonFilter, reasonGroups, reasonText, removeLabel,
+  buildTree, confirmText, counts, displayTitle, filterChoices, filterOutline, filterState, isSettling, pruneSelection, readOutline, reasonFilter, reasonGroups, reasonText, removeLabel, welcomeLine,
   selectableUrls, summarize, summaryLine,
 } from "../bookmarks_view.js";
 import { elements, fakeDocument, textOf } from "./fake_dom.js";
@@ -267,4 +267,15 @@ test("the button and the question say how many, in the singular and the plural",
   assert.equal(removeLabel(12), "Remove selected (12)");
   assert.equal(confirmText(1), "Remove 1 bookmark from your knowledge? It stays in your browser; the extension will not send it again.");
   assert.equal(confirmText(3), "Remove 3 bookmarks from your knowledge? They stay in your browser; the extension will not send them again.");
+});
+
+test("the welcome line says how many bookmarks are in the knowledge, or why none, or nothing when the list could not be read", () => {
+  const item = (state) => ({ title: "t", url: "https://e.example/" + state, state, reason: "", tries: null });
+  const outline = (...states) => ({ updated: null, truncated: false, maxTries: 3, folders: [{ name: "F", folders: [], bookmarks: states.map(item) }] });
+  assert.equal(welcomeLine(outline("indexed", "indexed", "pending")), "2 bookmarks are in your knowledge.");
+  assert.equal(welcomeLine(outline("indexed")), "1 bookmark is in your knowledge.");
+  assert.equal(welcomeLine(outline("pending", "failed")), "None of your bookmarks are in your knowledge yet.");
+  assert.equal(welcomeLine(outline()), "Your bookmark list is empty.");
+  assert.equal(welcomeLine({ updated: null, truncated: false, maxTries: 3, folders: null }), "Open the extension once to send your bookmark list.");
+  assert.equal(welcomeLine(null), "");
 });
