@@ -4,7 +4,7 @@ import test from "node:test";
 
 import {
   batches, buildFileList, checkSelection, confirmText, counts, deleteLabel, displayName, extensionOf, formatSize, isJunk, isSettling, noticeText, NOT_NAMED, pruneSelection,
-  readFiles, reasonText, selectableIds, summaryLine, MAX_FILE_BYTES,
+  readFiles, reasonText, selectableIds, sourceLabel, summaryLine, MAX_FILE_BYTES,
 } from "../files_view.js";
 import { elements, fakeDocument, textOf } from "./fake_dom.js";
 
@@ -277,4 +277,18 @@ test("removals go in groups of at most 100, in order, and nothing is lost or rep
   assert.deepEqual(batches(ids.slice(0, 100)).map((g) => g.length), [100]);
   assert.deepEqual(batches(ids.slice(0, 101)).map((g) => g.length), [100, 1]);
   assert.deepEqual(batches(ids, 7).map((g) => g.length).slice(-1), [5]);
+});
+
+test("an upload source shows its title and file name, the file name when the title is the fallback, and other sources their title", () => {
+  const files = [{ id: "f1", name: "1706.03762v7.pdf", named: true, title: "Attention Is All You Need" }, { id: "f2", name: "scan_0042.pdf", named: true, title: "Uploaded PDF" },
+                 { id: "f3", name: "", named: false, title: null }, { id: "f4", name: "Same Title", named: true, title: "Same Title" }];
+  assert.equal(sourceLabel({ url: "upload://f1", title: "Attention Is All You Need" }, files), "Attention Is All You Need (1706.03762v7.pdf)");
+  assert.equal(sourceLabel({ url: "upload://f2", title: "Uploaded PDF" }, files), "scan_0042.pdf");
+  assert.equal(sourceLabel({ url: "upload://f3", title: "Uploaded PDF" }, files), NOT_NAMED);  // listed but its name is not kept
+  assert.equal(sourceLabel({ url: "upload://f4", title: "Same Title" }, files), "Same Title");  // not twice
+  assert.equal(sourceLabel({ url: "upload://gone", title: "A real title" }, files), "A real title");  // no longer listed: the title
+  assert.equal(sourceLabel({ url: "upload://gone", title: "Uploaded PDF" }, files), "Uploaded PDF");
+  assert.equal(sourceLabel({ url: "upload://f1", title: "Attention Is All You Need" }, undefined), "Attention Is All You Need");  // the list is not loaded
+  assert.equal(sourceLabel({ url: "https://e.com/a", title: "A page" }, files), "A page");
+  assert.equal(sourceLabel({ url: "https://e.com/a", title: "" }, files), "https://e.com/a");
 });

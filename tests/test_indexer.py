@@ -1623,7 +1623,7 @@ def test_a_pdf_becomes_chunks_in_the_tenants_namespace_only_and_a_repeat_writes_
     assert resumed["written"] == 1 and len(vectors.calls[-1]) == 1 and len(index.namespaces[tenant]) == 2
 
 
-def test_the_title_is_the_pdfs_own_else_its_first_heading_else_a_default():
+def test_the_title_is_the_pdfs_own_else_its_first_heading_else_its_first_line_else_a_default():
     from indexer.ingest import ingest_pdf
 
     def title(lines, **kw):
@@ -1632,7 +1632,9 @@ def test_the_title_is_the_pdfs_own_else_its_first_heading_else_a_default():
 
     assert title(PDF_LINES, title="Raft notes") == "Raft notes"
     assert title(PDF_LINES) == "Introduction"
-    assert title([("Only plain text here.", False)]) == "Uploaded PDF"
+    assert title([("Only plain text here.", False)]) == "Only plain text here."  # no title, no heading: the first line of text (11.267)
+    assert title([("12", False), ("2026-12-27", False), ("https://example.com/x", False), ("Attention Is All You Need", False), ("more text", False)]) == "Attention Is All You Need"
+    assert title([("1 2 3 4", False), ("!!!", False)]) == "Uploaded PDF"  # nothing that reads like words
 
 
 def test_a_pdf_that_can_never_be_indexed_writes_nothing_and_says_why_without_its_text():
