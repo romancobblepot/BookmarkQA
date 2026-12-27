@@ -635,4 +635,4 @@ def test_the_deployment_files_match_what_the_code_uses():
 
     for name in ("ingest-api", "file-worker", "url-worker", "query-service"):
         assert env(name)["INDEXER_FILES_TABLE"] == "bookmark-files"
-    assert env("ingest-api")["INDEXER_FILES_QUEUE_URL"].endswith("/bookmark-file-jobs") and env("ingest-api")["INDEXER_CORS_ORIGINS"] == WEB
+    assert env("ingest-api")["INDEXER_FILES_QUEUE_URL"].endswith("/bookmark-file-jobs") and env("ingest-api")["INDEXER_CORS_ORIGINS"].split(",") == [WEB, "https://www.bookmarkqa.com"]  # this Mac and the public site (11.283)

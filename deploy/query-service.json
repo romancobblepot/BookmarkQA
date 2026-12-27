@@ -31,7 +31,7 @@
         },
         {
           "name": "INDEXER_CORS_ORIGINS",
-          "value": "http://localhost:3000"
+          "value": "http://localhost:3000,https://www.bookmarkqa.com"
         },
         {
           "name": "INDEXER_STAGING_BUCKET",
