@@ -12,7 +12,7 @@ import {
   buildFileList, checkSelection, confirmText, deleteLabel, isSettling as filesSettling, noticeText, pruneSelection, readFiles, selectableIds, sourceLabel, summaryLine as filesSummaryLine,
 } from "./files_view.js";
 import { MAX_MESSAGE_CHARS, TOKEN_MARGIN_MS } from "./config.js";
-import { clampSidebarWidth, groupSessions, SIDEBAR } from "./chats_view.js";
+import { clampSidebarWidth, SIDEBAR } from "./chats_view.js";
 import { render } from "./dom.js";
 import { icon } from "./icons.js";
 import { parseMarkdown, safeHref } from "./markdown.js";
@@ -460,15 +460,14 @@ async function refreshSessions() {
     return fail(error);
   }
   closeSessionMenu();
+  $("sessions-title").textContent = state.showArchived ? "Archived" : "Recents";
   const list = $("sessions");
   list.replaceChildren();
   if (!state.sessions.length) {
     list.append(el("li", { class: "empty", text: state.showArchived ? "No archived chats." : "No chats yet." }));
     return;
   }
-  for (const group of groupSessions(state.sessions)) {  // under headings: Today, Yesterday, Previous 7 days, ... (chats_view.js)
-    list.append(el("li", { class: "group-label", text: group.label }), ...group.items.map(sessionItem));
-  }
+  list.append(...state.sessions.map(sessionItem));
 }
 
 function sessionItem(session) {
