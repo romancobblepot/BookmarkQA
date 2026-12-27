@@ -500,6 +500,7 @@ function scrollDown() {
   box.scrollTop = box.scrollHeight;
 }
 
+// An ordered list: the numbers are the ones the answer's [n] links use (the server numbers the pages in the order they first appear in `sources`, 11.266).
 function sourceList(sources) {
   const seen = new Set();
   const items = [];
@@ -510,7 +511,7 @@ function sourceList(sources) {
     const href = safeHref(source.url);
     items.push(el("li", {}, href ? el("a", { text: label, attrs: { href, target: "_blank", rel: "noopener noreferrer nofollow", title: href } }) : document.createTextNode(label)));
   }
-  return items.length ? el("div", { class: "sources" }, el("div", { class: "sources-title", text: "Sources" }), el("ul", {}, ...items)) : null;
+  return items.length ? el("div", { class: "sources" }, el("div", { class: "sources-title", text: "Sources" }), el("ol", {}, ...items)) : null;
 }
 
 /** One question and its answer on the screen. Returns handles for the stream: add text, finish, or fail. */

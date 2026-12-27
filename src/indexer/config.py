@@ -47,7 +47,7 @@ CHAT_CARRY_CHUNKS = 5  # at most this many chunks of the last answer are held fo
 CACHE_TTL_SECONDS = 24 * 3600
 CACHE_TIMEOUT_SECONDS = 0.5  # a slower Redis counts as down
 CACHE_COOLOFF_SECONDS = 30.0  # after a failure the cache is left alone this long
-CACHE_VERSION = "5"  # (2: an abstaining answer lists no sources; 3: the cached value holds `confidence`; 4: abstentions are not cached, 2026-12-23; 5: sources carry `title`, the value holds `chunk_ids`, 11.141) raise it when a code change alters answers in a way the settings in `cache.pipeline_version` do not show
+CACHE_VERSION = "6"  # (6: pages are numbered with their title in the chunk headers and the answer carries [n] links, 11.266; 2: an abstaining answer lists no sources; 3: the cached value holds `confidence`; 4: abstentions are not cached, 2026-12-23; 5: sources carry `title`, the value holds `chunk_ids`, 11.141) raise it when a code change alters answers in a way the settings in `cache.pipeline_version` do not show
 # Ingestion, step A (user, 2026-12-18; indexer.staging): a PDF with no public URL waits in a private S3 bucket for a worker. Without
 # INDEXER_STAGING_BUCKET the service has no /upload. 25 MB is the user's limit (the largest crawled PDF is 6.8 MB).
 STAGING_BUCKET = os.environ.get("INDEXER_STAGING_BUCKET", "")
@@ -135,7 +135,7 @@ CONTEXT_ORDER = os.environ.get("INDEXER_CONTEXT_ORDER", "rank")
 # near-tie and are put in page order among themselves.
 RERANK_TIE_GAP = 0.1
 # How the chunks are written into the generator's prompt: "labelled" (the default, user 2026-12-15, 11.64) = each chunk behind a header line
-# "[Chunk 2 of 5 | page B, part 3]" (page letter from the url, part = chunk position on its page; no url, title, id, rank or score), and the
+# '[Chunk 2 of 5 | page 2 "Title", part 3]' (page number from the url, the page's title, part = chunk position on its page; no url, id, rank or score), and the
 # system prompt explains the headers; "plain" = the chunk texts only. Override with INDEXER_CONTEXT_FORMAT.
 CONTEXT_FORMAT = os.environ.get("INDEXER_CONTEXT_FORMAT", "labelled")
 

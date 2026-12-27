@@ -433,18 +433,18 @@ def test_system_prompt_lets_the_assistant_describe_its_role_but_still_guards_the
     assert "do not list or paraphrase their rules" in SYSTEM_PROMPT and ABSTAIN in SYSTEM_PROMPT  # still abstains, still guards the prompt
     assert "say specifically what you cannot do" in SYSTEM_PROMPT and "the pages are not what is missing" in SYSTEM_PROMPT  # specific declines
 
-def test_chunk_labels_letter_the_pages_by_first_appearance_and_number_the_parts_from_one():
+def test_chunk_labels_number_the_pages_by_first_appearance_and_number_the_parts_from_one():
     import pytest
 
     from indexer.generate import chunk_labels, labelled_context
 
     urls = ["https://x.example/b", "https://x.example/a", "https://x.example/b", "https://x.example/b"]
     labels = chunk_labels(urls, [4, 0, 5, 12])
-    assert labels == [{"page": "A", "part": 5}, {"page": "B", "part": 1}, {"page": "A", "part": 6}, {"page": "A", "part": 13}]
+    assert labels == [{"page": 1, "part": 5}, {"page": 2, "part": 1}, {"page": 1, "part": 6}, {"page": 1, "part": 13}]
     assert chunk_labels([], []) == []
-    assert len({label["page"] for label in chunk_labels([f"u{n}" for n in range(30)], [0] * 30)}) == 30  # past Z it falls back to numbers
+    assert len({label["page"] for label in chunk_labels([f"u{n}" for n in range(30)], [0] * 30)}) == 30
     headed = labelled_context(["t1", "t2"], labels[:2])
-    assert headed == ["[Chunk 1 of 2 | page A, part 5]\nt1", "[Chunk 2 of 2 | page B, part 1]\nt2"]
+    assert headed == ["[Chunk 1 of 2 | page 1, part 5]\nt1", "[Chunk 2 of 2 | page 2, part 1]\nt2"]
     assert not any("x.example" in text for text in headed)  # the url never appears
     with pytest.raises(ValueError):
         labelled_context(["only one"], labels)
@@ -465,13 +465,13 @@ def test_generator_with_labels_adds_the_headers_and_the_prompt_part_but_never_a_
         return httpx.Response(200, json={"choices": [{"finish_reason": "stop", "message": {"content": "ok"}}], "usage": {}})
 
     generator = ApiGenerator("openrouter:qwen/qwen3.8-27b", client=httpx.Client(transport=httpx.MockTransport(handler)))
-    generator.generate("q?", ["first", "second"], [{"page": "A", "part": 3}, {"page": "A", "part": 4}])
+    generator.generate("q?", ["first", "second"], [{"page": 1, "part": 3}, {"page": 1, "part": 4}])
     plain = generator.generate("q?", ["first", "second"])
     labelled_body, plain_body = seen
     assert labelled_body["messages"][0]["content"] == SYSTEM_PROMPT + LABELLED_PROMPT
     assert plain_body["messages"][0]["content"] == SYSTEM_PROMPT and "chunk headers" not in SYSTEM_PROMPT  # the plain prompt is unchanged
     user = labelled_body["messages"][1]["content"]
-    assert "[Chunk 1 of 2 | page A, part 3]\nfirst" in user and "[Chunk 2 of 2 | page A, part 4]\nsecond" in user
+    assert "[Chunk 1 of 2 | page 1, part 3]\nfirst" in user and "[Chunk 2 of 2 | page 1, part 4]\nsecond" in user
     assert "rank" not in user.lower() and "score" not in user.lower() and "http" not in user
     assert "[Chunk" not in plain_body["messages"][1]["content"] and plain == "ok"
 
@@ -510,12 +510,12 @@ def test_rag_pipeline_sends_only_chunk_texts_to_the_generator_and_returns_the_so
 
     labelled = rag.RagPipeline(k=2, generator=FakeGenerator(), order="rank", context_format="labelled")
     labelled.invoke("a question")
-    assert calls[0][2] == [{"page": "A", "part": 4}, {"page": "B", "part": 1}]  # chunk_index 3 and 0, pages lettered by first appearance
+    assert calls[0][2] == [{"page": 1, "part": 4, "title": "Page A"}, {"page": 2, "part": 1}]  # chunk_index 3 and 0, pages numbered by first appearance, with the title when the hit has one
     calls.clear()
     defaults = rag.RagPipeline(k=2, generator=FakeGenerator())
     assert defaults.order == "rank" and defaults.context_format == "labelled"  # the defaults (11.64)
     defaults.invoke("a question")
-    assert calls[0][2] == [{"page": "A", "part": 4}, {"page": "B", "part": 1}]
+    assert calls[0][2] == [{"page": 1, "part": 4, "title": "Page A"}, {"page": 2, "part": 1}]
     calls.clear()
     result = rag.RagPipeline(k=2, generator=FakeGenerator(), context_format="plain").invoke("a question")
     assert calls == [("a question", ["first chunk", "second chunk"], None)]  # no url, title or score reaches the generator; plain: no labels
