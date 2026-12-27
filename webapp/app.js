@@ -534,15 +534,29 @@ function wireSessionMenu() {
 // The sidebar can be made wider or narrower: drag the line on its right edge, or focus it and use the arrow keys; a double click gives the default back.
 // The width is remembered in this browser.
 function wireSidebarCollapse() {
-  const app = $("app");
+  const app = $("app"), phone = window.matchMedia("(max-width: 700px)");
+  // On a phone the sidebar is a drawer (style.css): the same two buttons open and close it, and choosing something in it closes it.
+  const setDrawer = (open, { focus = false } = {}) => {
+    app.classList.toggle("drawer-open", open);
+    $("drawer-backdrop").hidden = !open;
+    $("sidebar-expand").setAttribute("aria-expanded", String(open));
+    closeSessionMenu();
+    if (focus) $(open ? "sidebar-collapse" : "sidebar-expand").focus();
+  };
+  $("drawer-backdrop").addEventListener("click", () => setDrawer(false, { focus: true }));
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && app.classList.contains("drawer-open") && $("account-menu").hidden && $("session-menu").hidden) setDrawer(false, { focus: true }); });
+  document.querySelector(".sidebar").addEventListener("click", (event) => {
+    if (phone.matches && event.target.closest("#new-chat, #show-bookmarks, #show-files, #show-account, #sign-out, .session .open")) setDrawer(false);
+  });
+  phone.addEventListener("change", () => setDrawer(false));
   const set = (collapsed, { save = true, focus = false } = {}) => {
     app.classList.toggle("sidebar-collapsed", collapsed);
     closeSessionMenu();
     if (save) { try { localStorage.setItem("sidebar_collapsed", collapsed ? "1" : "0"); } catch { /* the choice is just not remembered */ } }
     if (focus) $(collapsed ? "sidebar-expand" : "sidebar-collapse").focus();
   };
-  $("sidebar-collapse").addEventListener("click", () => set(true, { focus: true }));
-  $("sidebar-expand").addEventListener("click", () => set(false, { focus: true }));
+  $("sidebar-collapse").addEventListener("click", () => (phone.matches ? setDrawer(false, { focus: true }) : set(true, { focus: true })));
+  $("sidebar-expand").addEventListener("click", () => (phone.matches ? setDrawer(true, { focus: true }) : set(false, { focus: true })));
   let saved = null;
   try { saved = localStorage.getItem("sidebar_collapsed"); } catch { /* ignore */ }
   set(saved === "1", { save: false });

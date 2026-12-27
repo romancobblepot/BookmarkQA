@@ -189,22 +189,32 @@ def start(workdir: Path):
 
 
 # ---- the screens: each takes the page after sign-in and gets it to the state to photograph
+def ensure_sidebar(page):  # on a phone the sidebar is a drawer: open it when a screen needs something in it
+    if not page.locator("#sidebar").is_visible() and page.locator("#sidebar-expand").is_visible():
+        page.click("#sidebar-expand")
+        page.wait_for_timeout(350)
+
+
 def open_account_menu(page):
+    ensure_sidebar(page)
     if page.locator("#account-menu-button").count():  # the sidebar's account menu, when the page has one
         page.click("#account-menu-button")
 
 
 def screen_chat(page):
+    ensure_sidebar(page)
     page.get_by_role("button", name="what is speculative decoding").first.click()
     page.wait_for_selector(".answer-body")
 
 
 def screen_bookmarks(page):
+    ensure_sidebar(page)
     page.click("#show-bookmarks")
     page.wait_for_selector("#bookmarks-body .folder")
 
 
 def screen_files(page):
+    ensure_sidebar(page)
     page.click("#show-files")
     page.wait_for_selector(".file-row")
 
@@ -220,6 +230,7 @@ def screen_menu(page):
 
 
 def screen_rowmenu(page):
+    ensure_sidebar(page)
     page.locator(".session").nth(1).hover()
     page.locator(".session").nth(1).get_by_role("button", name="Chat options").click()
     page.wait_for_selector("#session-menu:not([hidden])")
@@ -235,6 +246,12 @@ def screen_theme_dark(page):
     page.click('[data-theme-choice="dark"]')
 
 
+def screen_drawer(page):  # phone width: the menu button opens the drawer
+    screen_chat(page)
+    page.click("#sidebar-expand")
+    page.wait_for_timeout(350)
+
+
 def screen_collapsed(page):
     screen_chat(page)
     page.click("#sidebar-collapse")
@@ -246,7 +263,7 @@ def screen_wide(page):
         page.keyboard.press("ArrowRight")
 
 
-SCREENS = {"chat": screen_chat, "rowmenu": screen_rowmenu, "wide": screen_wide, "theme_light": screen_theme_light, "theme_dark": screen_theme_dark, "collapsed": screen_collapsed, "bookmarks": screen_bookmarks, "files": screen_files, "account": screen_account, "menu": screen_menu, "empty": lambda page: None}
+SCREENS = {"chat": screen_chat, "rowmenu": screen_rowmenu, "wide": screen_wide, "drawer": screen_drawer, "theme_light": screen_theme_light, "theme_dark": screen_theme_dark, "collapsed": screen_collapsed, "bookmarks": screen_bookmarks, "files": screen_files, "account": screen_account, "menu": screen_menu, "empty": lambda page: None}
 SIZES = {"desktop": {"width": 1280, "height": 800}, "phone": {"width": 390, "height": 844}}
 
 
@@ -266,7 +283,7 @@ def take_shots(web_origin: str, out: Path, screens: list[str], sizes: list[str],
                     page.on("pageerror", lambda error: errors.append(str(error)))
                     page.goto(f"{web_origin}/callback?code=alice")
                     page.wait_for_selector("#app:not([hidden])")
-                    page.wait_for_selector(".session, .sessions .empty")
+                    page.wait_for_selector(".session, .sessions .empty", state="attached")  # attached: on a phone the drawer is closed
                     try:
                         SCREENS[name](page)
                     except Exception as error:  # a screen that cannot be reached is shown as it is, with the reason on stderr

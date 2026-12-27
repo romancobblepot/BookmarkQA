@@ -1028,3 +1028,25 @@ def test_the_theme_switch_follows_the_device_until_a_choice_is_made_and_the_choi
     expect(page.locator('[data-theme-choice="dark"]')).to_have_attribute("aria-pressed", "true")
     page.click('[data-theme-choice="system"]')
     expect(html).not_to_have_attribute("data-theme", re.compile(".*"))
+
+
+def test_on_a_phone_the_sidebar_is_a_drawer_behind_the_menu_button_and_choosing_something_closes_it(page):
+    page.set_viewport_size({"width": 390, "height": 844})
+    sidebar, backdrop = page.locator("#sidebar"), page.locator("#drawer-backdrop")
+    expect(sidebar).not_to_be_visible()  # closed at first, and the page is not wider than the screen
+    assert page.evaluate("document.documentElement.scrollWidth") <= 390
+    page.click("#sidebar-expand")
+    expect(sidebar).to_be_visible()
+    expect(backdrop).to_be_visible()
+    page.click("#sidebar-collapse")  # the sidebar's own button closes it here, it does not collapse the desktop sidebar
+    expect(sidebar).not_to_be_visible()
+    page.click("#sidebar-expand")
+    page.mouse.click(380, 400)  # the backdrop, right of the drawer
+    expect(sidebar).not_to_be_visible()
+    page.click("#sidebar-expand")
+    page.click("#show-files")
+    expect(sidebar).not_to_be_visible()  # choosing a section closes the drawer
+    expect(page.locator("#files-panel")).to_be_visible()
+    page.click("#sidebar-expand")
+    page.keyboard.press("Escape")
+    expect(sidebar).not_to_be_visible()
