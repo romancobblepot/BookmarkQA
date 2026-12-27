@@ -96,7 +96,7 @@ body.resizing { cursor: col-resize; user-select: none; }
 .answer-actions .icon-button .icon { width: 17px; height: 17px; }
 .source-site { color: var(--muted); }
 .welcome { max-width: 780px; margin: 14vh auto 0; text-align: center; }
-.welcome h2 { font-size: clamp(1.7em, 3.2vw, 2.4em); font-weight: 600; line-height: 1.2; letter-spacing: 0.04em; word-spacing: 0.18em; margin: 0 0 14px; text-wrap: balance; }
+.welcome h2 { font-size: clamp(1.7em, 3.2vw, 2.4em); font-weight: 600; line-height: 1.2; margin: 0 0 14px; text-wrap: balance; }
 .welcome p { color: var(--muted); font-size: 1.1em; line-height: 1.5; letter-spacing: 0.01em; margin: 0 0 4px; text-align: center; }
 .welcome-link { border-radius: 999px; padding: 7px 18px; }
 .welcome-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
