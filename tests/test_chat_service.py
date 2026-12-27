@@ -208,6 +208,16 @@ def test_a_turn_that_does_not_search_answers_from_held_chunks_returns_no_sources
     assert world.pipeline.generator.calls[-1][2] == ["held text one", "held text two"]  # the turn without chunks did not wipe what the chat holds
 
 
+def test_a_turn_that_answers_from_held_chunks_still_links_the_page_numbers_it_wrote(world):
+    session = run(world.engine, A, None, "What is one?")[-1][1]["session_id"]
+    world.pipeline.index.chunks[ID1] = chunk(ID1, ONE, "Page One", "held text one")
+    world.pipeline.index.chunks[ID2] = chunk(ID2, TWO, "Page Two", "held text two")
+    world.router.decisions.append({"search": False})
+    world.pipeline.generator.reply = "The second page says so [2][9]."
+    done = run(world.engine, A, session, "which page says it?")[-1][1]
+    assert done["answer"] == "The second page says so [2](https://x.example/two)." and done["sources"] == []  # numbers of the held chunks; [9] is no page
+
+
 def test_a_changed_page_or_a_missing_held_chunk_forces_a_search(world):
     session = run(world.engine, A, None, "What is one?")[-1][1]["session_id"]
     world.pipeline.index.chunks.update({ID1: chunk(ID1, ONE, "Page One"), ID2: chunk(ID2, TWO, "Page Two")})

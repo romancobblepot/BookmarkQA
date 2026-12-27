@@ -63,13 +63,13 @@ def test_the_typed_message_is_added_only_when_it_differs_from_the_question():
 
 def test_labels_and_low_confidence_apply_only_when_there_are_chunks():
     g, client = generator()
-    labels = [{"page": "A", "part": 1}]
+    labels = [{"page": 1, "part": 1}]
     g.generate_chat("q", HISTORY, ["c"], labels=labels, confidence="low")
     g.generate_chat("q", HISTORY, [], labels=[], confidence="low")
     with_chunks, without = (c["messages"][0]["content"] for c in client.sent)
     assert LABELLED_PROMPT in with_chunks and LOW_CONFIDENCE_PROMPT in with_chunks
     assert LABELLED_PROMPT not in without and LOW_CONFIDENCE_PROMPT not in without
-    assert "[Chunk 1 of 1 | page A, part 1]\nc" in client.sent[0]["messages"][-1]["content"]
+    assert "[Chunk 1 of 1 | page 1, part 1]\nc" in client.sent[0]["messages"][-1]["content"]
 
 
 def test_usage_is_counted_like_the_single_turn_call():

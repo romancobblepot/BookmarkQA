@@ -10,7 +10,7 @@ import argparse
 
 from indexer import rerank, telemetry
 from indexer.config import CONFIDENCE_TIERS, CONTEXT_FORMAT, CONTEXT_ORDER, GENERATE_MODEL, RERANK_TIE_GAP, RRF_K_FINAL, STRATEGIES
-from indexer.generate import ABSTAIN, chunk_labels, make_generator
+from indexer.generate import ABSTAIN, chunk_labels, distinct_pages, link_citations, make_generator
 
 
 def confidence_of(best: float) -> str:
@@ -87,7 +87,8 @@ class RagPipeline:
         tier = confidence_of(max(scores)) if self.confidence and scores else None
         if not hits and retrieved:  # nothing close enough: no call, no tokens
             telemetry.note(generation_skipped=True, best_rerank=round(max(h.get("rerank_score") or 0.0 for h in retrieved), 4))
-        labels = chunk_labels([hit["url"] for hit in hits], [hit["chunk_index"] for hit in hits]) if hits and self.context_format == "labelled" else None
+        labels = (chunk_labels([hit["url"] for hit in hits], [hit["chunk_index"] for hit in hits], [hit.get("title", "") for hit in hits])
+                  if hits and self.context_format == "labelled" else None)
         return {"query": query, "hits": hits, "context": context, "pages": pages, "tier": tier, "labels": labels,
                 "extra": {"confidence": "low"} if tier == "low" else {}}  # only the weak tier changes what the generator is told
 
@@ -104,6 +105,8 @@ class RagPipeline:
     def finish(self, plan: dict, answer: str, with_pages: bool = False) -> dict:
         query, hits, context, pages, tier = plan["query"], plan["hits"], plan["context"], plan["pages"], plan["tier"]
         abstained = answer.strip().startswith(ABSTAIN)  # the same test the evals use
+        if not abstained and plan["labels"] is not None:  # the page numbers the answer wrote, "[2]", become links to those pages (11.266)
+            answer = link_citations(answer, distinct_pages(hits))
         telemetry.note(abstained=abstained)
         # An answer that says the pages do not hold the answer cites nothing (user, 2026-12-23): the chunks that were looked at stay in the log.
         sources = [] if abstained else [{"url": hit["url"], "title": hit.get("title", ""), "heading_path": hit.get("heading_path", ""), "rerank_score": hit["rerank_score"]} for hit in hits]

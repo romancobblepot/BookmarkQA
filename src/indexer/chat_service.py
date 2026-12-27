@@ -29,7 +29,7 @@ from contextlib import closing
 from indexer import chat_context, telemetry
 from indexer.chat_store import CHUNK_ID, PAGE_ID, DuplicateMessage, SessionNotFound, TooManySessions, TurnConflict, message_hash
 from indexer.config import CACHE_VERSION, CHAT_CONTEXT_TURNS
-from indexer.generate import ABSTAIN, chunk_labels
+from indexer.generate import ABSTAIN, chunk_labels, distinct_pages, link_citations
 
 
 def public_session(item: dict) -> dict:
@@ -227,7 +227,7 @@ class ChatEngine:
                 pieces = self._search_pieces(plan, history, message, first, question)
             else:
                 context = [hit["text"] for hit in carried]
-                labels = chunk_labels([hit["url"] for hit in carried], [hit["chunk_index"] for hit in carried]) if carried else None
+                labels = chunk_labels([hit["url"] for hit in carried], [hit["chunk_index"] for hit in carried], [hit.get("title", "") for hit in carried]) if carried else None
                 pieces = self.pipeline.generator.stream_chat(message, history, context, labels)
             with closing(pieces), telemetry.stage("generate"):
                 for piece in pieces:
@@ -236,7 +236,8 @@ class ChatEngine:
                     parts.append(piece)
                     yield "delta", {"text": piece}
             answer = "".join(parts).strip()
-            result = self.pipeline.rag.finish(plan, answer, self.pipeline.cache is not None) if plan else {"answer": answer}
+            result = (self.pipeline.rag.finish(plan, answer, self.pipeline.cache is not None) if plan
+                      else {"answer": link_citations(answer, distinct_pages(carried)) if carried and not answer.startswith(ABSTAIN) else answer})
             if key and chat_context.cache_writes(first, searched) and result.get("pages") and result.get("confidence") != "none":
                 self.pipeline.cache.set(key, {"answer": result["answer"], "sources": result["sources"], "confidence": result["confidence"],
                                               "chunk_ids": result.get("chunk_ids", []), "pages": result["pages"]})
