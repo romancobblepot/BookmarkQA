@@ -19,6 +19,8 @@ const PATHS = {
   send: ["M12 19V5", "M5 12l7-7 7 7"],
   copy: ["M8 8h11v12H8z", "M16 8V4H5v12h3"],
   check: ["M5 12.5l5 5L19 7"],
+  pin: ["M9 4h6", "M10 4v5l-3 4h10l-3-4V4", "M12 13v7"],
+  unpin: ["M9 4h6", "M10 4v5l-3 4h10l-3-4V4", "M12 13v7", "M4 4l16 16"],
   logout: ["M9 21H5V3h4", "M16 17l5-5-5-5", "M21 12H9"],
 };
 

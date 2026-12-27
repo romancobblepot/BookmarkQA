@@ -539,7 +539,7 @@ def test_the_sessions_can_be_listed_opened_renamed_archived_and_deleted_by_their
     for question in ("What is one?", "What is two?"):
         ids.append(server.events(call("POST", "/chat", {"message": question}, raw=True)[1])[-1][1]["session_id"])
     status, body, _ = call("GET", "/chat/sessions")
-    assert status == 200 and [s["session_id"] for s in body["sessions"]] == ids[::-1] and set(body["sessions"][0]) == {"session_id", "title", "archived", "turn_count", "created_at", "updated_at"}
+    assert status == 200 and [s["session_id"] for s in body["sessions"]] == ids[::-1] and set(body["sessions"][0]) == {"session_id", "title", "archived", "pinned", "turn_count", "created_at", "updated_at"}
     status, body, _ = call("GET", f"/chat/sessions/{ids[0]}")
     turn = body["turns"][0]
     assert status == 200 and body["session"]["title"] == "What is one?" and turn["searched"] and turn["sources"][0]["title"] == "Page One"
@@ -731,3 +731,26 @@ def test_an_abstained_first_answer_sends_the_model_the_message_only(world):
     titler = FakeTitler()
     run(titled(world, titler), A, None, "Something I never saved?")
     assert titler.calls == [("Something I never saved?", "")]
+
+
+def test_a_chat_can_be_pinned_and_unpinned_and_pinned_chats_come_first_and_an_archived_chat_cannot_be_pinned(server):
+    call, ids = server.call, []
+    for question in ("What is one?", "What is two?", "What is three?"):
+        ids.append(server.events(call("POST", "/chat", {"message": question}, raw=True)[1])[-1][1]["session_id"])
+    assert [s["pinned"] for s in call("GET", "/chat/sessions")[1]["sessions"]] == [False, False, False]
+    assert call("PATCH", f"/chat/sessions/{ids[0]}", {"pinned": True})[1]["pinned"] is True
+    listed = call("GET", "/chat/sessions")[1]["sessions"]
+    assert [(s["session_id"], s["pinned"]) for s in listed] == [(ids[0], True), (ids[2], False), (ids[1], False)]  # pinned first, then newest first
+    follow = server.events(call("POST", "/chat", {"message": "and more?", "session_id": ids[0]}, raw=True)[1])[-1][1]
+    assert follow["turn"] == 2 and call("GET", "/chat/sessions")[1]["sessions"][0]["session_id"] == ids[0]  # a new turn keeps it pinned
+    assert call("GET", f"/chat/sessions/{ids[0]}")[1]["session"]["pinned"] is True
+    assert call("PATCH", f"/chat/sessions/{ids[0]}", {"pinned": False})[1]["pinned"] is False
+    assert call("PATCH", f"/chat/sessions/{ids[0]}", {"pinned": True, "title": "Kept"})[1]["title"] == "Kept"
+    assert call("PATCH", f"/chat/sessions/{ids[0]}", {"archived": True})[1]["pinned"] is False  # archiving unpins
+    assert call("PATCH", f"/chat/sessions/{ids[0]}", {"pinned": True})[0] == 400  # an archived chat cannot be pinned
+    assert call("PATCH", f"/chat/sessions/{ids[1]}", {"archived": True, "pinned": True})[0] == 400
+    assert call("PATCH", f"/chat/sessions/{ids[0]}", {"archived": False, "pinned": True})[1]["pinned"] is True  # back from the archive, and pinned
+    for bad in ({"pinned": "yes"}, {"pinned": 1}, {"pinned": None}):
+        assert call("PATCH", f"/chat/sessions/{ids[1]}", bad)[0] == 400, bad
+    assert call("PATCH", f"/chat/sessions/{ids[0]}", {"pinned": True}, token="bob")[0] == 404  # another tenant's chat
+    assert [s["pinned"] for s in call("GET", "/chat/sessions", token="bob")[1]["sessions"]] == []

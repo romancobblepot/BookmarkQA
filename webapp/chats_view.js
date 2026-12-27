@@ -8,3 +8,10 @@ export function clampSidebarWidth(value, viewport = Infinity) {
   const top = Math.max(SIDEBAR.min, Math.min(SIDEBAR.max, Math.floor(viewport / 2)));
   return Math.round(Math.min(top, Math.max(SIDEBAR.min, wanted)));
 }
+
+/** The chats of the sidebar split into the pinned ones (the "Pinned" section) and the rest ("Recents"); each keeps the server's order (11.279). */
+export function splitPinned(sessions) {
+  const pinned = [], recent = [];
+  for (const session of sessions ?? []) (session?.pinned === true ? pinned : recent).push(session);
+  return { pinned, recent };
+}

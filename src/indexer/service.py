@@ -10,7 +10,7 @@ cache, which are made for that, and the reranker keeps no score cache here. Noth
 With REDIS_URL set, a tenant's repeated question is answered from Redis (indexer.cache).
 
 With INDEXER_CHAT_TABLE set there is also the chat (crawler_architecture.md 11.146): `POST /chat` `{"message", "session_id"?}` answers as a text/event-stream
-(events meta, delta, done, error; indexer.chat_service), and `GET /chat/sessions`, `GET|PATCH|DELETE /chat/sessions/<id>` list, open, rename or archive,
+(events meta, delta, done, error; indexer.chat_service), and `GET /chat/sessions`, `GET|PATCH|DELETE /chat/sessions/<id>` list, open, rename, archive or pin,
 and delete a session. Without it those paths are a 404.
 
 `GET /pages` (token needed) answers `{"urls": [...], "truncated": bool}`: the addresses of the pages the token's tenant has, up to 10,000 (11.174, 11.175); the
@@ -166,7 +166,26 @@ def make_server(answer: Callable[[str, str], dict], port: int = 8766, tenants_fi
                 return self.traced(self.show_outline)
             if self.path == "/files":
                 return self.traced(self.show_files)
+            if self.path == "/usage":
+                return self.traced(self.show_usage)
             self.traced(self.sessions, "GET")
+
+        def show_usage(self) -> None:
+            """GET /usage: how much of each limit the account has used and when each window renews (indexer.limits, 11.280). Read only: it never charges. Only
+            counters are read and sent (no text); an unreadable table is a 503, so the page can hide its bars."""
+            if limiter is None:
+                return self.reply(404, {"error": "not found"})
+            tenant_id = self.tenant()
+            if tenant_id is None:
+                return
+            telemetry.note(route="/usage", method="GET")
+            try:
+                found = limiter.usage(tenant_id)
+            except (Exception, SystemExit) as error:  # DynamoDB failing must not stop the server or be told to the caller
+                telemetry.note(status=503, error=type(error).__name__)
+                print(f"usage failed for {tenant_id}: {type(error).__name__}: {str(error)[:200]}", file=sys.stderr, flush=True)
+                return self.reply(503, {"error": "usage unavailable"})
+            return self.reply(200, found)
 
         def show_files(self) -> None:
             """GET /files: the tenant's uploaded files with their state (indexer.files, 11.200). Names and titles are text in the user's own table; nothing is logged."""
@@ -264,15 +283,23 @@ def make_server(answer: Callable[[str, str], dict], port: int = 8766, tenants_fi
                 body = self.read_json()
                 if body is UNREAD:
                     return
-                title, archived = (body.get("title"), body.get("archived")) if isinstance(body, dict) and body and set(body) <= {"title", "archived"} else (None, None)
-                if not isinstance(body, dict) or not body or set(body) - {"title", "archived"} or ("title" in body and (not isinstance(title, str) or not title.strip())) \
-                        or ("archived" in body and not isinstance(archived, bool)):
-                    return self.reply(400, {"error": 'send {"title": "..."} and/or {"archived": true or false}'})
+                allowed = {"title", "archived", "pinned"}
+                title, archived, pinned = (body.get("title"), body.get("archived"), body.get("pinned")) if isinstance(body, dict) and body and set(body) <= allowed else (None, None, None)
+                if not isinstance(body, dict) or not body or set(body) - allowed or ("title" in body and (not isinstance(title, str) or not title.strip())) \
+                        or ("archived" in body and not isinstance(archived, bool)) or ("pinned" in body and not isinstance(pinned, bool)):
+                    return self.reply(400, {"error": 'send {"title": "..."}, {"archived": true or false} and/or {"pinned": true or false}'})
+                if archived is True and pinned is True:
+                    return self.reply(400, {"error": "an archived chat cannot be pinned"})
                 store.get_session(tenant_id, session)  # a 404 before anything changes
                 if "title" in body:
                     store.rename(tenant_id, session, title)
                 if "archived" in body:
                     store.set_archived(tenant_id, session, archived)
+                if "pinned" in body:
+                    try:
+                        store.set_pinned(tenant_id, session, pinned)
+                    except ValueError:  # the chat is archived
+                        return self.reply(400, {"error": "an archived chat cannot be pinned"})
                 return self.reply(200, public_session(store.get_session(tenant_id, session)))
             except SessionNotFound:
                 return self.reply(404, {"error": "not found"})

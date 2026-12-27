@@ -231,3 +231,31 @@ def test_the_limiter_and_the_ingestion_api_load_without_httpx():
     code = "import sys; sys.modules['httpx'] = None; import indexer.limits, indexer.ingest_service; print('ok')"
     done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env={**__import__("os").environ, "PYTHONPATH": "src"})
     assert done.stdout.strip() == "ok", done.stderr[-400:]
+
+
+def test_usage_shows_what_is_used_and_when_each_window_renews_and_changes_nothing(made):
+    limiter, clock, client = made
+    now = clock.now
+    assert limiter.usage(TENANT) == {"now": now, "meters": {"tokens": {"hour": {"used": 0, "limit": 5_000, "resets_at": None}, "day": {"used": 0, "limit": 12_000, "resets_at": None}},
+                                                            "uploads": {"hour": {"used": 0, "limit": 3, "resets_at": None}}}}  # nothing charged: no window has started
+    assert item(client) == {}  # reading started no window and wrote nothing
+    limiter.settle(limiter.reserve(TENANT, "tokens", 1_000), 800)
+    clock.now += 600
+    seen = limiter.usage(TENANT)
+    assert seen["now"] == now + 600
+    assert seen["meters"]["tokens"] == {"hour": {"used": 800, "limit": 5_000, "resets_at": now + 3600}, "day": {"used": 800, "limit": 12_000, "resets_at": now + 86_400}}
+    assert seen["meters"]["uploads"]["hour"]["used"] == 0 and "day" not in seen["meters"]["uploads"]  # a meter shows only the windows that have a limit
+    before = item(client)
+    limiter.usage(TENANT)
+    assert item(client) == before  # read only
+    clock.now = now + 3601  # the hour has ended, the day has not
+    after = limiter.usage(TENANT)["meters"]["tokens"]
+    assert after["hour"] == {"used": 0, "limit": 5_000, "resets_at": None} and after["day"]["used"] == 800
+    assert limiter.usage(OTHER)["meters"]["tokens"]["day"]["used"] == 0  # another account's counters are its own
+
+
+def test_usage_raises_when_the_table_cannot_be_read(made):
+    limiter, _clock, _client = made
+    limiter.table = "no-such-table"
+    with pytest.raises(Exception):
+        limiter.usage(TENANT)

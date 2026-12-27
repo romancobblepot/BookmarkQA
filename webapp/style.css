@@ -46,6 +46,9 @@ button.small { font-size: 13px; padding: 2px 8px; color: var(--muted); }
 .sessions-title { font-size: 12px; font-weight: 500; color: var(--muted); }
 .archived-switch { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
 .sessions { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; min-height: 0; }
+.pinned { display: flex; flex-direction: column; }
+.pinned .sessions-title { padding: 12px 10px 4px; }
+.pinned .sessions { flex: none; max-height: 30vh; }
 .sessions .empty { color: var(--muted); font-size: 14px; padding: 6px 10px; }
 .session { position: relative; display: flex; align-items: center; border-radius: 8px; }
 .session:hover { background: var(--hover); }

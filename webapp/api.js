@@ -100,6 +100,8 @@ export const renameSession = (token, id, title, options = {}) => request("PATCH"
 
 export const setArchived = (token, id, archived, options = {}) => request("PATCH", `/chat/sessions/${encode(id)}`, { token, body: { archived }, ...options });
 
+export const setPinned = (token, id, pinned, options = {}) => request("PATCH", `/chat/sessions/${encode(id)}`, { token, body: { pinned }, ...options });
+
 export const deleteSession = (token, id, options = {}) => request("DELETE", `/chat/sessions/${encode(id)}`, { token, ...options });
 
 /** `GET /outline`: the folders and bookmark names the extension sent, each marked in the knowledge or not (11.194; read it with bookmarks_view.js readOutline). */

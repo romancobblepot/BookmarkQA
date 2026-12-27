@@ -34,7 +34,9 @@ from indexer.generate import ABSTAIN, chunk_labels, distinct_pages, link_citatio
 
 def public_session(item: dict) -> dict:
     """A session as the client sees it: no tenant id, no keys."""
-    return {k: item[k] for k in ("session_id", "title", "archived", "turn_count", "created_at", "updated_at") if k in item}
+    out = {k: item[k] for k in ("session_id", "title", "archived", "turn_count", "created_at", "updated_at") if k in item}
+    out["pinned"] = bool(item.get("pinned"))  # chats from before pinning have no flag (11.279)
+    return out
 
 
 def public_turn(item: dict) -> dict:

@@ -177,3 +177,42 @@ def test_a_refused_request_counts_as_limited_and_a_failing_table_as_a_limits_err
     assert limited.call("/chat", {"message": "What is one?"}, token="bob", raw=True)[0] == 200
     (normal,) = lines(capsys)
     assert "Limited" not in normal and "LimitsError" not in normal  # a request that was neither carries neither metric
+
+
+def get(world, path_, token="alice"):
+    headers = {"Authorization": f"Bearer {world.tokens[token]}"} if token else {}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{world.on.server_address[1]}{path_}", headers=headers), timeout=20) as response:
+            return response.status, json.loads(response.read()), dict(response.headers)
+    except urllib.error.HTTPError as error:
+        return error.code, json.loads(error.read() or b"{}"), dict(error.headers)
+
+
+def test_get_usage_shows_the_accounts_counters_without_charging_and_only_to_its_owner(limited):
+    world = limited
+    status, before, _ = get(world, "/usage")
+    assert status == 200 and before["now"] == 1_800_000_000 and before["meters"] == {"tokens": {"hour": {"used": 0, "limit": 10_000, "resets_at": None},
+                                                                                                 "day": {"used": 0, "limit": 60_000, "resets_at": None}}}
+    world.limiter.settle(world.limiter.reserve(world.ids["alice"], "tokens", 2_100), 2_100)
+    mine = get(world, "/usage")[1]["meters"]["tokens"]
+    assert mine["hour"] == {"used": 2_100, "limit": 10_000, "resets_at": 1_800_000_000 + 3600} and mine["day"]["used"] == 2_100
+    assert get(world, "/usage", token="bob")[1]["meters"]["tokens"]["hour"]["used"] == 0  # another account sees its own
+    for _ in range(3):
+        get(world, "/usage")
+    assert get(world, "/usage")[1]["meters"]["tokens"]["hour"]["used"] == 2_100  # asking never charges
+    assert get(world, "/usage", token=None)[0] == 401
+    world.limiter.table = "no-such-table"
+    assert get(world, "/usage")[0] == 503 and get(world, "/usage")[1] == {"error": "usage unavailable"}
+
+
+def test_get_usage_is_a_404_when_nothing_is_limited(world, tmp_path):  # noqa: F811
+    path = tmp_path / "tenants.json"
+    _, token = tenants.create("alice", path)
+    server = service.make_server(lambda q, t: {}, port=0, tenants_file=path)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with pytest.raises(urllib.error.HTTPError) as error:
+            urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{server.server_address[1]}/usage", headers={"Authorization": f"Bearer {token}"}), timeout=20)
+        assert error.value.code == 404
+    finally:
+        server.shutdown()

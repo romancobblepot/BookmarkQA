@@ -52,7 +52,7 @@ def make_sessions() -> list[dict]:
     titles = [(timedelta(minutes=5), "what is speculative decoding"), (timedelta(hours=3), "Compare the two Raft leader election papers"),
               (timedelta(hours=26), "How do I count tokens with tiktoken?"), (timedelta(days=3), "Summarise my PDF about attention and transformers in a few lines please"),
               (timedelta(days=9), "FastAPI path order"), (timedelta(days=40), "Retrieval augmented generation: chunk sizes")]
-    return [{"session_id": hexid(index + 1), "title": title, "archived": False, "turn_count": 2 + index, "created_at": iso(age + timedelta(minutes=10)), "updated_at": iso(age)}
+    return [{"session_id": hexid(index + 1), "title": title, "archived": False, "pinned": index == 4, "turn_count": 2 + index, "created_at": iso(age + timedelta(minutes=10)), "updated_at": iso(age)}
             for index, (age, title) in enumerate(titles)]
 
 
@@ -103,7 +103,8 @@ class FakeApi:
                 path, _, query = self.path.partition("?")
                 if path == "/chat/sessions":
                     archived = "archived=true" in query
-                    return self.send(200, {"sessions": [s for s in api.sessions if bool(s["archived"]) == archived], "cursor": None})
+                    shown = [s for s in api.sessions if bool(s["archived"]) == archived]
+                    return self.send(200, {"sessions": [s for s in shown if s["pinned"]] + [s for s in shown if not s["pinned"]], "cursor": None})  # pinned first, as the server does
                 found = re.fullmatch(r"/chat/sessions/([0-9a-f]{32})", path)
                 if found:
                     session = next((s for s in api.sessions if s["session_id"] == found.group(1)), None)
@@ -126,6 +127,8 @@ class FakeApi:
                 if session is None:
                     return self.send(404, {"error": "not found"})
                 session.update({k: v for k, v in self.body().items() if k in ("title", "archived", "pinned")})
+                if session["archived"]:
+                    session["pinned"] = False  # archiving unpins
                 self.send(200, session)
 
             def do_DELETE(self):

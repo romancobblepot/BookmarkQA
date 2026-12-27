@@ -3,14 +3,14 @@
 // are only ever written with textContent; the answer goes through markdown.js and dom.js.
 import { beginLogin, finishLogin, logoutUrl } from "./auth.js";
 import { CONFIRMATION, DONE_TEXT, failureText, matches } from "./account_view.js";
-import { ApiError, deleteAccount, deleteSession, getFiles, getOutline, getSession, listSessions, removeFiles, removePages, renameSession, sendMessage, setArchived, uploadFile } from "./api.js";
+import { ApiError, deleteAccount, deleteSession, getFiles, getOutline, getSession, listSessions, removeFiles, removePages, renameSession, sendMessage, setArchived, setPinned, uploadFile } from "./api.js";
 import {
   buildTree, confirmText as removeConfirmText, filterChoices, filterOutline, filterState, isSettling, NO_OUTLINE_MESSAGE, pruneSelection as pruneBookmarks, readOutline, removeLabel, selectableUrls,
   summaryLine, welcomeLine } from "./bookmarks_view.js";
 import {
   buildFileList, checkSelection, confirmText, deleteLabel, isSettling as filesSettling, noticeText, pruneSelection, readFiles, selectableIds, sourceLabel, summaryLine as filesSummaryLine, sourceSite } from "./files_view.js";
 import { MAX_MESSAGE_CHARS, TOKEN_MARGIN_MS } from "./config.js";
-import { clampSidebarWidth, SIDEBAR } from "./chats_view.js";
+import { clampSidebarWidth, SIDEBAR, splitPinned } from "./chats_view.js";
 import { render } from "./dom.js";
 import { icon } from "./icons.js";
 import { applyTheme, savedTheme } from "./theme.js";
@@ -464,10 +464,15 @@ async function refreshSessions() {
   const list = $("sessions");
   list.replaceChildren();
   if (!state.sessions.length) {
+    $("pinned").hidden = true;
+    $("pinned-list").replaceChildren();
     list.append(el("li", { class: "empty", text: state.showArchived ? "No archived chats." : "No chats yet." }));
     return;
   }
-  list.append(...state.sessions.map(sessionItem));
+  const { pinned, recent } = splitPinned(state.sessions);  // the pinned chats have their own section above Recents (11.279)
+  $("pinned").hidden = !pinned.length;
+  $("pinned-list").replaceChildren(...pinned.map(sessionItem));
+  list.append(...recent.map(sessionItem));
 }
 
 function sessionItem(session) {
@@ -500,7 +505,8 @@ function openSessionMenu(dots, session) {
   const choose = (action) => () => { closeSessionMenu(); action(); };
   const item = (label, name, action, cls = "") => el("button", { class: `nav-button ${cls}`.trim(), attrs: { type: "button", role: "menuitem" }, on: { click: choose(action) } }, icon(name), label);
   const menu = $("session-menu");
-  menu.replaceChildren(item("Rename", "pencil", () => rename(session)),
+  menu.replaceChildren(...(session.archived ? [] : [item(session.pinned ? "Unpin" : "Pin", session.pinned ? "unpin" : "pin", () => pin(session))]),
+    item("Rename", "pencil", () => rename(session)),
     item(session.archived ? "Unarchive" : "Archive", session.archived ? "unarchive" : "archive", () => archive(session)),
     item("Delete", "trash", () => remove(session), "danger-item"));
   menu.hidden = false;
@@ -601,6 +607,12 @@ function wireSidebarResize() {
     else return;
     event.preventDefault();
   });
+}
+
+async function pin(session) {
+  if (!tokenOk()) return;
+  try { await setPinned(state.token, session.session_id, !session.pinned); } catch (error) { return fail(error); }
+  refreshSessions();
 }
 
 async function rename(session) {
@@ -742,7 +754,7 @@ function newChat() {
   drawWelcome();
   $("banner").hidden = true;
   $("input").focus();
-  document.querySelectorAll("#sessions .active").forEach((node) => node.classList.remove("active"));
+  document.querySelectorAll(".sessions .active").forEach((node) => node.classList.remove("active"));
 }
 
 async function openSession(id) {

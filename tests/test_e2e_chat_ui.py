@@ -85,3 +85,34 @@ def test_the_waiting_text_shows_until_the_first_words_and_then_goes(page):
     expect(page.locator(".answer-body")).to_contain_text("Speculative decoding", timeout=8000)
     expect(page.locator(".note.pulse")).to_have_count(0)  # the first words removed it
     expect(page.get_by_role("button", name="Copy answer")).to_be_visible()  # the Copy button only after the answer is complete
+
+
+def open_chat_menu(page, title):
+    row = page.locator(".session", has=page.get_by_role("button", name=title, exact=True))
+    row.hover()
+    row.get_by_role("button", name="Chat options").click()
+
+
+def test_a_chat_can_be_pinned_from_its_menu_and_goes_to_the_pinned_section_and_back(page):
+    pinned = page.locator("#pinned-list")
+    expect(pinned.get_by_role("button", name="FastAPI path order")).to_be_visible()  # the preview starts with one pinned chat
+    expect(page.locator("#sessions").get_by_role("button", name="FastAPI path order")).to_have_count(0)  # and it is not in Recents too
+    open_chat_menu(page, "what is speculative decoding")
+    page.get_by_role("menuitem", name="Pin", exact=True).click()
+    expect(pinned.get_by_role("button", name="what is speculative decoding")).to_be_visible()
+    expect(page.locator("#sessions").get_by_role("button", name="what is speculative decoding")).to_have_count(0)
+    open_chat_menu(page, "what is speculative decoding")
+    expect(page.get_by_role("menuitem", name="Unpin", exact=True)).to_be_visible()
+    page.get_by_role("menuitem", name="Unpin", exact=True).click()
+    expect(page.locator("#sessions").get_by_role("button", name="what is speculative decoding")).to_be_visible()
+    expect(pinned.get_by_role("button", name="what is speculative decoding")).to_have_count(0)
+    open_chat_menu(page, "FastAPI path order")  # archiving a pinned chat unpins it
+    page.get_by_role("menuitem", name="Archive", exact=True).click()
+    expect(page.locator("#pinned")).to_be_hidden()
+    page.check("#show-archived")
+    open_chat_menu(page, "FastAPI path order")
+    expect(page.get_by_role("menuitem", name="Pin", exact=True)).to_have_count(0)  # an archived chat has no Pin item
+    page.get_by_role("menuitem", name="Unarchive", exact=True).click()
+    page.uncheck("#show-archived")
+    expect(page.locator("#sessions").get_by_role("button", name="FastAPI path order")).to_be_visible()  # back, in Recents: it was unpinned by the archive
+    expect(page.locator("#pinned")).to_be_hidden()

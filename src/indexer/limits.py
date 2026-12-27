@@ -135,6 +135,26 @@ class Limiter:
             return Reservation(tenant_id, meter, amount, reserved)
         raise RuntimeError("limits: the item kept changing")
 
+    def usage(self, tenant_id: str) -> dict:
+        """What the account has used, for showing it (11.280): `{"now", "meters": {meter: {window: {"used", "limit", "resets_at"}}}}` for every meter and window
+        that has a limit. `resets_at` (epoch seconds) is None while the window has not started (nothing charged in it, or the last one has ended). Read only: it never
+        charges and never starts a window. A storage failure is raised (the caller says "unavailable"); only `reserve` fails open."""
+        now = int(self.clock())
+        meters: dict[str, dict] = {}
+        for meter in self.limits:
+            windows = self._windows(meter)
+            if not windows:
+                continue
+            item = self.client.get_item(TableName=self.table, Key={"tenant_id": {"S": tenant_id}, "meter": {"S": meter}}, ConsistentRead=True).get("Item", {})
+            shown = {}
+            for name, _seconds, limit in windows:
+                used, ends = int(item.get(f"{name}_used", {"N": "0"})["N"]), int(item.get(f"{name}_ends", {"N": "0"})["N"])
+                if ends <= now:  # no window yet, or it has ended: nothing used in the current one
+                    used, ends = 0, 0
+                shown[name] = {"used": max(0, used), "limit": limit, "resets_at": ends or None}
+            meters[meter] = shown
+        return {"now": now, "meters": meters}
+
     def settle(self, reservation: Reservation, actual: int) -> None:
         """Replace the reservation's estimate by the real count (more or less). No-op when nothing was charged or it was settled before."""
         delta = int(actual) - reservation.amount
