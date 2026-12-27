@@ -193,7 +193,9 @@ body.resizing { cursor: col-resize; user-select: none; }
 .usage-head { display: flex; align-items: center; justify-content: space-between; }
 .usage-head h2 { margin: 0; font-size: 1.15em; }
 .usage-intro { color: var(--muted); font-size: 13px; margin: 6px 0 12px; }
-.usage-group h3 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 14px 0 6px; }
+.usage-group { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
+.usage-group:first-child { border-top: 0; margin-top: 4px; padding-top: 0; }
+.usage-group h3 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 0 8px; }
 .usage-row { margin-bottom: 10px; }
 .usage-line { display: flex; justify-content: space-between; font-size: 14px; }
 .usage-percent { color: var(--muted); }
