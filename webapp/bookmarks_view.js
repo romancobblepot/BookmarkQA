@@ -1,7 +1,7 @@
 // "My bookmarks" (crawler_architecture.md 11.191 L2-L5, 11.194, 11.197): the folders and bookmark names the extension sent, as the server marks them
-// (`GET /outline`: each bookmark has a `state`: "indexed" = in the knowledge, "pending" = not processed even once yet, "retrying" = a try failed and the
+// (`GET /outline`: each bookmark has a `state`: "indexed" = in the knowledge base, "pending" = not processed even once yet, "retrying" = a try failed and the
 // queue will try again, "failed" = it will not be tried again, `null` = could not be checked; with the `reason` for the last two and the number of `tries`).
-// A bookmark that is "indexed" can be removed from the knowledge (11.202): the rows get a checkbox. "removed" = removed by the person in this app (it stays in
+// A bookmark that is "indexed" can be removed from the knowledge base (11.202): the rows get a checkbox. "removed" = removed by the person in this app (it stays in
 // the browser and the extension does not send it again), "removing" = removed and the worker has not taken it out of the index yet.
 // Nothing here writes HTML: text goes in with createTextNode, links only when markdown.js's safeHref accepts the address.
 import { safeHref } from "./markdown.js";
@@ -13,8 +13,8 @@ const DEFAULT_MAX_TRIES = 5;
 const STATES = new Set(["indexed", "pending", "retrying", "failed", "removed", "removing"]);
 
 export const NO_OUTLINE_MESSAGE = "Open the extension once to send your bookmark list.";
-export const LABELS = { indexed: "in your knowledge", pending: "not processed yet", retrying: "will be tried again", failed: "failed to index", removed: "removed by you · stays in your browser", removing: "being removed" };
-export const FILTERS = [["all", "All"], ["indexed", "In your knowledge"], ["pending", "Not processed yet"], ["failed", "Failed to index"], ["removed", "Removed by you"]];
+export const LABELS = { indexed: "in your knowledge base", pending: "not processed yet", retrying: "will be tried again", failed: "failed to index", removed: "removed by you · stays in your browser", removing: "being removed" };
+export const FILTERS = [["all", "All"], ["indexed", "In your knowledge base"], ["pending", "Not processed yet"], ["failed", "Failed to index"], ["removed", "Removed by you"]];
 const REASON_PREFIX = "reason:";
 
 /** The server's reply in a form the page can trust, or null for something that is not an outline. `folders: null` = none sent yet. */
@@ -85,7 +85,7 @@ export function isSettling(folders) {
   return found.pending + found.retrying + found.removing > 0;
 }
 
-/** The addresses a "select all" and a "remove" may take: the bookmarks that are in the knowledge, each address once. */
+/** The addresses a "select all" and a "remove" may take: the bookmarks that are in the knowledge base, each address once. */
 export function selectableUrls(folders) {
   const found = new Set();
   const walk = (node) => {
@@ -96,14 +96,14 @@ export function selectableUrls(folders) {
   return [...found];
 }
 
-/** The selection after the list changed: only addresses that are still in the knowledge. A new Set. */
+/** The selection after the list changed: only addresses that are still in the knowledge base. A new Set. */
 export const pruneSelection = (selected, folders) => {
   const ok = new Set(selectableUrls(folders));
   return new Set([...selected].filter((url) => ok.has(url)));
 };
 
 export const removeLabel = (n) => `Remove selected (${n})`;
-export const confirmText = (n) => `Remove ${n} bookmark${n === 1 ? "" : "s"} from your knowledge? ${n === 1 ? "It stays" : "They stay"} in your browser; the extension will not send ${n === 1 ? "it" : "them"} again.`;
+export const confirmText = (n) => `Remove ${n} bookmark${n === 1 ? "" : "s"} from your knowledge base? ${n === 1 ? "It stays" : "They stay"} in your browser; the extension will not send ${n === 1 ? "it" : "them"} again.`;
 
 const fold = (text) => text.normalize("NFKC").toLocaleLowerCase();
 
@@ -195,7 +195,7 @@ function folderItem(node, doc, options, depth, path) {
   const found = counts(node);
   const here = path === "" ? node.name : `${path}\u0001${node.name}`;
   const heading = make(doc, "summary", {}, make(doc, "span", { class: "folder-name", dir: "auto" }, node.name.trim() || "(unnamed folder)"),
-    make(doc, "span", { class: "folder-count" }, found.unknown === found.total ? `${found.total}` : `${found.ready} of ${found.total} in your knowledge`));
+    make(doc, "span", { class: "folder-count" }, found.unknown === found.total ? `${found.total}` : `${found.ready} of ${found.total} in your knowledge base`));
   const inside = make(doc, "ul", { class: "inside" },
     ...node.folders.map((child) => folderItem(child, doc, options, depth + 1, here)),
     ...node.bookmarks.map((item) => bookmarkRow(item, doc, options.maxTries, options.selected)));
@@ -227,7 +227,7 @@ export function summaryLine(outline, now = Date.now()) {
   if (found.unknown === found.total && found.total) {
     parts.push("could not check which are indexed");
   } else if (found.total) {
-    parts.push(`${found.ready} in your knowledge`, `${found.pending} not processed yet`);
+    parts.push(`${found.ready} in your knowledge base`, `${found.pending} not processed yet`);
     const failing = found.failed + found.retrying;
     parts.push(`${failing} failed to index${found.retrying ? ` (${found.retrying} will be tried again)` : ""}`);
     if (found.removed + found.removing) parts.push(`${found.removed + found.removing} removed by you${found.removing ? ` (${found.removing} being removed)` : ""}`);
@@ -241,12 +241,12 @@ export function summaryLine(outline, now = Date.now()) {
   return parts.join(" · ");
 }
 
-/** The line under the welcome heading of an empty chat (11.278): how many bookmarks are in the knowledge, or why not. "" when the list could not be read. */
+/** The line under the welcome heading of an empty chat (11.278): how many bookmarks are in the knowledge base, or why not. "" when the list could not be read. */
 export function welcomeLine(outline) {
   if (!outline) return "";
   if (outline.folders === null) return NO_OUTLINE_MESSAGE;
   const found = summarize(outline.folders);
-  if (found.ready > 0) return `${found.ready} bookmark${found.ready === 1 ? " is" : "s are"} in your knowledge.`;
-  if (found.total > 0) return "None of your bookmarks are in your knowledge yet.";
+  if (found.ready > 0) return `${found.ready} bookmark${found.ready === 1 ? " is" : "s are"} in your knowledge base.`;
+  if (found.total > 0) return "None of your bookmarks are in your knowledge base yet.";
   return "Your bookmark list is empty.";
 }

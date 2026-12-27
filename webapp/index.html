@@ -26,7 +26,7 @@
         <button id="sidebar-collapse" type="button" class="icon-button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-controls="sidebar" data-icon="panel"></button>
       </div>
       <button id="new-chat" type="button" class="nav-button primary" data-icon="plus">New chat</button>
-      <nav class="nav" aria-label="Your knowledge">
+      <nav class="nav" aria-label="Your knowledge base">
         <button id="show-bookmarks" type="button" class="nav-button" data-icon="bookmark">My bookmarks</button>
         <button id="show-files" type="button" class="nav-button" data-icon="file">My files</button>
       </nav>
@@ -64,7 +64,7 @@
         </div>
         <p>This deletes, for good:</p>
         <ul>
-          <li>every page in your knowledge (your indexed bookmarks) and every PDF you uploaded;</li>
+          <li>every page in your knowledge base (your indexed bookmarks) and every PDF you uploaded;</li>
           <li>all your chats;</li>
           <li>your login.</li>
         </ul>
@@ -97,7 +97,7 @@
           <button id="cancel-remove" type="button" class="small">Cancel</button>
         </p>
         <div id="bookmarks-body" class="bookmarks-body"></div>
-        <p class="footnote">These are the bookmarks the answers are built from: all of yours except the folders and sites you excluded in the extension. Tick a bookmark that is in your knowledge to remove it from there; it stays in your browser and the extension will not send it again (to bring it back, delete the bookmark in the browser and add it again). Uploaded PDFs are under “My files”. “Not processed yet” means the page has not been tried even once. Pages that failed before reasons were recorded also show as “not processed yet” until the extension’s “Retry pages not indexed” sends them again.</p>
+        <p class="footnote">These are the bookmarks the answers are built from: all of yours except the folders and sites you excluded in the extension. Tick a bookmark that is in your knowledge base to remove it from there; it stays in your browser and the extension will not send it again (to bring it back, delete the bookmark in the browser and add it again). Uploaded PDFs are under “My files”. “Not processed yet” means the page has not been tried even once. Pages that failed before reasons were recorded also show as “not processed yet” until the extension’s “Retry pages not indexed” sends them again.</p>
       </section>
       <section id="files-panel" class="bookmarks-panel files-panel" aria-labelledby="files-title" hidden>
         <div class="panel-head">
@@ -131,7 +131,7 @@
           <button id="cancel-delete" type="button" class="small">Cancel</button>
         </p>
         <div id="files-body" class="bookmarks-body"></div>
-        <p class="footnote">Only PDF files, up to 25 MB each, 100 at a time and 200 in all. A folder is uploaded only if every file in it is a PDF (system files like .DS_Store are ignored). The file itself is not kept: its text is added to your knowledge and the name stays here so you can find it. Deleting a file removes it from your knowledge in the background.</p>
+        <p class="footnote">Only PDF files, up to 25 MB each, 100 at a time and 200 in all. A folder is uploaded only if every file in it is a PDF (system files like .DS_Store are ignored). The file itself is not kept: its text is added to your knowledge base and the name stays here so you can find it. Deleting a file removes it from your knowledge base in the background.</p>
       </section>
       <div id="messages" class="messages" role="log" aria-live="polite"></div>
       <div id="banner" class="banner" role="alert" hidden></div>

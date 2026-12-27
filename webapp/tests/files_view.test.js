@@ -4,7 +4,7 @@ import test from "node:test";
 
 import {
   batches, buildFileList, checkSelection, confirmText, counts, deleteLabel, displayName, extensionOf, formatSize, isJunk, isSettling, noticeText, NOT_NAMED, pruneSelection,
-  readFiles, reasonText, selectableIds, sourceLabel, sourceSite, summaryLine, MAX_FILE_BYTES,
+  readFiles, reasonText, selectableIds, sourceLabel, sourceSite, summaryLine, welcomeFilesLine, MAX_FILE_BYTES,
 } from "../files_view.js";
 import { elements, fakeDocument, textOf } from "./fake_dom.js";
 
@@ -187,12 +187,12 @@ test("counts, the settling test and the summary line", () => {
   assert.equal(isSettling(empty.files), false);
   const some = readFiles({ files: [wire(1), wire(2), wire(3, { state: "waiting" }), wire(4, { state: "failed", reason: "r" }), wire(5, { state: "retrying", reason: "r", tries: 2 }), wire(6, { state: "removing" })] });
   assert.deepEqual(counts(some.files), { total: 6, indexed: 2, waiting: 1, retrying: 1, failed: 1, removing: 1, unknown: 0 });
-  assert.equal(summaryLine(some), "6 files (at most 200) · 2 in your knowledge · 1 waiting to be indexed · 2 failed to index (1 will be tried again) · 1 being removed");
+  assert.equal(summaryLine(some), "6 files (at most 200) · 2 in your knowledge base · 1 waiting to be indexed · 2 failed to index (1 will be tried again) · 1 being removed");
   assert.equal(isSettling(some.files), true);
   const done = readFiles({ files: [wire(1), wire(2, { state: "failed", reason: "r" })] });
   assert.equal(isSettling(done.files), false);
-  assert.equal(summaryLine(done), "2 files (at most 200) · 1 in your knowledge · 0 waiting to be indexed · 1 failed to index");
-  assert.equal(summaryLine(readFiles({ files: [wire(1)] })), "1 file (at most 200) · 1 in your knowledge · 0 waiting to be indexed · 0 failed to index");
+  assert.equal(summaryLine(done), "2 files (at most 200) · 1 in your knowledge base · 0 waiting to be indexed · 1 failed to index");
+  assert.equal(summaryLine(readFiles({ files: [wire(1)] })), "1 file (at most 200) · 1 in your knowledge base · 0 waiting to be indexed · 0 failed to index");
   const odd = readFiles({ files: [wire(1, { state: "mystery" })] });
   assert.match(summaryLine(odd), /1 with a state that could not be read/);
   assert.equal(isSettling(odd.files), false);
@@ -229,7 +229,7 @@ test("each file is a row with a checkbox, its name, size, badge, reason and titl
   const first = textOf(rows[0]);
   assert.match(first, /f1\.pdf/);
   assert.match(first, /2 KB/);
-  assert.match(first, /in your knowledge/);
+  assert.match(first, /in your knowledge base/);
   assert.match(first, /Raft notes/);
   assert.match(textOf(rows[1]), /failed to index.*not a PDF/);
   assert.match(textOf(rows[2]), /will be tried again.*attempt 3 of 5/);
@@ -264,8 +264,8 @@ test("a selection loses the ids that left the list or started being removed, and
 test("the delete button and the question say how many, in the singular and the plural", () => {
   assert.equal(deleteLabel(0), "Delete selected (0)");
   assert.equal(deleteLabel(12), "Delete selected (12)");
-  assert.equal(confirmText(1), "Delete 1 file? It will be removed from your knowledge.");
-  assert.equal(confirmText(3), "Delete 3 files? They will be removed from your knowledge.");
+  assert.equal(confirmText(1), "Delete 1 file? It will be removed from your knowledge base.");
+  assert.equal(confirmText(3), "Delete 3 files? They will be removed from your knowledge base.");
 });
 
 test("removals go in groups of at most 100, in order, and nothing is lost or repeated", () => {
@@ -302,4 +302,13 @@ test("the site after a source title is the host without www, and empty where it 
   assert.equal(sourceSite({ url: "javascript:alert(1)", title: "x" }), "");
   assert.equal(sourceSite({ url: "not a url", title: "x" }), "");
   assert.equal(sourceSite(null), "");
+});
+
+test("the welcome line counts the uploaded files that are in the knowledge base, and says so when none are or none were uploaded", () => {
+  const list = (...states) => ({ maxFiles: 200, maxTries: 5, truncated: false, files: states.map((state) => ({ state })) });
+  assert.equal(welcomeFilesLine(list("indexed", "indexed", "waiting")), "2 files are in your knowledge base.");
+  assert.equal(welcomeFilesLine(list("indexed")), "1 file is in your knowledge base.");
+  assert.equal(welcomeFilesLine(list("waiting", "failed")), "None of your files are in your knowledge base yet.");
+  assert.equal(welcomeFilesLine(list()), "You have not uploaded any files.");
+  assert.equal(welcomeFilesLine(null), "");
 });

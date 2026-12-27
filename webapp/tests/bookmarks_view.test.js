@@ -103,7 +103,7 @@ test("the reasons are grouped and counted, most common first, and the filter lis
     { reason: `will be tried again: ${OFFLINE}`, count: 1 },
   ]);
   assert.deepEqual(filterChoices(many).map((c) => [c.label, c.group]), [
-    ["All (9)", ""], ["In your knowledge (1)", ""], ["Not processed yet (1)", ""], ["Failed to index (7)", ""],
+    ["All (9)", ""], ["In your knowledge base (1)", ""], ["Not processed yet (1)", ""], ["Failed to index (7)", ""],
     ["the site turned the worker away (3)", "Why it failed"], [`${THIN} (2)`, "Why it failed"], ["no reason was recorded (1)", "Why it failed"],
     [`will be tried again: ${OFFLINE} (1)`, "Why it failed"],
   ]);
@@ -135,7 +135,7 @@ test("the tree has a collapsible folder for each folder, the top ones open, name
   assert.deepEqual(details.map((d) => "open" in d.attributes), [true, false, false, true]);
   assert.equal(found.filter((e) => e.tag === "summary").length, 4);
   const text = textOf(built);
-  for (const expected of ["Bookmarks bar", "1 of 3 in your knowledge", "Reading", "Deep", "Bloom filter", "Café ☕ München", "Other bookmarks", THIN, `${OFFLINE} (attempt 2 of 5)`]) assert.ok(text.includes(expected), expected);
+  for (const expected of ["Bookmarks bar", "1 of 3 in your knowledge base", "Reading", "Deep", "Bloom filter", "Café ☕ München", "Other bookmarks", THIN, `${OFFLINE} (attempt 2 of 5)`]) assert.ok(text.includes(expected), expected);
   assert.equal(found.filter((e) => e.tag === "li" && e.attributes.class === "bookmark").length, 6);
   const badges = (state) => found.filter((e) => e.tag === "span" && e.attributes.class === `badge ${state}`);
   assert.deepEqual(["indexed", "pending", "retrying", "failed"].map((state) => badges(state).length), [2, 1, 1, 1]);
@@ -172,7 +172,7 @@ test("hostile names, addresses and reasons stay text: no element, no script addr
     ] }] }).folders;
   const built = buildTree(hostile, { doc: fakeDocument });
   const found = elements(built);
-  assert.deepEqual([...new Set(found.map((e) => e.tag))].sort(), ["a", "details", "input", "li", "span", "summary", "ul"]);  // the input is the checkbox of a bookmark that is in the knowledge
+  assert.deepEqual([...new Set(found.map((e) => e.tag))].sort(), ["a", "details", "input", "li", "span", "summary", "ul"]);  // the input is the checkbox of a bookmark that is in the knowledge base
   const links = found.filter((e) => e.tag === "a").map((e) => e.attributes.href);
   assert.equal(links.length, 1); // only the safe http(s) address became a link
   assert.match(links[0], /^https:\/\/a\.example\//);
@@ -184,9 +184,9 @@ test("hostile names, addresses and reasons stay text: no element, no script addr
 
 test("the line above the list has the three counters, then what could not be checked, and when the list was sent", () => {
   const now = Date.parse("2026-12-24T10:05:00Z");
-  assert.equal(summaryLine(REPLY, now), "6 bookmarks · 2 in your knowledge · 1 not processed yet · 2 failed to index (1 will be tried again) · 1 could not be checked · list sent by the extension 5 min ago");
+  assert.equal(summaryLine(REPLY, now), "6 bookmarks · 2 in your knowledge base · 1 not processed yet · 2 failed to index (1 will be tried again) · 1 could not be checked · list sent by the extension 5 min ago");
   const settled = { updated: "2026-12-24T09:00:00Z", folders: [folder("A", [], [item("a", "https://a.example/"), item("b", "https://b.example/")])] };
-  assert.equal(summaryLine(settled, now), "2 bookmarks · 2 in your knowledge · 0 not processed yet · 0 failed to index · list sent by the extension 1 h ago"); // the counters are always there
+  assert.equal(summaryLine(settled, now), "2 bookmarks · 2 in your knowledge base · 0 not processed yet · 0 failed to index · list sent by the extension 1 h ago"); // the counters are always there
   const unknown = { updated: null, truncated: false, folders: [folder("A", [], [item("x", "https://a.example/", null)])] };
   assert.equal(summaryLine(unknown, now), "1 bookmark · could not check which are indexed");
   assert.equal(summaryLine({ updated: "2026-12-22T10:00:00Z", folders: [] }, now), "0 bookmarks · list sent by the extension 2 d ago");
@@ -210,7 +210,7 @@ test("the request is a GET of /outline with the token and fails with the server'
   await assert.rejects(getOutline("bad", { fetchFn: refused, base: "https://api.example" }), (error) => error.status === 401 && error.message === "unknown token");
 });
 
-// ---- removing bookmarks from the knowledge (11.202) ----
+// ---- removing bookmarks from the knowledge base (11.202) ----
 
 const REMOVAL = [folder("Bar", [folder("Inner", [], [item("Deep", "https://deep.example/")])], [
   item("In", "https://in.example/"), item("Again", "https://in.example/"), item("Pending", "https://p.example/", "pending"), item("Going", "https://going.example/", "removing"),
@@ -236,14 +236,14 @@ test("a page being removed keeps the list refreshing by itself, a removed one do
   assert.equal(isSettling([folder("a", [], [item("x", "https://x.example/", "removed")])]), false);
 });
 
-test("only bookmarks that are in the knowledge can be selected, each address once, and a selection loses what left the knowledge", () => {
+test("only bookmarks that are in the knowledge base can be selected, each address once, and a selection loses what left the knowledge base", () => {
   assert.deepEqual(selectableUrls(REMOVAL).sort(), ["https://deep.example/", "https://in.example/"]);
   const picked = new Set(["https://in.example/", "https://going.example/", "https://gone.example/", "https://nowhere.example/"]);
   assert.deepEqual([...pruneSelection(picked, REMOVAL)], ["https://in.example/"]);
   assert.equal(picked.size, 4);  // the old selection is not changed
 });
 
-test("a bookmark in the knowledge gets a checkbox with its address, the others none; a chosen one is checked", () => {
+test("a bookmark in the knowledge base gets a checkbox with its address, the others none; a chosen one is checked", () => {
   const built = buildTree(REMOVAL, { doc: fakeDocument, open: true, selected: new Set(["https://in.example/"]) });
   const rows = elements(built).filter((e) => e.tag === "li" && e.attributes.class === "bookmark");
   const boxes = elements(built).filter((e) => e.tag === "input");
@@ -265,16 +265,16 @@ test("a hostile title is the label of its checkbox as text only", () => {
 test("the button and the question say how many, in the singular and the plural", () => {
   assert.equal(removeLabel(0), "Remove selected (0)");
   assert.equal(removeLabel(12), "Remove selected (12)");
-  assert.equal(confirmText(1), "Remove 1 bookmark from your knowledge? It stays in your browser; the extension will not send it again.");
-  assert.equal(confirmText(3), "Remove 3 bookmarks from your knowledge? They stay in your browser; the extension will not send them again.");
+  assert.equal(confirmText(1), "Remove 1 bookmark from your knowledge base? It stays in your browser; the extension will not send it again.");
+  assert.equal(confirmText(3), "Remove 3 bookmarks from your knowledge base? They stay in your browser; the extension will not send them again.");
 });
 
-test("the welcome line says how many bookmarks are in the knowledge, or why none, or nothing when the list could not be read", () => {
+test("the welcome line says how many bookmarks are in the knowledge base, or why none, or nothing when the list could not be read", () => {
   const item = (state) => ({ title: "t", url: "https://e.example/" + state, state, reason: "", tries: null });
   const outline = (...states) => ({ updated: null, truncated: false, maxTries: 3, folders: [{ name: "F", folders: [], bookmarks: states.map(item) }] });
-  assert.equal(welcomeLine(outline("indexed", "indexed", "pending")), "2 bookmarks are in your knowledge.");
-  assert.equal(welcomeLine(outline("indexed")), "1 bookmark is in your knowledge.");
-  assert.equal(welcomeLine(outline("pending", "failed")), "None of your bookmarks are in your knowledge yet.");
+  assert.equal(welcomeLine(outline("indexed", "indexed", "pending")), "2 bookmarks are in your knowledge base.");
+  assert.equal(welcomeLine(outline("indexed")), "1 bookmark is in your knowledge base.");
+  assert.equal(welcomeLine(outline("pending", "failed")), "None of your bookmarks are in your knowledge base yet.");
   assert.equal(welcomeLine(outline()), "Your bookmark list is empty.");
   assert.equal(welcomeLine({ updated: null, truncated: false, maxTries: 3, folders: null }), "Open the extension once to send your bookmark list.");
   assert.equal(welcomeLine(null), "");

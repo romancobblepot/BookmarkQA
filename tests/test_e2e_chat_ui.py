@@ -43,11 +43,12 @@ def open_first_chat(page):
     expect(page.locator(".answer-body")).to_be_visible()
 
 
-def test_an_empty_chat_welcomes_with_the_number_of_bookmarks_in_the_knowledge_and_a_way_to_the_list(page):
+def test_an_empty_chat_welcomes_with_the_number_of_bookmarks_and_files_in_the_knowledge_base_and_a_way_to_both_lists(page):
     welcome = page.locator(".welcome")
     expect(welcome).to_be_visible()  # the page opens on an empty chat
     expect(welcome).to_contain_text("Ask about your bookmarks")
-    expect(welcome).to_contain_text("3 bookmarks are in your knowledge.")  # the preview's list has 3 indexed
+    expect(welcome).to_contain_text("3 bookmarks are in your knowledge base.")  # the preview's list has 3 indexed
+    expect(welcome).to_contain_text("1 file is in your knowledge base.")  # and 2 uploaded files, one of them still waiting
     open_first_chat(page)
     expect(page.locator(".welcome")).to_have_count(0)  # an open chat has no welcome
     page.click("#new-chat")
@@ -56,6 +57,10 @@ def test_an_empty_chat_welcomes_with_the_number_of_bookmarks_in_the_knowledge_an
     expect(page.locator("#bookmarks-panel")).to_be_visible()
     page.click("#close-bookmarks")
     expect(page.locator(".welcome")).to_be_visible()  # back on the empty chat
+    page.get_by_role("button", name="Open My files").click()
+    expect(page.locator("#files-panel")).to_be_visible()
+    page.click("#close-files")
+    expect(page.locator(".welcome")).to_be_visible()
 
 
 def test_the_copy_button_puts_the_answer_with_its_page_links_on_the_clipboard_and_shows_a_tick(page):

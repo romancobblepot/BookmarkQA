@@ -8,7 +8,7 @@ import {
   buildTree, confirmText as removeConfirmText, filterChoices, filterOutline, filterState, isSettling, NO_OUTLINE_MESSAGE, pruneSelection as pruneBookmarks, readOutline, removeLabel, selectableUrls,
   summaryLine, welcomeLine } from "./bookmarks_view.js";
 import {
-  buildFileList, checkSelection, confirmText, deleteLabel, isSettling as filesSettling, noticeText, pruneSelection, readFiles, selectableIds, sourceLabel, summaryLine as filesSummaryLine, sourceSite } from "./files_view.js";
+  buildFileList, checkSelection, confirmText, deleteLabel, isSettling as filesSettling, noticeText, pruneSelection, readFiles, selectableIds, sourceLabel, summaryLine as filesSummaryLine, sourceSite, welcomeFilesLine } from "./files_view.js";
 import { MAX_MESSAGE_CHARS, TOKEN_MARGIN_MS } from "./config.js";
 import { clampSidebarWidth, SIDEBAR, splitPinned } from "./chats_view.js";
 import { render } from "./dom.js";
@@ -220,7 +220,7 @@ async function removeSelectedBookmarks() {
   $("bookmarks-confirm").hidden = true;
   try {
     await removePages(state.token, urls);
-    bookmarksNotice(`Removing ${urls.length} bookmark${urls.length === 1 ? "" : "s"} from your knowledge. ${urls.length === 1 ? "It stays" : "They stay"} in your browser.`);
+    bookmarksNotice(`Removing ${urls.length} bookmark${urls.length === 1 ? "" : "s"} from your knowledge base. ${urls.length === 1 ? "It stays" : "They stay"} in your browser.`);
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) return tokenExpired();
     bookmarksNotice(`Not everything could be removed: ${error.message}. The list shows what is left.`);
@@ -259,6 +259,7 @@ function closeFiles() {
   clearTimeout(filesTimer);
   $("files-panel").hidden = true;
   document.querySelector(".main").classList.remove("showing-files");
+  drawWelcome();
   $("input").focus();
 }
 
@@ -729,20 +730,23 @@ async function copyAnswer(text, node) {
   setTimeout(() => { node.replaceChildren(icon("copy")); node.setAttribute("aria-label", "Copy answer"); node.title = "Copy answer"; }, 1800);
 }
 
-/** The welcome of an empty chat: what to ask, how much is in the knowledge and a way to My bookmarks (C4). Redrawn whenever the chat is empty again. */
+/** The welcome of an empty chat: what to ask, how much is in the knowledge base and a way to My bookmarks and My files (C4). Redrawn whenever the chat is empty again. */
 function drawWelcome() {
   const box = $("messages");
   box.querySelector(".welcome")?.remove();
   if (state.sessionId !== null || state.sending || box.querySelector(".turn")) return;
-  const line = welcomeLine(state.outline);
-  box.append(el("div", { class: "welcome" }, el("h2", { text: "Ask about your bookmarks" }), ...(line ? [el("p", { text: line })] : []),
-    button("Open My bookmarks", openBookmarks, "welcome-link")));
+  const lines = [welcomeLine(state.outline), welcomeFilesLine(state.files)].filter(Boolean);
+  box.append(el("div", { class: "welcome" }, el("h2", { text: "Ask about your bookmarks" }), ...lines.map((line) => el("p", { text: line })),
+    el("div", { class: "welcome-links" }, button("Open My bookmarks", openBookmarks, "welcome-link"), button("Open My files", openFiles, "welcome-link"))));
 }
 
-/** The bookmark list for the welcome line only: one quiet request at sign-in; a failure just leaves the line out (the bookmarks view has its own loading). */
+/** The bookmark list and the file list for the welcome lines only: quiet requests at sign-in; a failure just leaves that line out (the views have their own loading). */
 async function loadOutlineQuiet() {
   if (!tokenOk()) return;
-  try { state.outline = readOutline(await getOutline(state.token)); } catch { return; }
+  await Promise.all([
+    getOutline(state.token).then((reply) => { state.outline = readOutline(reply); }).catch(() => {}),
+    getFiles(state.token).then((reply) => { state.files = readFiles(reply); }).catch(() => {}),
+  ]);
   drawWelcome();
 }
 

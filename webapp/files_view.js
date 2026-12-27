@@ -19,7 +19,7 @@ const MAX_LISTED = 1000;
 const MAX_TEXT = 200;
 const JUNK = new Set([".ds_store", "thumbs.db", "desktop.ini"]);
 const STATES = new Set(["waiting", "retrying", "indexed", "failed", "removing"]);
-export const LABELS = { waiting: "waiting to be indexed", retrying: "will be tried again", indexed: "in your knowledge", failed: "failed to index", removing: "being removed" };
+export const LABELS = { waiting: "waiting to be indexed", retrying: "will be tried again", indexed: "in your knowledge base", failed: "failed to index", removing: "being removed" };
 
 /** A file the operating system adds by itself to a folder. */
 export const isJunk = (name) => JUNK.has(name.toLowerCase()) || name.startsWith("._");
@@ -115,6 +115,15 @@ export function counts(files) {
   return found;
 }
 
+/** The line under the welcome heading of an empty chat: how many uploaded files are in the knowledge base. "" when the list could not be read. */
+export function welcomeFilesLine(list) {
+  if (!list) return "";
+  const found = counts(list.files);
+  if (found.indexed > 0) return `${found.indexed} file${found.indexed === 1 ? " is" : "s are"} in your knowledge base.`;
+  if (found.total > 0) return "None of your files are in your knowledge base yet.";
+  return "You have not uploaded any files.";
+}
+
 /** True while something is still going to change by itself: a file being indexed, waiting for a retry or being removed. */
 export const isSettling = (files) => files.some((item) => item.state === "waiting" || item.state === "retrying" || item.state === "removing");
 
@@ -123,7 +132,7 @@ export function summaryLine(list) {
   const found = counts(list.files);
   if (!found.total) return `No files yet. You can have at most ${list.maxFiles}.`;
   const failing = found.failed + found.retrying;
-  const parts = [`${plural(found.total, "file")} (at most ${list.maxFiles})`, `${found.indexed} in your knowledge`, `${found.waiting} waiting to be indexed`,
+  const parts = [`${plural(found.total, "file")} (at most ${list.maxFiles})`, `${found.indexed} in your knowledge base`, `${found.waiting} waiting to be indexed`,
     `${failing} failed to index${found.retrying ? ` (${found.retrying} will be tried again)` : ""}`];
   if (found.removing) parts.push(`${found.removing} being removed`);
   if (found.unknown) parts.push(`${found.unknown} with a state that could not be read`);
@@ -190,7 +199,7 @@ export function buildFileList(list, { doc = document, selected = new Set() } = {
 }
 
 export const deleteLabel = (n) => `Delete selected (${n})`;
-export const confirmText = (n) => `Delete ${plural(n, "file")}? ${n === 1 ? "It" : "They"} will be removed from your knowledge.`;
+export const confirmText = (n) => `Delete ${plural(n, "file")}? ${n === 1 ? "It" : "They"} will be removed from your knowledge base.`;
 
 /** The ids in groups of at most `size`, for the removal calls. */
 export function batches(ids, size = REMOVE_BATCH) {

@@ -296,7 +296,7 @@ test("a name that is missing is sent as an empty header, never as the word undef
   await done;
 });
 
-// ---- removing bookmarks from the knowledge (11.202) ----
+// ---- removing bookmarks from the knowledge base (11.202) ----
 
 test("removing bookmarks posts the addresses with keep_removed, 100 at a time, and adds up what was queued", async () => {
   const urls = Array.from({ length: 230 }, (_, n) => `https://a.example/${n}`);

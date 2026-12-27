@@ -97,8 +97,9 @@ body.resizing { cursor: col-resize; user-select: none; }
 .source-site { color: var(--muted); }
 .welcome { max-width: 520px; margin: 14vh auto 0; text-align: center; }
 .welcome h2 { font-size: 1.6em; font-weight: 600; margin: 0 0 6px; }
-.welcome p { color: var(--muted); margin: 0 0 18px; }
+.welcome p { color: var(--muted); margin: 0 0 6px; }
 .welcome-link { border-radius: 999px; padding: 7px 18px; }
+.welcome-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
 .sources { margin-top: 14px; font-size: 13px; line-height: 1.5; }
 .sources-title { color: var(--muted); font-weight: 600; font-size: 12px; }
 .sources ul, .sources ol { margin: 2px 0 0; padding-left: 24px; }

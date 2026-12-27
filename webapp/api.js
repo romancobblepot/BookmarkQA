@@ -107,13 +107,13 @@ export const getUsage = (token, options = {}) => request("GET", "/usage", { toke
 
 export const deleteSession = (token, id, options = {}) => request("DELETE", `/chat/sessions/${encode(id)}`, { token, ...options });
 
-/** `GET /outline`: the folders and bookmark names the extension sent, each marked in the knowledge or not (11.194; read it with bookmarks_view.js readOutline). */
+/** `GET /outline`: the folders and bookmark names the extension sent, each marked in the knowledge base or not (11.194; read it with bookmarks_view.js readOutline). */
 export const getOutline = (token, options = {}) => request("GET", "/outline", { token, ...options });
 
 /** `GET /files`: the files the user uploaded and where each one is (11.200; read it with files_view.js readFiles). */
 export const getFiles = (token, options = {}) => request("GET", "/files", { token, ...options });
 
-/** Remove uploaded files from the knowledge: `POST /bookmarks/remove` with `upload://<id>` addresses, 100 at a time (the server's limit). Resolves with how many removals were queued; if a
+/** Remove uploaded files from the knowledge base: `POST /bookmarks/remove` with `upload://<id>` addresses, 100 at a time (the server's limit). Resolves with how many removals were queued; if a
  *  later group fails, the earlier ones are queued already, so the page should ask for the list again. The file worker does the removing; the list shows "being removed" until it has. */
 export async function removeFiles(token, ids, options = {}) {
   let queued = 0;
@@ -130,7 +130,7 @@ export function deleteAccount(token, confirm, options = {}) {
   return request("POST", "/account/delete", { token, body: { confirm }, ...options });
 }
 
-/** Remove bookmarked pages from the knowledge (11.202): `POST /bookmarks/remove` with the addresses and `keep_removed: true` (the server remembers that the person removed them,
+/** Remove bookmarked pages from the knowledge base (11.202): `POST /bookmarks/remove` with the addresses and `keep_removed: true` (the server remembers that the person removed them,
  *  so the extension does not send them again), 100 at a time. Resolves with how many removals were queued; if a later group fails the earlier ones are queued already. */
 export async function removePages(token, urls, options = {}) {
   let queued = 0;
