@@ -13,8 +13,8 @@ button.small { font-size: 13px; padding: 2px 8px; color: var(--muted); }
 
 .sign-in { max-width: 360px; margin: 18vh auto; text-align: center; }
 
-.app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
-.sidebar { border-right: 1px solid var(--line); background: var(--soft); padding: 10px; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.app { display: grid; grid-template-columns: var(--sidebar-width, 280px) 1fr; height: 100vh; }
+.sidebar { position: relative; border-right: 1px solid var(--line); background: var(--soft); padding: 10px; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
 .icon { width: 18px; height: 18px; flex: none; }
 .nav-button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 8px; color: var(--ink); }
 .nav-button:hover { background: var(--hover); }
@@ -32,10 +32,10 @@ button.small { font-size: 13px; padding: 2px 8px; color: var(--muted); }
 .session:hover { background: var(--hover); }
 .session.active { background: var(--active); }
 .session .open { flex: 1; min-width: 0; text-align: left; border: 0; background: none; padding: 7px 10px; border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.session .actions { display: none; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); gap: 2px; padding-left: 18px; background: linear-gradient(to right, transparent, var(--hover) 18px); }
+.session .actions { display: none; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); padding-left: 18px; background: linear-gradient(to right, transparent, var(--hover) 18px); }
 .session.active .actions { background: linear-gradient(to right, transparent, var(--active) 18px); }
-.session:hover .actions, .session:focus-within .actions, .session.active .actions { display: flex; }
-@media (hover: none) { .session .actions { display: flex; } }  /* a touch screen has no hover: the icons stay visible */
+.session:hover .actions, .session:focus-within .actions, .session.active .actions, .session.menu-open .actions { display: flex; }
+@media (hover: none) { .session .actions { display: flex; } }  /* a touch screen has no hover: the dots stay visible */
 .icon-button { display: inline-flex; border: 0; background: none; padding: 4px; border-radius: 6px; color: var(--muted); }
 .icon-button:hover { background: var(--press); color: var(--ink); }
 .icon-button.danger-icon:hover { color: var(--bad); }
@@ -47,6 +47,10 @@ button.small { font-size: 13px; padding: 2px 8px; color: var(--muted); }
 .menu { position: absolute; bottom: calc(100% - 2px); left: 0; right: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, .14); padding: 4px; z-index: 5; }
 .menu .danger-item { color: var(--bad); }
 .menu .danger-item:hover { background: var(--bad-bg); }
+.session-menu { position: fixed; z-index: 20; min-width: 170px; right: auto; bottom: auto; }  /* placed next to the dots by app.js */
+.sidebar-resizer { position: absolute; top: 0; right: -3px; width: 7px; height: 100%; cursor: col-resize; z-index: 6; }
+.sidebar-resizer:hover, .sidebar-resizer:focus-visible, body.resizing .sidebar-resizer { background: var(--accent); opacity: .35; }
+body.resizing { cursor: col-resize; user-select: none; }
 
 .main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .messages { flex: 1; overflow-y: auto; padding: 16px 20px; }
@@ -135,6 +139,7 @@ button.small { font-size: 13px; padding: 2px 8px; color: var(--muted); }
 .badge.up-failed, .badge.up-refused { color: #9b1c1c; background: #fde8e8; }
 
 @media (max-width: 700px) {
+  .sidebar-resizer { display: none; }
   .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .sidebar { max-height: 38vh; border-right: 0; border-bottom: 1px solid var(--line); }
 }

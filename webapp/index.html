@@ -18,6 +18,7 @@
 
   <div id="app" class="app" hidden>
     <aside class="sidebar">
+      <div id="sidebar-resizer" class="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="Resize the sidebar" tabindex="0"></div>
       <button id="new-chat" type="button" class="nav-button primary" data-icon="plus">New chat</button>
       <nav class="nav" aria-label="Your knowledge">
         <button id="show-bookmarks" type="button" class="nav-button" data-icon="bookmark">My bookmarks</button>
@@ -124,6 +125,8 @@
       </form>
     </main>
   </div>
+
+  <div id="session-menu" class="menu session-menu" role="menu" aria-label="Chat options" hidden></div>
 
   <script type="module" src="app.js"></script>
 </body>

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { groupLabel, groupSessions } from "../chats_view.js";
+import { clampSidebarWidth, groupLabel, groupSessions, SIDEBAR } from "../chats_view.js";
 
 const NOON = new Date(2026, 11, 27, 12, 0, 0).getTime();  // 27 December 2026, 12:00 local time
 const at = (daysAgo, hour = 9) => new Date(2026, 11, 27 - daysAgo, hour, 0, 0).toISOString();
@@ -30,4 +30,16 @@ test("the groups keep the server's order, newest first, and only the headings in
   assert.deepEqual(groups.map((group) => [group.label, group.items.map((item) => item.session_id)]), [["Today", ["a", "b"]], ["Yesterday", ["c"]], ["Older", ["d"]]]);
   assert.deepEqual(groupSessions([], NOON), []);
   assert.deepEqual(groupSessions(undefined, NOON), []);
+});
+
+test("the sidebar width stays between 220 and 520 pixels and at most half of the window, and a bad value gives the default", () => {
+  assert.equal(clampSidebarWidth(300, 1280), 300);
+  assert.equal(clampSidebarWidth(100, 1280), SIDEBAR.min);
+  assert.equal(clampSidebarWidth(900, 1920), SIDEBAR.max);
+  assert.equal(clampSidebarWidth(900, 800), 400);  // half of a narrow window
+  assert.equal(clampSidebarWidth(300, 300), 220);  // a tiny window: the minimum wins
+  assert.equal(clampSidebarWidth(280.6, 1280), 281);
+  assert.equal(clampSidebarWidth("abc"), SIDEBAR.default);
+  assert.equal(clampSidebarWidth(null), SIDEBAR.min);  // null counts as the number 0: the minimum
+  assert.equal(clampSidebarWidth(undefined), SIDEBAR.default);
 });

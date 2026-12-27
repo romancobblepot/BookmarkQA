@@ -219,7 +219,19 @@ def screen_menu(page):
     open_account_menu(page)
 
 
-SCREENS = {"chat": screen_chat, "bookmarks": screen_bookmarks, "files": screen_files, "account": screen_account, "menu": screen_menu, "empty": lambda page: None}
+def screen_rowmenu(page):
+    page.locator(".session").nth(1).hover()
+    page.locator(".session").nth(1).get_by_role("button", name="Chat options").click()
+    page.wait_for_selector("#session-menu:not([hidden])")
+
+
+def screen_wide(page):
+    page.focus("#sidebar-resizer")
+    for _ in range(6):
+        page.keyboard.press("ArrowRight")
+
+
+SCREENS = {"chat": screen_chat, "rowmenu": screen_rowmenu, "wide": screen_wide, "bookmarks": screen_bookmarks, "files": screen_files, "account": screen_account, "menu": screen_menu, "empty": lambda page: None}
 SIZES = {"desktop": {"width": 1280, "height": 800}, "phone": {"width": 390, "height": 844}}
 
 

@@ -2,6 +2,8 @@
 // is not touched: the look comes from style.css (`.icon`). Every icon is decoration: the button that holds it carries the label (aria-label and title).
 const NS = "http://www.w3.org/2000/svg";
 
+const WIDTH = { dots: "3.5" };  // stroke width where it is not the default 2
+
 const PATHS = {
   plus: ["M12 5v14", "M5 12h14"],
   bookmark: ["M6 3h12v18l-6-4-6 4z"],
@@ -12,13 +14,14 @@ const PATHS = {
   trash: ["M4 7h16", "M10 11v6", "M14 11v6", "M6 7l1 13h10l1-13", "M9 7V4h6v3"],
   user: ["M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M4 21c0-4 4-6 8-6s8 2 8 6"],
   chevron: ["M6 15l6-6 6 6"],
+  dots: ["M5 12h.01", "M12 12h.01", "M19 12h.01"],
   logout: ["M9 21H5V3h4", "M16 17l5-5-5-5", "M21 12H9"],
 };
 
 /** The SVG element for `name` (a key of PATHS); an unknown name gives an empty icon, so a typo shows as a gap and not as an error. */
 export function icon(name) {
   const svg = document.createElementNS(NS, "svg");
-  for (const [key, value] of Object.entries({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", class: "icon" })) {
+  for (const [key, value] of Object.entries({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": WIDTH[name] ?? "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", class: "icon" })) {
     svg.setAttribute(key, value);
   }
   for (const d of PATHS[name] ?? []) {

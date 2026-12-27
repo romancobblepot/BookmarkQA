@@ -29,3 +29,12 @@ export function groupSessions(sessions, now = Date.now()) {
   }
   return groups;
 }
+
+/** The sidebar's width in pixels: the default 280, never under 220, never over 520 or half of the window. A value that is not a number gives the default. */
+export const SIDEBAR = { min: 220, max: 520, default: 280 };
+export function clampSidebarWidth(value, viewport = Infinity) {
+  const wanted = Number(value);
+  if (!Number.isFinite(wanted)) return SIDEBAR.default;
+  const top = Math.max(SIDEBAR.min, Math.min(SIDEBAR.max, Math.floor(viewport / 2)));
+  return Math.round(Math.min(top, Math.max(SIDEBAR.min, wanted)));
+}

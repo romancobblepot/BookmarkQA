@@ -12,7 +12,7 @@ import {
   buildFileList, checkSelection, confirmText, deleteLabel, isSettling as filesSettling, noticeText, pruneSelection, readFiles, selectableIds, sourceLabel, summaryLine as filesSummaryLine,
 } from "./files_view.js";
 import { MAX_MESSAGE_CHARS, TOKEN_MARGIN_MS } from "./config.js";
-import { groupSessions } from "./chats_view.js";
+import { clampSidebarWidth, groupSessions, SIDEBAR } from "./chats_view.js";
 import { render } from "./dom.js";
 import { icon } from "./icons.js";
 import { parseMarkdown, safeHref } from "./markdown.js";
@@ -34,8 +34,8 @@ function el(tag, options = {}, ...children) {
 const button = (text, onClick, cls = "") => el("button", { class: cls, text, attrs: { type: "button" }, on: { click: onClick } });
 
 /** A button that is only an icon: the label is for screen readers and the tooltip. It does not pass the click on to the row it sits in. */
-const iconButton = (label, name, onClick, cls = "") => el("button", { class: `icon-button ${cls}`.trim(), attrs: { type: "button", "aria-label": label, title: label },
-  on: { click: (event) => { event.stopPropagation(); onClick(); } } }, icon(name));
+const iconButton = (label, name, onClick, cls = "", extra = {}) => el("button", { class: `icon-button ${cls}`.trim(), attrs: { type: "button", "aria-label": label, title: label, ...extra },
+  on: { click: (event) => { event.stopPropagation(); onClick(event.currentTarget); } } }, icon(name));
 
 // ---------------------------------------------------------------- sign-in
 
@@ -459,6 +459,7 @@ async function refreshSessions() {
   } catch (error) {
     return fail(error);
   }
+  closeSessionMenu();
   const list = $("sessions");
   list.replaceChildren();
   if (!state.sessions.length) {
@@ -472,12 +473,106 @@ async function refreshSessions() {
 
 function sessionItem(session) {
   const title = session.title || "(untitled)";
-  const actions = el("span", { class: "actions" },
-    iconButton("Rename", "pencil", () => rename(session)),
-    iconButton(session.archived ? "Unarchive" : "Archive", session.archived ? "unarchive" : "archive", () => archive(session)),
-    iconButton("Delete", "trash", () => remove(session), "danger-icon"));
+  const actions = el("span", { class: "actions" }, iconButton("Chat options", "dots", (dots) => openSessionMenu(dots, session), "", { "aria-haspopup": "menu", "aria-expanded": "false" }));
   const open = el("button", { class: "open", text: title, attrs: { type: "button", title }, on: { click: () => openSession(session.session_id) } });
   return el("li", { class: session.session_id === state.sessionId ? "session active" : "session" }, open, actions);
+}
+
+// The options of one chat, in a menu next to its three dots (Rename, Archive or Unarchive, Delete). One menu element is shared; it is placed with fixed
+// coordinates so the scrolling list does not clip it, and flips upward near the bottom of the window.
+let sessionMenuFor = null;  // {session, dots}
+
+function closeSessionMenu({ refocus = false } = {}) {
+  const menu = $("session-menu");
+  if (menu.hidden) return;
+  menu.hidden = true;
+  if (sessionMenuFor) {
+    sessionMenuFor.dots.setAttribute("aria-expanded", "false");
+    sessionMenuFor.dots.closest(".session")?.classList.remove("menu-open");
+    if (refocus) sessionMenuFor.dots.focus();
+  }
+  sessionMenuFor = null;
+}
+
+function openSessionMenu(dots, session) {
+  const wasOpenHere = sessionMenuFor?.session.session_id === session.session_id;
+  closeSessionMenu();
+  if (wasOpenHere) return;
+  const choose = (action) => () => { closeSessionMenu(); action(); };
+  const item = (label, name, action, cls = "") => el("button", { class: `nav-button ${cls}`.trim(), attrs: { type: "button", role: "menuitem" }, on: { click: choose(action) } }, icon(name), label);
+  const menu = $("session-menu");
+  menu.replaceChildren(item("Rename", "pencil", () => rename(session)),
+    item(session.archived ? "Unarchive" : "Archive", session.archived ? "unarchive" : "archive", () => archive(session)),
+    item("Delete", "trash", () => remove(session), "danger-item"));
+  menu.hidden = false;
+  const box = dots.getBoundingClientRect(), height = menu.offsetHeight, width = menu.offsetWidth;
+  const top = box.bottom + 4 + height > window.innerHeight - 8 ? Math.max(8, box.top - height - 4) : box.bottom + 4;
+  menu.style.top = `${top}px`;
+  menu.style.left = `${Math.max(8, Math.min(box.right - width, window.innerWidth - width - 8))}px`;
+  dots.setAttribute("aria-expanded", "true");
+  dots.closest(".session")?.classList.add("menu-open");
+  sessionMenuFor = { session, dots };
+  menu.querySelector("button").focus();
+}
+
+function wireSessionMenu() {
+  const menu = $("session-menu");
+  document.addEventListener("click", (event) => { if (!menu.hidden && !menu.contains(event.target)) closeSessionMenu(); });
+  document.addEventListener("keydown", (event) => {
+    if (menu.hidden) return;
+    if (event.key === "Escape") { closeSessionMenu({ refocus: true }); return; }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const items = [...menu.querySelectorAll("button")], at = items.indexOf(document.activeElement);
+      items[(at + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus();
+    }
+  });
+  $("sessions").addEventListener("scroll", () => closeSessionMenu(), { passive: true });
+  window.addEventListener("resize", () => closeSessionMenu());
+}
+
+// The sidebar can be made wider or narrower: drag the line on its right edge, or focus it and use the arrow keys; a double click gives the default back.
+// The width is remembered in this browser.
+function wireSidebarResize() {
+  const handle = $("sidebar-resizer"), sidebar = document.querySelector(".sidebar");
+  const apply = (wanted, save = false) => {
+    const width = clampSidebarWidth(wanted, window.innerWidth);
+    document.documentElement.style.setProperty("--sidebar-width", `${width}px`);
+    handle.setAttribute("aria-valuenow", String(width));
+    if (save) { try { localStorage.setItem("sidebar_width", String(width)); } catch { /* storage may be off: the width just is not remembered */ } }
+    return width;
+  };
+  handle.setAttribute("aria-valuemin", String(SIDEBAR.min));
+  let saved = null;
+  try { saved = localStorage.getItem("sidebar_width"); } catch { /* ignore */ }
+  apply(saved === null ? SIDEBAR.default : saved);
+  let width = Number(handle.getAttribute("aria-valuenow"));
+  handle.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    handle.setPointerCapture(event.pointerId);
+    document.body.classList.add("resizing");
+  });
+  handle.addEventListener("pointermove", (event) => {
+    if (!handle.hasPointerCapture(event.pointerId)) return;
+    width = apply(event.clientX - sidebar.getBoundingClientRect().left);
+  });
+  const stop = (event) => {
+    if (!handle.hasPointerCapture(event.pointerId)) return;
+    handle.releasePointerCapture(event.pointerId);
+    document.body.classList.remove("resizing");
+    apply(width, true);
+  };
+  handle.addEventListener("pointerup", stop);
+  handle.addEventListener("pointercancel", stop);
+  handle.addEventListener("dblclick", () => { width = apply(SIDEBAR.default, true); });
+  handle.addEventListener("keydown", (event) => {
+    const step = event.shiftKey ? 48 : 16;
+    if (event.key === "ArrowLeft") width = apply(width - step, true);
+    else if (event.key === "ArrowRight") width = apply(width + step, true);
+    else if (event.key === "Home") width = apply(SIDEBAR.default, true);
+    else return;
+    event.preventDefault();
+  });
 }
 
 async function rename(session) {
@@ -713,6 +808,8 @@ function start() {
     if (node.dataset.icon) node.prepend(icon(node.dataset.icon));
     if (node.dataset.iconEnd) node.append(el("span", { class: "chevron" }, icon(node.dataset.iconEnd)));
   }
+  wireSessionMenu();
+  wireSidebarResize();
   const setAccountMenu = (open) => { $("account-menu").hidden = !open; $("account-menu-button").setAttribute("aria-expanded", String(open)); };
   $("account-menu-button").addEventListener("click", (event) => { event.stopPropagation(); setAccountMenu($("account-menu").hidden); });
   $("account-menu").addEventListener("click", () => setAccountMenu(false));  // an item closes the menu (its own action has run first)
