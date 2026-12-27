@@ -736,7 +736,7 @@ function drawWelcome() {
   box.querySelector(".welcome")?.remove();
   if (state.sessionId !== null || state.sending || box.querySelector(".turn")) return;
   const lines = [welcomeLine(state.outline), welcomeFilesLine(state.files)].filter(Boolean);
-  box.append(el("div", { class: "welcome" }, el("h2", { text: "Ask about your bookmarks" }), ...lines.map((line) => el("p", { text: line })),
+  box.append(el("div", { class: "welcome" }, el("h2", { text: "Ask about your bookmarks & files" }), ...lines.map((line) => el("p", { text: line })),
     el("div", { class: "welcome-links" }, button("Open My bookmarks", openBookmarks, "welcome-link"), button("Open My files", openFiles, "welcome-link"))));
 }
 

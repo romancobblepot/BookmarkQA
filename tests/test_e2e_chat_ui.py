@@ -46,7 +46,7 @@ def open_first_chat(page):
 def test_an_empty_chat_welcomes_with_the_number_of_bookmarks_and_files_in_the_knowledge_base_and_a_way_to_both_lists(page):
     welcome = page.locator(".welcome")
     expect(welcome).to_be_visible()  # the page opens on an empty chat
-    expect(welcome).to_contain_text("Ask about your bookmarks")
+    expect(welcome).to_contain_text("Ask about your bookmarks & files")
     expect(welcome).to_contain_text("3 bookmarks are in your knowledge base.")  # the preview's list has 3 indexed
     expect(welcome).to_contain_text("1 file is in your knowledge base.")  # and 2 uploaded files, one of them still waiting
     open_first_chat(page)
