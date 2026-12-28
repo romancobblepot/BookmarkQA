@@ -5,6 +5,7 @@ import pytest
 sync_api = pytest.importorskip("playwright.sync_api")
 expect = sync_api.expect
 
+import browser_choice  # noqa: E402  (tests/browser_choice.py: E2E_BROWSER=firefox|webkit, Chrome by default)
 import preview_webapp  # noqa: E402  (tests/preview_webapp.py)
 
 
@@ -21,7 +22,7 @@ def site(tmp_path_factory):
 def browser():
     with sync_api.sync_playwright() as playwright:
         try:
-            launched = playwright.chromium.launch(channel="chrome", headless=True)
+            launched = browser_choice.launch(playwright)
         except Exception as error:  # no Chrome here
             pytest.skip(f"Chrome could not be started: {str(error)[:80]}")
         yield launched
@@ -30,7 +31,7 @@ def browser():
 
 @pytest.fixture
 def page(browser, site):
-    context = browser.new_context(viewport={"width": 1280, "height": 800}, permissions=["clipboard-read", "clipboard-write"])
+    context = browser.new_context(**browser_choice.desktop_options(clipboard=True))
     page = context.new_page()
     page.goto(f"{site}/callback?code=alice")
     expect(page.locator("#app")).to_be_visible()
@@ -68,8 +69,9 @@ def test_the_copy_button_puts_the_answer_with_its_page_links_on_the_clipboard_an
     copy = page.get_by_role("button", name="Copy answer")
     copy.click()
     expect(page.get_by_role("button", name="Copied")).to_be_visible()
-    text = page.evaluate("navigator.clipboard.readText()")
-    assert "draft model" in text and "[1](https://example.com/speculative)" in text  # Markdown, with the links
+    if browser_choice.NAME != "webkit":  # WebKit does not let a script read the clipboard back; there the tick (shown after the write succeeded) is all that can be checked
+        text = page.evaluate("navigator.clipboard.readText()")
+        assert "draft model" in text and "[1](https://example.com/speculative)" in text  # Markdown, with the links
     expect(page.get_by_role("button", name="Copy answer")).to_be_visible(timeout=4000)  # the tick goes back to the copy icon
 
 
@@ -171,7 +173,7 @@ def test_when_usage_cannot_be_read_the_popup_says_so_and_shows_no_bars(page, sit
 
 
 def test_on_a_phone_the_chat_menu_opens_in_front_of_the_drawer_and_its_items_can_be_tapped(browser, site):
-    context = browser.new_context(viewport={"width": 390, "height": 800}, is_mobile=True, has_touch=True)  # the sidebar is a drawer here (z-index 30)
+    context = browser.new_context(**browser_choice.phone_options())  # the sidebar is a drawer here (z-index 30)
     page = context.new_page()
     page.goto(f"{site}/callback?code=alice")
     expect(page.locator("#app")).to_be_visible()
@@ -227,7 +229,7 @@ def test_on_a_wide_window_the_arrow_button_shows_when_the_chat_is_scrolled_up_an
 
 
 def test_on_a_phone_the_arrow_button_shows_when_the_chat_is_scrolled_up_and_takes_you_to_the_bottom(browser, site):
-    context = browser.new_context(viewport={"width": 390, "height": 800}, is_mobile=True, has_touch=True)
+    context = browser.new_context(**browser_choice.phone_options())
     page = context.new_page()
     page.goto(f"{site}/callback?code=alice")
     expect(page.locator("#app")).to_be_visible()

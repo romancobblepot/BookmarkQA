@@ -33,6 +33,7 @@ from indexer import page_status  # noqa: E402
 from indexer.files import FileStore, Recorder, TABLE_SPEC  # noqa: E402
 from indexer.page_status import PageStatus  # noqa: E402
 
+import browser_choice  # noqa: E402  (tests/browser_choice.py: E2E_BROWSER=firefox|webkit, Chrome by default)
 from test_indexer import FakeCacheBumps, FakeChunker, FakePineconeIndex, FakeVectors, index_page_at, make_pdf  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -307,7 +308,7 @@ def world(tmp_path_factory):
 def browser():
     with sync_api.sync_playwright() as playwright:
         try:
-            launched = playwright.chromium.launch(channel="chrome", headless=True)
+            launched = browser_choice.launch(playwright)
         except Exception as error:  # no Chrome here
             pytest.skip(f"Chrome could not be started: {str(error)[:80]}")
         yield launched
@@ -322,7 +323,7 @@ def user(request):
 @pytest.fixture
 def page(browser, world, user):
     """A new page, signed in as this test's own user; the console is watched for CSP violations, CORS refusals and script errors."""
-    context = browser.new_context(viewport={"width": 1100, "height": 900})
+    context = browser.new_context(**browser_choice.desktop_options(1100, 900))
     opened = context.new_page()
     opened.set_default_timeout(TIMEOUT)
     problems, uploads = [], []
@@ -436,6 +437,8 @@ def test_a_folder_with_one_unsupported_file_is_refused_whole_and_nothing_is_sent
 
 
 def test_a_folder_with_nothing_but_the_systems_own_files_is_refused(page, world, user, tmp_path):
+    if browser_choice.NAME == "webkit":
+        pytest.skip("WebKit leaves hidden files out of a folder itself: the list is empty and no change event fires, so there is nothing to refuse")
     open_files(page)
     folder = tmp_path / "Empty"
     folder.mkdir()
