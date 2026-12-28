@@ -1,6 +1,10 @@
 // Shared by the background script and the popup. No Chrome APIs, so it can be tested.
 
-import { DEFAULT_API } from "./auth.js";
+import { COGNITO, DEFAULT_API } from "./auth.js";
+
+// What the extension must be allowed to reach: the API and the sign-in service (the manifest's host_permissions; a browser that does not grant them
+// at install, such as Firefox, is asked by the popup's "Allow access" button).
+export const REQUIRED_ORIGINS = [`${DEFAULT_API}/*`, `https://${COGNITO.domain}/*`];
 
 // false: the popup does not show Server type, Server address or Token, and the extension always uses the hosted API.
 // true (set by hand, for development only): those three settings are shown and used, e.g. for the local test receiver.
