@@ -677,7 +677,7 @@ function drawGuide(id) {
       ...(section.paragraphs ?? []).map((text) => el("p", { text })),
       ...(section.steps ? [el("ol", {}, ...section.steps.map((text) => el("li", { text })))] : []),
     ]),
-    el("p", { class: "extension-note", text: "Safari is not supported yet." }));
+    el("p", { class: "extension-note" }, "Safari is not supported yet. ", el("a", { text: "Privacy policy", attrs: { href: "/privacy" } })));
   panel.scrollTop = 0;
 }
 

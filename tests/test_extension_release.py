@@ -92,3 +92,19 @@ def test_publishing_refuses_an_unsigned_file_an_old_version_and_another_add_on(t
     with pytest.raises(AssertionError):
         package.publish_firefox(fake_xpi(tmp_path / "c.xpi", add_on_id="someone@else.example"))
     assert not (tmp_path / "site-firefox").exists()  # nothing was written
+
+
+def test_the_chrome_web_store_zip_has_no_key_no_firefox_entries_and_no_localhost_addresses_but_is_otherwise_the_same(tmp_path):
+    store = package.pack(tmp_path / "store.zip", package.store_manifest())
+    plain = package.pack(tmp_path / "plain.zip")
+    with zipfile.ZipFile(store) as a, zipfile.ZipFile(plain) as b:
+        assert a.namelist() == b.namelist()
+        inner = json.loads(a.read("manifest.json"))
+        for name in a.namelist():
+            if name != "manifest.json":
+                assert a.read(name) == b.read(name), name
+    assert "key" not in inner and "browser_specific_settings" not in inner and "scripts" not in inner["background"]
+    assert inner["background"]["service_worker"] == manifest()["background"]["service_worker"]
+    assert inner["host_permissions"] and all(origin.startswith("https://") for origin in inner["host_permissions"])
+    assert inner["permissions"] == manifest()["permissions"]
+    assert (inner["version"], inner["icons"], inner["description"]) == (manifest()["version"], manifest()["icons"], manifest()["description"])

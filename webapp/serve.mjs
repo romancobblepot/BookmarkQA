@@ -20,7 +20,7 @@ createServer(async (request, response) => {
     return;
   }
   if (path === "/favicon.ico") { response.writeHead(204, HEADERS).end(); return; }  // no icon: stop the browser asking again with an error
-  const name = path === "/" || path === "/callback" ? "index.html" : path.slice(1);
+  const name = path === "/" || path === "/callback" ? "index.html" : path === "/privacy" ? "privacy.html" : path.slice(1);  // /privacy like the public site (it drops ".html")
   const extension = /\.[a-z]+$/.exec(name)?.[0];
   if (request.method !== "GET" || !/^[A-Za-z0-9_-]+\.[a-z]+$/.test(name) || !TYPES[extension] || name === "serve.mjs") {
     response.writeHead(404, HEADERS).end("not found");

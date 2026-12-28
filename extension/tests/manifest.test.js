@@ -32,3 +32,18 @@ test("the manifest's host permissions cover every address the extension must rea
   for (const origin of REQUIRED_ORIGINS) assert.ok(manifest.host_permissions.includes(origin), origin);
   assert.deepEqual(manifest.host_permissions.filter((origin) => origin.startsWith("https://")).sort(), [...REQUIRED_ORIGINS].sort());
 });
+
+test("the icons named in the manifest exist and are PNG files of the size their name says (the Chrome Web Store needs the 128 one)", () => {
+  assert.deepEqual(Object.keys(manifest.icons), ["16", "32", "48", "128"]);
+  assert.deepEqual(manifest.action.default_icon, manifest.icons);
+  for (const [size, path] of Object.entries(manifest.icons)) {
+    const bytes = readFileSync(new URL(`../src/${path}`, import.meta.url));
+    assert.equal(bytes.subarray(1, 4).toString(), "PNG", path);
+    assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [Number(size), Number(size)], path); // width and height, from the PNG header
+  }
+});
+
+test("the store description is short enough (132 characters at most) and says what the extension is for", () => {
+  assert.ok(manifest.description.length <= 132, String(manifest.description.length));
+  assert.match(manifest.description, /BookmarkQA/);
+});

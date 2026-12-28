@@ -25,6 +25,9 @@ The `update_url` in the manifest must be in this first signed version (installed
 2. `python3 extension/package.py chrome` and `python3 extension/package.py amo ~/BookmarkQA-extension-upload`; upload the new zip to Mozilla, download the signed file, `python3 extension/package.py firefox <signed file>`.
 3. Tests, commit, push, merge. Firefox copies update themselves (they ask `updates.json`, about once a day). **Chrome copies do not:** tell the people to download the new zip, unzip it over the same folder and click Reload on the extension's card.
 
+## Chrome Web Store
+Listing text, dashboard answers, screenshots and the store zip (`python3 extension/package.py store DIR`, which leaves out the pinned key, the Firefox entries and the localhost addresses) are in `docs/chrome_web_store.md`. Until it is approved, the popup keeps the zip guide for Chrome.
+
 ## Notes
 - The Chrome extension keeps the same ID everywhere (the `key` in the manifest), so its sign-in return address is always the one registered in Cognito. Firefox's is `https://f24ed9ed5e30080fc2c0660472fc9557bb28f10f.extensions.allizom.org/` (derived from the add-on ID). Both are in the Cognito callback list.
 - Sign-up stays closed: anyone you give the link to still needs an account you create for them.

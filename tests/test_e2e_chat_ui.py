@@ -312,3 +312,21 @@ def test_get_the_extension_works_on_a_phone_with_the_browsers_as_tabs_on_top(bro
     dialog = page.locator("#extension-dialog").bounding_box()
     assert dialog["x"] >= 0 and dialog["x"] + dialog["width"] <= 390, "the popup fits the phone's width"
     context.close()
+
+
+def test_the_privacy_page_opens_without_script_or_policy_errors_says_what_is_sent_and_is_linked_from_the_extension_popup(page):
+    problems = []
+    page.on("pageerror", lambda error: problems.append(str(error)))
+    page.on("console", lambda message: message.type == "error" and problems.append(message.text))
+    open_extension_guide(page)
+    link = page.locator("#extension-panel").get_by_role("link", name="Privacy policy")
+    expect(link).to_have_attribute("href", "/privacy")
+    base = page.url.split("/callback")[0].rstrip("/")
+    page.goto(f"{base}/privacy")
+    expect(page.get_by_role("heading", name="BookmarkQA privacy policy")).to_be_visible()
+    text = page.locator("main.doc").inner_text()
+    for must_say in ("web address and its name", "never creates, edits, moves or deletes", "Pinecone", "OpenRouter", "Cloudflare", "Delete my account", "not sold"):
+        assert must_say in text or must_say.replace("not sold", "is not sold") in text, must_say
+    assert page.locator("main.doc a").count() >= 2
+    page.wait_for_timeout(300)
+    assert problems == [], problems
