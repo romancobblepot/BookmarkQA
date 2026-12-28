@@ -345,3 +345,17 @@ def test_the_privacy_page_opens_without_script_or_policy_errors_says_what_is_sen
     assert page.locator("main.doc a").count() >= 2
     page.wait_for_timeout(300)
     assert problems == [], problems
+
+
+def test_the_app_and_the_privacy_page_have_a_tab_icon_and_every_icon_address_gives_a_real_image(page):
+    base = page.url.split("/callback")[0].rstrip("/")
+    for path in ("", "/privacy"):
+        page.goto(f"{base}{path}" if path else f"{base}/")
+        links = page.eval_on_selector_all("link[rel~='icon'], link[rel='apple-touch-icon']", "(nodes) => nodes.map((n) => [n.getAttribute('rel'), n.getAttribute('href')])")
+        assert sorted(href for _, href in links) == ["/apple-touch-icon.png", "/favicon.ico", "/favicon.svg"], links
+        for _, href in links:
+            response = page.request.get(f"{base}{href}")
+            assert response.status == 200, href
+            kind = response.headers["content-type"]
+            assert kind.startswith("image/"), (href, kind)  # not the app's HTML page, which is what a missing file gets on the public site
+            assert len(response.body()) > 100, href

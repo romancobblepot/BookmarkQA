@@ -182,7 +182,7 @@ def free_port() -> int:
 def build_copy(target: Path, api_base: str) -> None:
     """The web app as it is, with three changes: where the API is, the page's CSP for it, and the sign-in."""
     for path in WEBAPP.iterdir():
-        if path.is_file() and path.suffix in (".js", ".mjs", ".css", ".html"):
+        if path.is_file() and path.suffix in (".js", ".mjs", ".css", ".html", ".svg", ".png", ".ico"):
             shutil.copy(path, target / path.name)
     shutil.copytree(WEBAPP / "guide", target / "guide")  # the pictures of the "Get the extension" guide
     config = (target / "config.js").read_text()
