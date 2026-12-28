@@ -2,7 +2,7 @@
 
 import { DEFAULT_API } from "./auth.js";
 import { lastCheckText, readState } from "./hosted.js";
-import { DEFAULTS, DEVELOPER_SETTINGS, effectiveSettings, isLocal, listFolders, originPattern, parseSites, poster, safeLink, timeAgo } from "./lib.js";
+import { DEFAULTS, DEVELOPER_SETTINGS, REQUIRED_ORIGINS, effectiveSettings, isLocal, listFolders, originPattern, parseSites, poster, safeLink, timeAgo } from "./lib.js";
 
 const $ = (id) => document.getElementById(id);
 let settings;
@@ -66,6 +66,8 @@ async function showServer() {
 async function showAccount() {
   $("account").hidden = !hosted();
   $("token-field").hidden = $("protocol").value === "hosted";
+  const allowed = DEVELOPER_SETTINGS || await chrome.permissions.contains({ origins: REQUIRED_ORIGINS });
+  $("access").hidden = allowed;  // Chrome grants the manifest's host permissions at install, so this shows only where they were not granted (Firefox)
   if (!hosted()) return;
   const { auth_refresh: refresh } = await chrome.storage.local.get("auth_refresh");
   $("account-text").textContent = refresh ? "Signed in." : "Not signed in: nothing is sent until you sign in.";
@@ -218,6 +220,10 @@ async function start() {
   });
   chrome.storage.onChanged.addListener(showSync);
   chrome.storage.onChanged.addListener(showAccount);
+  $("allow-access").addEventListener("click", async () => {  // the browser's own permission prompt; it needs this click
+    await chrome.permissions.request({ origins: REQUIRED_ORIGINS });
+    await showAccount();
+  });
   $("sign-in").addEventListener("click", () => accountAction("sign-in", "Finish signing in in the window that opened (you can close this popup)."));
   $("sign-out").addEventListener("click", () => accountAction("sign-out", "Signing out…"));
   $("protocol").addEventListener("change", () => {

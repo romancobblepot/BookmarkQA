@@ -279,3 +279,14 @@ test("the welcome line says how many bookmarks are in the knowledge base, or why
   assert.equal(welcomeLine({ updated: null, truncated: false, maxTries: 3, folders: null }), "Open the extension once to send your bookmark list.");
   assert.equal(welcomeLine(null), "");
 });
+
+test("the site name of an untitled bookmark does not need URL.parse (Safari before 18 has none)", () => {
+  const saved = URL.parse;
+  URL.parse = undefined;
+  try {
+    assert.equal(displayTitle({ title: " ", url: "https://www.news.example/a/long/path?x=1" }), "www.news.example");
+    assert.equal(displayTitle({ title: "", url: "not an address" }), "(untitled)");
+  } finally {
+    URL.parse = saved;
+  }
+});

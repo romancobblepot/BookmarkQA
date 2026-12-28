@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <!-- A plain page: only its own stylesheet and theme script. No inline script or style, no connections, no frames, no forms. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>BookmarkQA privacy policy</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="theme.js"></script>
+</head>
+<body class="doc-page">
+  <main class="doc">
+    <h1>BookmarkQA privacy policy</h1>
+    <p class="doc-date">Last updated 28 December 2026</p>
+
+    <p>BookmarkQA lets you ask questions about your own browser bookmarks and PDF files. It has a website (<a href="/">www.bookmarkqa.com</a>) and a browser extension called Bookmark watcher. Accounts are created by invitation. This page says what the website and the extension do with your data.</p>
+
+    <h2>What the extension sends</h2>
+    <p>For each bookmark in your browser, unless you excluded its folder or site in the extension's settings, the extension sends:</p>
+    <ul>
+      <li>the bookmark's web address and its name (title);</li>
+      <li>the names of the folders it is in;</li>
+      <li>the dates it was added and last used, if your browser keeps them.</li>
+    </ul>
+    <p>It does <strong>not</strong> send your browsing history, the pages you are looking at, your passwords or cookies, or anything from your other tabs. Folders and sites you exclude never leave your browser. The extension only reads your bookmarks: it never creates, edits, moves or deletes one. It sends data only to <code>api.bookmarkqa.com</code>, over HTTPS, together with your sign-in token.</p>
+    <p>In your browser the extension keeps its settings, your sign-in tokens, and a list of the addresses it has already sent (so it sends only what is new or removed).</p>
+
+    <h2>What the service does with it</h2>
+    <ul>
+      <li><strong>Your account.</strong> Your email address and sign-in are held by Amazon Cognito (Amazon Web Services).</li>
+      <li><strong>Your bookmarks.</strong> The server (not your browser) downloads the public page at each address. Pages behind a login or paywall are not fetched. The page text is split into passages and kept, with the page title and address, in a private search index that only your account can search. While a page is being processed, copies of its text wait briefly in Amazon storage and queues.</li>
+      <li><strong>Your PDF files.</strong> A PDF you upload in the website is turned into text and added to the same index. The file itself is not kept; its name and size stay in your file list.</li>
+      <li><strong>Your folders and bookmark names</strong> are kept so the website can show your bookmark list.</li>
+      <li><strong>Your chats.</strong> The questions you ask and the answers are stored in a database so you can come back to them. A language model writes each chat's short title from your first message and the start of the answer.</li>
+      <li><strong>Short-lived copies and counters.</strong> Recent answers are cached for a while to answer faster, and usage counters (how much you have used in the current hour or day) are kept to keep the service fair.</li>
+    </ul>
+
+    <h2>Who else receives your data</h2>
+    <p>BookmarkQA runs in an Amazon Web Services account (hosting, storage, sign-in and databases). To search and answer, the following services receive the parts they need:</p>
+    <ul>
+      <li><strong>Pinecone</strong> stores the search index: page passages, their numeric representations, and page titles.</li>
+      <li><strong>OpenRouter, Cohere and Voyage AI</strong> receive your question and the passages found for it, to compute numeric representations, to rank passages, and to write the answer. Requests to OpenRouter ask the model provider not to collect or store the data.</li>
+      <li><strong>Cloudflare</strong> delivers the website (<code>www.bookmarkqa.com</code>). It sees requests for the website's files and the one-time code in the address you return to after signing in. Your chats, bookmarks and sign-in token go directly to Amazon, not through Cloudflare.</li>
+    </ul>
+    <p>Your data is not sold, not used for advertising, and not used to train models by BookmarkQA. BookmarkQA includes no advertising or analytics. The data is used only to provide the features described here. The person who runs the service does not read your data, except to fix a problem you report, to keep the service secure, or if the law requires it.</p>
+
+    <h2>How long it is kept, and deleting it</h2>
+    <p>Your data is kept until you delete it. In the website you can remove a bookmark or a PDF from your knowledge base, delete a chat, or choose <strong>Account &gt; Delete my account…</strong>, which deletes for good every page in your knowledge base, every PDF you uploaded, all your chats, and your login. The bookmarks in your browser are not touched. To stop the extension sending anything, sign out in its popup or remove it.</p>
+
+    <h2>Security</h2>
+    <p>All connections use HTTPS. Every request needs your sign-in token, and each account can reach only its own data.</p>
+
+    <h2>Changes and questions</h2>
+    <p>If this policy changes, the date above changes. Questions about your data: open an issue at <a href="https://github.com/romancobblepot/BookmarkQA/issues">github.com/romancobblepot/BookmarkQA/issues</a>.</p>
+
+    <p class="doc-note"><a href="/">Back to BookmarkQA</a></p>
+  </main>
+</body>
+</html>

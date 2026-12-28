@@ -51,7 +51,16 @@ export function readOutline(reply) {
 export function displayTitle(item) {
   const title = item.title.trim();
   if (title) return title;
-  return URL.parse(item.url)?.hostname || "(untitled)";
+  return hostnameOf(item.url) || "(untitled)";
+}
+
+/** The host of an address, or "" when it is not an address. (`URL.parse` is newer: Safari only has it from 18, so `new URL` in a try is used.) */
+function hostnameOf(address) {
+  try {
+    return new URL(address).hostname;
+  } catch {
+    return "";
+  }
 }
 
 /** Bookmarks inside a folder, all levels: `{total, ready, pending, failed, retrying, removed, removing, unknown}` (`failed` does not include `retrying`). */

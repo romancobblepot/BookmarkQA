@@ -12,6 +12,7 @@ import {
 import { MAX_MESSAGE_CHARS, TOKEN_MARGIN_MS } from "./config.js";
 import { clampSidebarWidth, SIDEBAR, splitPinned } from "./chats_view.js";
 import { render } from "./dom.js";
+import { GUIDE_IDS, GUIDES, defaultGuide } from "./extension_guide.js";
 import { icon } from "./icons.js";
 import { applyTheme, savedTheme } from "./theme.js";
 import { nextReset, readUsage, usageGroups } from "./usage_view.js";
@@ -657,6 +658,61 @@ function openUsage() {
   }, 15_000);
 }
 
+// ---------------------------------------------------------------- Get the extension (extension_guide.js)
+
+/** One step of a guide: its line and, when it has one, its picture (a click opens it full size in a new tab). */
+function drawStep({ text, image, alt }) {
+  return el("li", {}, text,
+    ...(image ? [el("a", { class: "extension-shot", attrs: { href: image, target: "_blank", rel: "noopener" } }, el("img", { attrs: { src: image, alt } }))] : []));
+}
+
+function drawGuide(id) {
+  const guide = GUIDES[id];
+  for (const tab of $("extension-tabs").children) {
+    const on = tab.dataset.guide === id;
+    tab.setAttribute("aria-selected", String(on));
+    tab.tabIndex = on ? 0 : -1;
+  }
+  const panel = $("extension-panel");
+  panel.setAttribute("aria-labelledby", `extension-tab-${id}`);
+  panel.replaceChildren(
+    el("p", { class: "extension-needs", text: guide.needs }),
+    el("a", { class: "extension-download", text: guide.download.label, attrs: { href: guide.download.href, rel: "noopener", ...(guide.download.download ? { download: "" } : {}) } }),
+    ...guide.sections.flatMap((section) => [
+      el("h3", { text: section.heading }),
+      ...(section.paragraphs ?? []).map((text) => el("p", { text })),
+      ...(section.steps ? [el("ol", {}, ...section.steps.map(drawStep))] : []),
+    ]),
+    el("p", { class: "extension-note" }, "Safari is not supported yet. ", el("a", { text: "Privacy policy", attrs: { href: "/privacy" } })));
+  panel.scrollTop = 0;
+}
+
+function wireExtension() {
+  const dialog = $("extension-dialog"), tabs = $("extension-tabs");
+  tabs.replaceChildren(...GUIDE_IDS.map((id) => el("button", {
+    class: "extension-tab",
+    text: GUIDES[id].name,
+    attrs: { type: "button", role: "tab", id: `extension-tab-${id}`, "aria-controls": "extension-panel", "data-guide": id },
+    on: { click: () => drawGuide(id) },
+  })));
+  tabs.addEventListener("keydown", (event) => {  // arrow keys move between the browsers, as in any tab list
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const at = GUIDE_IDS.indexOf(document.activeElement?.dataset.guide);
+    const next = GUIDE_IDS[(Math.max(at, 0) + step + GUIDE_IDS.length) % GUIDE_IDS.length];
+    drawGuide(next);
+    $(`extension-tab-${next}`).focus();
+  });
+  $("show-extension").addEventListener("click", () => {
+    if (dialog.open) return;
+    dialog.showModal();
+    drawGuide(defaultGuide(navigator.userAgent));
+  });
+  $("extension-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });  // the dimmed area around the box
+}
+
 function wireUsage() {
   const dialog = $("usage-dialog");
   $("show-usage").addEventListener("click", openUsage);
@@ -978,6 +1034,7 @@ function start() {
   }
   wireSessionMenu();
   wireJumpButton();
+  wireExtension();
   wireUsage();
   wireSidebarResize();
   wireSidebarCollapse();

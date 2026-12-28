@@ -184,6 +184,7 @@ def build_copy(target: Path, api_base: str) -> None:
     for path in WEBAPP.iterdir():
         if path.is_file() and path.suffix in (".js", ".mjs", ".css", ".html"):
             shutil.copy(path, target / path.name)
+    shutil.copytree(WEBAPP / "guide", target / "guide")  # the pictures of the "Get the extension" guide
     config = (target / "config.js").read_text()
     (target / "config.js").write_text(config.replace(f'export const API_BASE = "{API}";', f'export const API_BASE = "{api_base}";'))
     page = (target / "index.html").read_text()

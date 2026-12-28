@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".png": "image/png" };
 const HEADERS = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY" };
 
 createServer(async (request, response) => {
@@ -20,9 +20,9 @@ createServer(async (request, response) => {
     return;
   }
   if (path === "/favicon.ico") { response.writeHead(204, HEADERS).end(); return; }  // no icon: stop the browser asking again with an error
-  const name = path === "/" || path === "/callback" ? "index.html" : path.slice(1);
+  const name = path === "/" || path === "/callback" ? "index.html" : path === "/privacy" ? "privacy.html" : path.slice(1);  // /privacy like the public site (it drops ".html")
   const extension = /\.[a-z]+$/.exec(name)?.[0];
-  if (request.method !== "GET" || !/^[A-Za-z0-9_-]+\.[a-z]+$/.test(name) || !TYPES[extension] || name === "serve.mjs") {
+  if (request.method !== "GET" || !/^(guide\/)?[A-Za-z0-9_-]+\.[a-z]+$/.test(name) || !TYPES[extension] || name === "serve.mjs") {
     response.writeHead(404, HEADERS).end("not found");
     return;
   }

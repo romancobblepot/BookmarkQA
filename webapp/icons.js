@@ -15,6 +15,7 @@ const PATHS = {
   user: ["M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M4 21c0-4 4-6 8-6s8 2 8 6"],
   chevron: ["M6 15l6-6 6 6"],
   dots: ["M5 12h.01", "M12 12h.01", "M19 12h.01"],
+  puzzle: ["M10 4a2 2 0 1 1 4 0v1h4a1 1 0 0 1 1 1v4h-1a2 2 0 1 0 0 4h1v4a1 1 0 0 1-1 1h-4v-1a2 2 0 1 0-4 0v1H6a1 1 0 0 1-1-1v-4h1a2 2 0 1 0 0-4H5V6a1 1 0 0 1 1-1h4z"],  // the Get the extension item
   arrowdown: ["M12 5v14", "M5 12l7 7 7-7"],  // the jump-to-the-latest-message button
   menu: ["M4 6h16", "M4 12h16", "M4 18h16"],  // three lines: the open-the-drawer button on a phone
   panel: ["M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z", "M9 4v16"],

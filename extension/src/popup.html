@@ -38,6 +38,10 @@
   <section id="account" hidden>
     <h2>Account</h2>
     <p id="account-text" class="muted"></p>
+    <div id="access" hidden> <!-- only when the browser has not granted access to the server (Firefox asks the person; Chrome grants it at install) -->
+      <p class="muted">This extension is not yet allowed to reach the BookmarkQA server.</p>
+      <button type="button" id="allow-access">Allow access</button>
+    </div>
     <button type="button" id="sign-in">Sign in</button>
     <button type="button" id="sign-out">Sign out</button>
     <p id="account-note" role="status"></p>
