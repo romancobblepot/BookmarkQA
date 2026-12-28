@@ -49,6 +49,7 @@
               <button type="button" class="theme-choice" data-theme-choice="dark" aria-pressed="false">Dark</button>
             </div>
           </div>
+          <button id="show-extension" type="button" role="menuitem" class="nav-button" data-icon="puzzle">Get the extension</button>
           <button id="show-usage" type="button" role="menuitem" class="nav-button" data-icon="chart">Usage</button>
           <button id="sign-out" type="button" role="menuitem" class="nav-button" data-icon="logout">Sign out</button>
           <button id="show-account" type="button" role="menuitem" class="nav-button danger-item" data-icon="trash">Delete my account…</button>
@@ -159,6 +160,17 @@
       </div>
       <p class="usage-intro">What your account has used. Each allowance starts with your first use and renews by itself.</p>
       <div id="usage-rows" class="usage-rows" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <dialog id="extension-dialog" class="extension-dialog" aria-labelledby="extension-title">
+    <div class="extension-head">
+      <h2 id="extension-title">Get the extension</h2>
+      <button id="extension-close" type="button" class="icon-button" aria-label="Close" title="Close" data-icon="close"></button>
+    </div>
+    <div class="extension-layout">
+      <div id="extension-tabs" class="extension-tabs" role="tablist" aria-orientation="vertical" aria-label="Browser"></div>
+      <div id="extension-panel" class="extension-panel" role="tabpanel" tabindex="0"></div>
     </div>
   </dialog>
 

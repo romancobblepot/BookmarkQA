@@ -23,6 +23,7 @@ test("one manifest serves both browsers: a service worker for Chrome and the sam
 test("Firefox has a fixed add-on ID (its sign-in return address is derived from it) and says what data leaves the browser", () => {
   const gecko = manifest.browser_specific_settings.gecko;
   assert.equal(gecko.id, "bookmarkqa@bookmarkqa.com");
+  assert.equal(gecko.update_url, "https://www.bookmarkqa.com/firefox/updates.json"); // must be in the first signed version: installed copies cannot be given one later
   assert.ok(Number.parseFloat(gecko.strict_min_version) >= 140); // the first version that reads data_collection_permissions
   assert.deepEqual(gecko.data_collection_permissions, { required: ["bookmarksInfo"] });
 });

@@ -250,3 +250,65 @@ def check_the_jump_button_phone(page):
     button.tap()
     page.wait_for_function(AT_BOTTOM)
     expect(button).to_be_hidden()
+
+
+def open_extension_guide(page):
+    page.click("#account-menu-button")
+    page.get_by_role("menuitem", name="Get the extension", exact=True).click()
+    expect(page.locator("#extension-dialog")).to_be_visible()
+
+
+def check_the_extension_guide(page, tap=False):
+    open_extension_guide(page)
+    tabs = page.locator("#extension-tabs").get_by_role("tab")
+    expect(tabs).to_have_text(["Firefox", "Chrome"])  # the two browsers, Firefox first
+    panel = page.locator("#extension-panel")
+    page.get_by_role("tab", name="Firefox").click() if not tap else page.get_by_role("tab", name="Firefox").tap()
+    expect(page.get_by_role("tab", name="Firefox")).to_have_attribute("aria-selected", "true")
+    expect(panel).to_contain_text("Add Bookmark watcher")
+    expect(panel).not_to_contain_text("Load unpacked")
+    expect(panel.get_by_role("link", name="Download for Firefox")).to_have_attribute("href", "/firefox/bookmarkqa.xpi")
+    page.get_by_role("tab", name="Chrome").click() if not tap else page.get_by_role("tab", name="Chrome").tap()
+    expect(page.get_by_role("tab", name="Chrome")).to_have_attribute("aria-selected", "true")
+    expect(panel).to_contain_text("Load unpacked")
+    expect(panel).not_to_contain_text("Add Bookmark watcher")
+    link = panel.get_by_role("link", name="Download for Chrome")
+    expect(link).to_have_attribute("href", "/chrome/bookmarkqa-chrome.zip")
+    expect(link).to_have_attribute("download", "")
+    for heading in ("What it does", "Install", "First set-up", "Using it"):
+        expect(panel.get_by_role("heading", name=heading)).to_be_visible()
+    page.click("#extension-close")
+    expect(page.locator("#extension-dialog")).to_be_hidden()
+
+
+def test_get_the_extension_is_in_the_account_menu_and_shows_a_guide_for_firefox_and_for_chrome(page):
+    check_the_extension_guide(page)
+    open_extension_guide(page)  # Escape and a click on the dimmed area close it too
+    page.keyboard.press("Escape")
+    expect(page.locator("#extension-dialog")).to_be_hidden()
+    open_extension_guide(page)
+    page.mouse.click(5, 5)
+    expect(page.locator("#extension-dialog")).to_be_hidden()
+    open_extension_guide(page)  # arrow keys move between the browsers
+    page.get_by_role("tab", name="Firefox").click()
+    page.keyboard.press("ArrowDown")
+    expect(page.get_by_role("tab", name="Chrome")).to_have_attribute("aria-selected", "true")
+
+
+def test_get_the_extension_works_on_a_phone_with_the_browsers_as_tabs_on_top(browser, site):
+    context = browser.new_context(**browser_choice.phone_options())
+    page = context.new_page()
+    page.goto(f"{site}/callback?code=alice")
+    expect(page.locator("#app")).to_be_visible()
+    page.tap("#sidebar-expand")
+    page.tap("#account-menu-button")
+    page.get_by_role("menuitem", name="Get the extension", exact=True).tap()
+    expect(page.locator("#extension-dialog")).to_be_visible()
+    first, second = page.get_by_role("tab").nth(0).bounding_box(), page.get_by_role("tab").nth(1).bounding_box()
+    assert first["y"] == second["y"] and first["x"] < second["x"], "on a phone the two browsers sit side by side at the top"
+    check_extension_text = page.locator("#extension-panel")
+    page.get_by_role("tab", name="Chrome").tap()
+    expect(check_extension_text).to_contain_text("Load unpacked")
+    dialog = page.locator("#extension-dialog").bounding_box()
+    assert dialog["x"] >= 0 and dialog["x"] + dialog["width"] <= 390, "the popup fits the phone's width"
+    context.close()
