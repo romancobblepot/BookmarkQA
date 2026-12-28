@@ -660,6 +660,12 @@ function openUsage() {
 
 // ---------------------------------------------------------------- Get the extension (extension_guide.js)
 
+/** One step of a guide: its line and, when it has one, its picture (a click opens it full size in a new tab). */
+function drawStep({ text, image, alt }) {
+  return el("li", {}, text,
+    ...(image ? [el("a", { class: "extension-shot", attrs: { href: image, target: "_blank", rel: "noopener" } }, el("img", { attrs: { src: image, alt } }))] : []));
+}
+
 function drawGuide(id) {
   const guide = GUIDES[id];
   for (const tab of $("extension-tabs").children) {
@@ -675,7 +681,7 @@ function drawGuide(id) {
     ...guide.sections.flatMap((section) => [
       el("h3", { text: section.heading }),
       ...(section.paragraphs ?? []).map((text) => el("p", { text })),
-      ...(section.steps ? [el("ol", {}, ...section.steps.map((text) => el("li", { text })))] : []),
+      ...(section.steps ? [el("ol", {}, ...section.steps.map(drawStep))] : []),
     ]),
     el("p", { class: "extension-note" }, "Safari is not supported yet. ", el("a", { text: "Privacy policy", attrs: { href: "/privacy" } })));
   panel.scrollTop = 0;

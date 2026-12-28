@@ -28,6 +28,9 @@ The `update_url` in the manifest must be in this first signed version (installed
 ## Chrome Web Store
 Listing text, dashboard answers, screenshots and the store zip (`python3 extension/package.py store DIR`, which leaves out the pinned key, the Firefox entries and the localhost addresses) are in `docs/chrome_web_store.md`. Until it is approved, the popup keeps the zip guide for Chrome.
 
+## The guide's pictures
+The pictures in the "Get the extension" popup are in `webapp/guide/`. `uv run python extension/guide_images.py` makes them again (real popup and Chrome extensions page with the button circled; Firefox's own prompts and the toolbar menus are drawn by hand and marked "illustration"). Run it after the popup or its wording changes, look at them, commit them. If you take real Firefox screenshots, replace `firefox-allow.png`, `firefox-add.png` and `firefox-pin.png`.
+
 ## Notes
 - The Chrome extension keeps the same ID everywhere (the `key` in the manifest), so its sign-in return address is always the one registered in Cognito. Firefox's is `https://f24ed9ed5e30080fc2c0660472fc9557bb28f10f.extensions.allizom.org/` (derived from the add-on ID). Both are in the Cognito callback list.
 - Sign-up stays closed: anyone you give the link to still needs an account you create for them.

@@ -258,6 +258,18 @@ def open_extension_guide(page):
     expect(page.locator("#extension-dialog")).to_be_visible()
 
 
+def check_the_pictures_load(page, count):
+    """Every step picture of the open guide is on the page, has a description and really loaded (it has a width)."""
+    pictures = page.locator("#extension-panel img")
+    assert pictures.count() == count, pictures.count()
+    for i in range(count):
+        picture = pictures.nth(i)
+        picture.scroll_into_view_if_needed()
+        assert picture.get_attribute("alt")
+        page.wait_for_function("(el) => el.complete && el.naturalWidth > 100", arg=picture.element_handle())
+    expect(page.locator("#extension-panel a.extension-shot").first).to_have_attribute("target", "_blank")
+
+
 def check_the_extension_guide(page, tap=False):
     open_extension_guide(page)
     tabs = page.locator("#extension-tabs").get_by_role("tab")
@@ -265,13 +277,16 @@ def check_the_extension_guide(page, tap=False):
     panel = page.locator("#extension-panel")
     page.get_by_role("tab", name="Firefox").click() if not tap else page.get_by_role("tab", name="Firefox").tap()
     expect(page.get_by_role("tab", name="Firefox")).to_have_attribute("aria-selected", "true")
-    expect(panel).to_contain_text("Add Bookmark watcher")
+    expect(panel).to_contain_text("Click Add.")
+    expect(panel).to_contain_text("Allow access")
     expect(panel).not_to_contain_text("Load unpacked")
+    check_the_pictures_load(page, 8)
     expect(panel.get_by_role("link", name="Download for Firefox")).to_have_attribute("href", "/firefox/bookmarkqa.xpi")
     page.get_by_role("tab", name="Chrome").click() if not tap else page.get_by_role("tab", name="Chrome").tap()
     expect(page.get_by_role("tab", name="Chrome")).to_have_attribute("aria-selected", "true")
     expect(panel).to_contain_text("Load unpacked")
-    expect(panel).not_to_contain_text("Add Bookmark watcher")
+    expect(panel).not_to_contain_text("Allow access")
+    check_the_pictures_load(page, 7)
     link = panel.get_by_role("link", name="Download for Chrome")
     expect(link).to_have_attribute("href", "/chrome/bookmarkqa-chrome.zip")
     expect(link).to_have_attribute("download", "")

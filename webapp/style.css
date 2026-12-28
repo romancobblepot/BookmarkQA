@@ -236,6 +236,9 @@ body.resizing { cursor: col-resize; user-select: none; }
 .extension-download { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
 .extension-download:hover { background: var(--accent-hover); }
 .extension-note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+.extension-panel li { margin-bottom: 14px; }
+.extension-shot { display: block; margin-top: 6px; width: fit-content; max-width: 100%; }
+.extension-shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
 
 /* A plain reading page (privacy.html). */
 .doc { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; line-height: 1.65; }
